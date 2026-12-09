@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ana Flor Tour · Passeios de barco, buggy e quadriciclo em Arraial do Cabo</title>
+<meta name="claude:search" content="Site de uma agência de passeios turísticos de barco, buggy e quadriciclo em Arraial do Cabo. Mostra os roteiros em cartões estilo ingresso, um mapa ilustrado interativo, um simulador que monta a mensagem de reserva para o WhatsApp, checklist do que levar e perguntas frequentes. Visual de pôster com letras estêncil, rosa, turquesa e amarelo.">
+<meta name="description" content="Passeios de barco, buggy e quadriciclo em Arraial do Cabo - RJ com a Ana Flor Tour. Monte seu passeio e reserve direto pelo WhatsApp.">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="assets/logo.webp" type="image/webp">
+<meta property="og:title" content="Ana Flor Tour · Arraial do Cabo">
+<meta property="og:description" content="Mar, areia e poeira. Passeios de barco, buggy e quadriciclo em Arraial do Cabo.">
+<meta property="og:image" content="assets/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;800;900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#121110;
+  --ink-2:#2a2724;
+  --sand:#f3ecdf;
+  --sand-2:#e9dfcc;
+  --paper:#fbf8f2;
+  --pink:#e8138c;
+  --pink-d:#b80c6c;
+  --indigo:#2a1fa3;
+  --sun:#ffbf1f;
+  --sea:#11b4ae;
+  --sea-d:#06807f;
+  --sea-l:#7fe3d6;
+  --deep:#0a4f63;
+  --stencil:"Big Shoulders Stencil Display", Impact, sans-serif;
+  --sans:"Bricolage Grotesque", system-ui, sans-serif;
+  --hand:"Caveat", cursive;
+  --r:18px;
+  --wrap:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--sans);background:var(--sand);color:var(--ink);font-size:17px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer;color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* grain overlay, echoes the distressed logo */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.07;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- header ---------- */
+.top{position:fixed;inset:0 0 auto 0;z-index:100;transition:background .3s, box-shadow .3s, transform .35s}
+.top.solid{background:rgba(243,236,223,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.top.hide{transform:translateY(-100%)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:50px;height:50px;border-radius:50%;background:#fff;box-shadow:0 2px 0 var(--ink)}
+.brand b{font-family:var(--stencil);font-size:26px;letter-spacing:.02em;line-height:.9;font-weight:900}
+.brand b small{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.24em;font-weight:700;text-transform:uppercase;color:var(--pink)}
+.nav{display:flex;gap:6px;align-items:center}
+.nav a{text-decoration:none;font-weight:600;font-size:15px;padding:8px 14px;border-radius:99px;transition:background .2s}
+.nav a:hover{background:rgba(0,0,0,.06)}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;border:2px solid var(--ink);border-radius:99px;padding:12px 22px;background:var(--ink);color:var(--paper);transition:transform .2s, box-shadow .2s, background .2s;white-space:nowrap}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--pink)}
+.btn.pink{background:var(--pink);border-color:var(--ink);color:#fff}
+.btn.pink:hover{box-shadow:4px 4px 0 var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn svg{width:20px;height:20px;flex:none}
+.nav .btn{padding:10px 18px;font-size:15px}
+.menu-t{display:none;background:none;border:2px solid var(--ink);border-radius:99px;width:46px;height:46px;align-items:center;justify-content:center}
+.menu-t span,.menu-t span::before,.menu-t span::after{display:block;width:18px;height:2px;background:var(--ink);position:relative;transition:.3s}
+.menu-t span::before,.menu-t span::after{content:"";position:absolute;left:0}
+.menu-t span::before{top:-6px}.menu-t span::after{top:6px}
+.open .menu-t span{background:transparent}
+.open .menu-t span::before{top:0;transform:rotate(45deg)}
+.open .menu-t span::after{top:0;transform:rotate(-45deg)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;padding-top:110px;display:flex;flex-direction:column;overflow:hidden;background:var(--sand)}
+.hero-copy{width:100%;position:relative;z-index:3;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:start}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+.kicker::before{content:"";width:34px;height:2px;background:var(--pink)}
+.hero h1{font-family:var(--stencil);font-weight:900;font-size:clamp(64px,11.5vw,178px);line-height:.82;letter-spacing:-.005em;text-transform:uppercase;margin-top:18px}
+.hero h1 .l{display:block;overflow:hidden}
+.hero h1 .l span{display:inline-block;transform:translateY(105%);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 .l:nth-child(2) span{animation-delay:.1s}
+.hero h1 .l:nth-child(3) span{animation-delay:.2s}
+.hero h1 em{font-style:normal;color:var(--pink)}
+.hero h1 .amp{font-family:var(--hand);color:var(--indigo);font-size:.62em;text-transform:none;vertical-align:.18em;margin-right:.08em}
+@keyframes rise{to{transform:none}}
+.hero-side{padding-top:46px;max-width:380px;justify-self:end}
+.hero-side p{font-size:19px;line-height:1.5}
+.hero-side p strong{background:linear-gradient(transparent 62%, var(--sun) 62%);font-weight:700}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.badge{position:absolute;right:max(24px, calc((100vw - var(--wrap))/2 + 24px));top:58%;width:170px;height:170px;z-index:4}
+.badge .ring{position:absolute;inset:0;animation:spin 22s linear infinite}
+.badge .ring text{font-family:var(--sans);font-weight:800;font-size:11.5px;letter-spacing:.26em;fill:var(--ink)}
+.badge img{position:absolute;inset:26px;width:calc(100% - 52px);height:calc(100% - 52px);border-radius:50%;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scene{position:relative;margin-top:auto;z-index:1;height:clamp(260px,38vw,470px)}
+.scene svg{position:absolute;bottom:0;left:0;width:100%;height:100%}
+.wave1{animation:drift 9s ease-in-out infinite alternate}
+.wave2{animation:drift 7s ease-in-out infinite alternate-reverse}
+.wave3{animation:drift 11s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-30px)}to{transform:translateX(30px)}}
+.boat-bob{animation:bob 4s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-7px) rotate(1.5deg)}}
+.hand-note{position:absolute;z-index:4;font-family:var(--hand);font-size:26px;color:var(--ink);transform:rotate(-6deg);bottom:clamp(180px,25vw,320px);left:max(24px, calc((100vw - var(--wrap))/2 + 40px))}
+.hand-note svg{width:90px;margin:4px 0 0 60px}
+
+/* ---------- ticker ---------- */
+.ticker{background:var(--ink);color:var(--sand);overflow:hidden;border-block:3px solid var(--ink);position:relative;z-index:5}
+.ticker .track{display:flex;width:max-content;animation:tick 38s linear infinite}
+.ticker span{font-family:var(--stencil);font-weight:800;font-size:30px;text-transform:uppercase;padding:14px 26px;display:flex;align-items:center;gap:26px;white-space:nowrap}
+.ticker span::after{content:"";width:16px;height:16px;flex:none;background:var(--pink);clip-path:polygon(50% 0,61% 35%,100% 50%,61% 65%,50% 100%,39% 65%,0 50%,39% 35%)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ---------- section heads ---------- */
+section{position:relative}
+.sec{padding:120px 0}
+.sec-head{display:grid;grid-template-columns:auto 1fr;gap:28px 60px;align-items:end;margin-bottom:60px}
+.num{font-family:var(--stencil);font-size:20px;font-weight:800;border:2px solid currentColor;border-radius:99px;padding:4px 14px;display:inline-block;letter-spacing:.1em}
+.sec-head h2{font-family:var(--stencil);font-weight:900;font-size:clamp(48px,7vw,104px);line-height:.86;text-transform:uppercase;margin-top:14px}
+.sec-head p{max-width:440px;font-size:18px;justify-self:end}
+
+/* ---------- tours (ticket cards) ---------- */
+.tours{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.ticket{background:var(--paper);border:2px solid var(--ink);border-radius:var(--r);display:flex;flex-direction:column;position:relative;transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s}
+.ticket:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:8px 10px 0 var(--ink)}
+.ticket:nth-child(2):hover{transform:translateY(-6px) rotate(.4deg)}
+.t-art{height:230px;border-radius:calc(var(--r) - 2px) calc(var(--r) - 2px) 0 0;overflow:hidden;position:relative;border-bottom:2px solid var(--ink)}
+.t-art svg{width:100%;height:100%}
+.t-tag{position:absolute;top:14px;left:14px;background:var(--paper);border:2px solid var(--ink);border-radius:99px;font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:4px 12px}
+.t-body{padding:24px 24px 18px;flex:1;display:flex;flex-direction:column}
+.t-body h3{font-family:var(--stencil);font-weight:900;font-size:46px;line-height:.9;text-transform:uppercase}
+.t-body .sub{color:var(--ink-2);margin:10px 0 18px;font-size:16px}
+.stops{list-style:none;display:flex;flex-direction:column;gap:0;margin-bottom:18px;position:relative}
+.stops li{padding:6px 0 6px 26px;position:relative;font-weight:600;font-size:15.5px}
+.stops li::before{content:"";position:absolute;left:4px;top:13px;width:10px;height:10px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);z-index:1}
+.stops li:not(:last-child)::after{content:"";position:absolute;left:8px;top:22px;bottom:-12px;border-left:2px dashed rgba(0,0,0,.35)}
+.stops li:first-child::before{background:var(--pink)}
+.perf{position:relative;height:2px;margin:6px -2px 0;background-image:linear-gradient(90deg,var(--ink) 50%,transparent 50%);background-size:12px 2px}
+.perf::before,.perf::after{content:"";position:absolute;top:-14px;width:28px;height:28px;border-radius:50%;background:var(--sand);border:2px solid var(--ink)}
+.perf::before{left:-16px;clip-path:inset(0 0 0 50%)}
+.perf::after{right:-16px;clip-path:inset(0 50% 0 0)}
+.t-stub{padding:16px 24px 22px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;align-items:center}
+.t-stub dl{display:contents}
+.t-stub .dt{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#6b645c}
+.t-stub .dd{font-weight:800;font-size:16px}
+.t-stub .cell{display:flex;flex-direction:column}
+.t-stub .btn{grid-column:1 / -1;justify-content:center;margin-top:6px}
+
+/* ---------- map ---------- */
+.map-sec{background:var(--deep);color:var(--sand);overflow:hidden}
+.map-sec .sec-head p{color:#cfe8e6}
+.map-grid{display:grid;grid-template-columns:330px 1fr;gap:40px;align-items:start}
+.filters{display:flex;flex-direction:column;gap:12px}
+.filter{display:flex;align-items:center;gap:14px;text-align:left;background:transparent;border:2px solid rgba(243,236,223,.3);border-radius:14px;padding:14px 16px;color:var(--sand);transition:.25s}
+.filter:hover{border-color:var(--sand)}
+.filter i{width:16px;height:16px;border-radius:50%;flex:none;border:2px solid var(--sand)}
+.filter b{font-family:var(--stencil);font-size:26px;font-weight:800;text-transform:uppercase;line-height:1}
+.filter small{display:block;font-size:13px;opacity:.75;font-weight:500}
+.filter[aria-pressed="true"]{background:var(--sand);color:var(--ink);border-color:var(--sand)}
+.filter[aria-pressed="true"] i{border-color:var(--ink)}
+.filter[data-f="barco"] i{background:var(--sun)}
+.filter[data-f="buggy"] i{background:var(--pink)}
+.filter[data-f="quad"] i{background:#a7f05a}
+.filter[data-f="all"] i{background:conic-gradient(var(--sun) 0 33%,var(--pink) 0 66%,#a7f05a 0)}
+.spot-info{margin-top:16px;border-top:1px solid rgba(243,236,223,.25);padding-top:18px;min-height:150px}
+.spot-info h4{font-family:var(--stencil);font-size:32px;text-transform:uppercase;line-height:1;font-weight:900;color:var(--sun)}
+.spot-info p{font-size:15.5px;margin-top:8px;color:#d9ecea}
+.map-wrap{position:relative;background:#0c6a7d;border-radius:24px;border:2px solid rgba(243,236,223,.25);overflow:hidden}
+.map-wrap svg{width:100%;height:auto}
+.map-note{position:absolute;left:18px;bottom:14px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.route{fill:none;stroke-width:4;stroke-linecap:round;stroke-dasharray:2 10;transition:opacity .4s}
+.route.off{opacity:.08}
+.pin{cursor:pointer;transition:opacity .35s}
+.pin.off{opacity:.18;pointer-events:none}
+.pin circle.dot{transition:r .2s}
+.pin:hover circle.dot,.pin.active circle.dot{r:11}
+.pin .pulse{animation:pulse 2.2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.4);opacity:0}}
+.pin text{font-family:var(--sans);font-weight:700;font-size:15px;fill:var(--sand);paint-order:stroke;stroke:#0c6a7d;stroke-width:5px}
+.pin:focus{outline:none}
+.pin:focus-visible circle.dot{stroke:#fff;stroke-width:4}
+
+/* ---------- why / about ---------- */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.about-art{position:relative;aspect-ratio:1/1;max-width:520px}
+.about-art .disc{position:absolute;inset:0;border-radius:50%;background:var(--pink);overflow:hidden;border:2px solid var(--ink)}
+.about-art .disc svg{width:100%;height:100%}
+.about-art .logo-float{position:absolute;width:42%;right:-4%;bottom:-2%;border-radius:50%;background:#fff;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);transform:rotate(-8deg)}
+.about-art .sticker{position:absolute;left:-2%;top:6%;background:var(--sun);border:2px solid var(--ink);font-family:var(--hand);font-size:28px;padding:6px 18px;transform:rotate(-8deg);border-radius:6px;box-shadow:3px 3px 0 var(--ink)}
+.about h2{font-family:var(--stencil);font-weight:900;font-size:clamp(46px,6vw,88px);line-height:.88;text-transform:uppercase;margin:14px 0 24px}
+.about h2 em{font-style:normal;color:var(--pink)}
+.about p{font-size:18.5px;margin-bottom:16px;max-width:540px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:36px;border-top:2px solid var(--ink)}
+.facts div{padding:18px 14px 0 0}
+.facts b{font-family:var(--stencil);font-size:50px;font-weight:900;line-height:1;display:block}
+.facts span{font-size:14px;font-weight:600;color:var(--ink-2)}
+
+/* ---------- builder ---------- */
+.builder-sec{background:var(--pink);color:#fff;overflow:hidden}
+.builder-sec .num{color:#fff}
+.builder-sec .sec-head p{color:#ffe3f1}
+.builder{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:stretch}
+.b-form{background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:24px;padding:34px;box-shadow:10px 10px 0 var(--ink)}
+.field{margin-bottom:26px}
+.field > label,.field > .lbl{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:99px;padding:10px 18px;font-weight:700;cursor:pointer;transition:.2s;user-select:none}
+.chip span:hover{background:var(--sand)}
+.chip input:checked + span{background:var(--ink);color:var(--paper)}
+.chip input:focus-visible + span{outline:3px solid var(--indigo);outline-offset:2px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.inp{width:100%;font:inherit;font-weight:600;border:2px solid var(--ink);border-radius:12px;padding:12px 14px;background:#fff;color:var(--ink)}
+.inp:focus{outline:3px solid var(--indigo);outline-offset:1px}
+.stepper{display:flex;align-items:center;border:2px solid var(--ink);border-radius:12px;background:#fff;overflow:hidden}
+.stepper button{width:48px;height:48px;border:0;background:transparent;font-size:22px;font-weight:800}
+.stepper button:hover{background:var(--sand)}
+.stepper output{flex:1;text-align:center;font-weight:800;font-size:18px}
+.b-preview{background:var(--ink);color:var(--sand);border-radius:24px;padding:30px;display:flex;flex-direction:column;border:2px solid var(--ink);position:relative}
+.b-preview .lbl{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:var(--sun)}
+.bubble{background:#dcf8c6;color:#111;border-radius:16px 16px 16px 4px;padding:18px 20px;margin:18px 0 24px;white-space:pre-line;font-size:16px;line-height:1.5;position:relative;flex:1;min-height:220px}
+.bubble::after{content:"✓✓";position:absolute;right:14px;bottom:8px;font-size:12px;color:#34b7f1;letter-spacing:-2px}
+.b-preview .btn{justify-content:center;background:#25d366;border-color:#25d366;color:#0b2b18;font-size:18px;padding:16px}
+.b-preview .btn:hover{box-shadow:4px 4px 0 var(--pink)}
+.b-preview small{display:block;margin-top:12px;opacity:.6;font-size:13px;text-align:center}
+
+/* ---------- steps ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s;border-top:2px solid var(--ink)}
+.step{padding:28px 26px 10px 0;position:relative}
+.step:not(:last-child){border-right:2px dashed rgba(0,0,0,.25);margin-right:26px}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:var(--stencil);font-weight:900;font-size:64px;line-height:1;color:var(--pink);display:block;margin-bottom:10px}
+.step h3{font-size:21px;font-weight:800;margin-bottom:6px}
+.step p{font-size:16px;color:var(--ink-2)}
+
+/* ---------- pack list ---------- */
+.pack-sec{background:var(--sun)}
+.pack{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:start}
+.pack h2{font-family:var(--stencil);font-weight:900;font-size:clamp(48px,7vw,100px);line-height:.86;text-transform:uppercase;margin:14px 0 20px}
+.pack .intro p{font-size:18px;max-width:420px}
+.pack .meter{margin-top:30px;max-width:420px}
+.meter-bar{height:16px;border:2px solid var(--ink);border-radius:99px;overflow:hidden;background:var(--paper)}
+.meter-bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .4s cubic-bezier(.2,.8,.2,1)}
+.meter p{font-weight:800;margin-top:10px;font-size:16px}
+.checks{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.checks label{display:flex;align-items:center;gap:14px;background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:14px 16px;cursor:pointer;font-weight:700;transition:.2s}
+.checks label:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
+.checks input{appearance:none;width:24px;height:24px;border:2px solid var(--ink);border-radius:7px;flex:none;display:grid;place-items:center;background:#fff;cursor:pointer}
+.checks input:checked{background:var(--pink)}
+.checks input:checked::after{content:"";width:7px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.checks input:checked + span{text-decoration:line-through;text-decoration-thickness:2px;opacity:.55}
+.checks small{display:block;font-weight:500;font-size:13px;color:var(--ink-2)}
+
+/* ---------- faq ---------- */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}
+.faq h2{font-family:var(--stencil);font-weight:900;font-size:clamp(48px,7vw,100px);line-height:.86;text-transform:uppercase;margin:14px 0 20px;position:sticky;top:110px}
+.faq-side{position:relative}
+.faq-side .sticky{position:sticky;top:110px}
+.faq-side .sticky h2{position:static}
+details{border-bottom:2px solid var(--ink)}
+details:first-of-type{border-top:2px solid var(--ink)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;font-weight:800;font-size:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--stencil);font-size:40px;line-height:.6;transition:transform .3s;color:var(--pink);flex:none}
+details[open] summary::after{transform:rotate(45deg)}
+details .ans{padding:0 50px 26px 0;font-size:17px;color:var(--ink-2)}
+
+/* ---------- final cta + footer ---------- */
+.cta{background:var(--ink);color:var(--sand);text-align:center;padding:140px 0 0;overflow:hidden}
+.cta h2{font-family:var(--stencil);font-weight:900;font-size:clamp(60px,12vw,190px);line-height:.82;text-transform:uppercase}
+.cta h2 em{font-style:normal;color:var(--pink)}
+.cta h2 .sun{color:var(--sun)}
+.cta p{font-size:20px;max-width:560px;margin:28px auto 34px;color:#d6cfc3}
+.cta .btn{font-size:19px;padding:18px 32px}
+.cta-scene{margin-top:90px;height:200px;position:relative}
+.cta-scene svg{position:absolute;bottom:0;width:100%;height:100%}
+footer{background:var(--deep);color:#cfe8e6;padding:60px 0 30px;font-size:15px}
+.foot{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px}
+.foot h4{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--sun);margin-bottom:14px}
+.foot ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.foot a{text-decoration:none}
+.foot a:hover{color:#fff;text-decoration:underline}
+.foot .brand b{color:var(--sand)}
+.foot .brand + p{margin-top:16px;max-width:300px}
+.legal{margin-top:50px;padding-top:22px;border-top:1px solid rgba(255,255,255,.15);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px;opacity:.7}
+
+/* floating whatsapp */
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:90;width:62px;height:62px;border-radius:50%;background:#25d366;display:grid;place-items:center;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .25s;transform:scale(0)}
+.wa-float.show{transform:scale(1)}
+.wa-float:hover{transform:scale(1.08) rotate(-6deg)}
+.wa-float svg{width:32px;height:32px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  .tours{grid-template-columns:1fr 1fr}
+  .tours .ticket:last-child{grid-column:1 / -1;max-width:calc(50% - 14px)}
+  .map-grid{grid-template-columns:1fr}
+  .filters{flex-direction:row;flex-wrap:wrap}
+  .filter{flex:1 1 200px}
+  .steps{grid-template-columns:1fr 1fr}
+  .step:nth-child(2){border-right:0;margin-right:0}
+  .foot{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  body{font-size:16px}
+  .nav{position:fixed;inset:76px 0 auto 0;background:var(--sand);flex-direction:column;align-items:stretch;padding:16px 24px 26px;gap:4px;border-bottom:2px solid var(--ink);transform:translateY(-130%);transition:transform .4s cubic-bezier(.2,.8,.2,1);z-index:-1}
+  .open .nav{transform:none}
+  .nav a{font-size:20px;padding:12px 6px;font-family:var(--stencil);font-weight:800;text-transform:uppercase}
+  .nav .btn{justify-content:center;font-family:var(--sans);font-size:17px;text-transform:none;margin-top:10px}
+  .menu-t{display:flex}
+  .top{background:rgba(243,236,223,.95)}
+  .hero{padding-top:100px}
+  .hero-copy{grid-template-columns:1fr;gap:6px}
+  .hero-side{justify-self:start;padding-top:10px}
+  .badge{width:118px;height:118px;top:auto;bottom:clamp(150px,34vw,260px);right:16px}
+  .badge .ring text{font-size:12.5px}
+  .badge img{inset:20px;width:calc(100% - 40px);height:calc(100% - 40px)}
+  .hand-note{display:none}
+  .sec{padding:84px 0}
+  .sec-head{grid-template-columns:1fr;gap:16px;margin-bottom:40px}
+  .sec-head p{justify-self:start}
+  .tours{grid-template-columns:1fr}
+  .tours .ticket:last-child{max-width:none}
+  .about{grid-template-columns:1fr;gap:50px}
+  .about-art{max-width:400px;margin:0 auto;width:88%}
+  .builder{grid-template-columns:1fr}
+  .b-form{padding:24px;box-shadow:6px 6px 0 var(--ink)}
+  .pack{grid-template-columns:1fr;gap:34px}
+  .checks{grid-template-columns:1fr}
+  .faq{grid-template-columns:1fr;gap:10px}
+  .faq-side .sticky{position:static}
+  summary{font-size:18px}
+  details .ans{padding-right:0}
+  .ticker span{font-size:24px}
+  .cta{padding-top:100px}
+  .cta-scene{margin-top:60px;height:130px}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:1fr}
+  .step{border-right:0 !important;margin-right:0 !important;border-bottom:2px dashed rgba(0,0,0,.25);padding-bottom:22px}
+  .row2{grid-template-columns:1fr}
+  .facts b{font-size:38px}
+  .foot{grid-template-columns:1fr}
+  .filter b{font-size:22px}
+  .pin text{display:none}
+  .pin circle.dot{r:13}
+  .pin:hover circle.dot,.pin.active circle.dot{r:16}
+  .brand b{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .hero h1 .l span{transform:none}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ======= HEADER ======= -->
+<header class="top" id="top">
+  <div class="wrap">
+    <a href="#inicio" class="brand" aria-label="Ana Flor Tour, voltar ao início">
+      <img src="assets/logo.webp" alt="" width="50" height="50">
+      <b>Ana Flor<small>Tour · Arraial</small></b>
+    </a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#passeios">Passeios</a>
+      <a href="#mapa">Roteiros</a>
+      <a href="#sobre">Quem somos</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="#reservar" class="btn pink">Montar meu passeio</a>
+    </nav>
+    <button class="menu-t" id="menuT" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><span></span></button>
+  </div>
+</header>
+
+<main>
+<!-- ======= HERO ======= -->
+<section class="hero" id="inicio">
+  <div class="wrap hero-copy">
+    <div>
+      <span class="kicker">Arraial do Cabo · RJ</span>
+      <h1>
+        <span class="l"><span>Mar<em>,</em></span></span>
+        <span class="l"><span>areia <span class="amp">&amp;</span></span></span>
+        <span class="l"><span><em>poeira.</em></span></span>
+      </h1>
+    </div>
+    <div class="hero-side">
+      <p>Passeios de <strong>barco, buggy e quadriciclo</strong> pela água mais azul do Rio de Janeiro, com quem conhece cada prainha, duna e mirante de Arraial.</p>
+      <div class="hero-ctas">
+        <a href="#reservar" class="btn pink">Montar meu passeio
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#passeios" class="btn ghost">Ver passeios</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="badge" aria-hidden="true">
+    <svg class="ring" viewBox="0 0 170 170">
+      <defs><path id="circ" d="M85,85 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs>
+      <text><textPath href="#circ">ANA FLOR TOUR ✿ ARRAIAL DO CABO ✿ RJ ✿ </textPath></text>
+    </svg>
+    <img src="assets/logo.webp" alt="">
+  </div>
+
+  <div class="hand-note" aria-hidden="true">o "Caribe brasileiro" é aqui
+    <svg viewBox="0 0 90 60" fill="none" stroke="#121110" stroke-width="2.5" stroke-linecap="round"><path d="M5 5c20 5 40 20 55 45"/><path d="M48 44l13 8 2-15"/></svg>
+  </div>
+
+  <!-- illustrated scene -->
+  <div class="scene" aria-hidden="true">
+    <svg viewBox="0 0 1440 470" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#7fe3d6"/>
+          <stop offset=".35" stop-color="#11b4ae"/>
+          <stop offset="1" stop-color="#0a4f63"/>
+        </linearGradient>
+        <radialGradient id="sunG" cx=".5" cy=".4" r=".6">
+          <stop offset="0" stop-color="#ffd84a"/><stop offset="1" stop-color="#ff9e1b"/>
+        </radialGradient>
+      </defs>
+      <!-- sun -->
+      <circle cx="1010" cy="170" r="118" fill="url(#sunG)"/>
+      <!-- far island (Ilha do Cabo Frio vibe) -->
+      <path d="M700 300 C760 250 800 205 860 190 C905 178 930 150 975 160 C1030 172 1050 230 1110 240 C1160 248 1200 280 1260 300 Z" fill="#121110"/>
+      <path d="M1180 300 C1230 250 1270 235 1320 220 C1370 205 1410 230 1440 250 L1440 300 Z" fill="#2a2724"/>
+      <!-- sea layers -->
+      <rect x="0" y="295" width="1440" height="180" fill="url(#sea)"/>
+      <g class="wave3"><path d="M-60 318 Q 60 306 180 318 T 420 318 T 660 318 T 900 318 T 1140 318 T 1380 318 T 1620 318" stroke="#fbf8f2" stroke-width="3" fill="none" opacity=".7"/></g>
+      <g class="wave2"><path d="M-60 352 Q 80 336 220 352 T 500 352 T 780 352 T 1060 352 T 1340 352 T 1620 352" stroke="#fbf8f2" stroke-width="3" fill="none" opacity=".5"/></g>
+      <!-- boat -->
+      <g class="boat-bob">
+        <g transform="translate(330 300)">
+          <path d="M0 22 L150 22 L132 44 L18 44 Z" fill="#121110"/>
+          <path d="M28 22 L42 4 L104 4 L118 22 Z" fill="#fbf8f2" stroke="#121110" stroke-width="3"/>
+          <rect x="52" y="9" width="16" height="9" fill="#11b4ae"/><rect x="74" y="9" width="16" height="9" fill="#11b4ae"/>
+          <path d="M70 4 L70 -22 L94 -12 L70 -6" fill="#e8138c" stroke="#121110" stroke-width="2"/>
+          <path d="M-10 46 C 30 52 110 52 165 44" stroke="#fbf8f2" stroke-width="3" fill="none"/>
+        </g>
+      </g>
+      <!-- sand/dunes front -->
+      <path d="M0 400 C 180 360 330 380 520 400 C 700 420 820 380 1000 372 C 1160 366 1300 390 1440 380 L1440 470 L0 470 Z" fill="#f3ecdf"/>
+      <path d="M0 430 C 200 410 400 440 620 432 C 840 424 1000 444 1200 432 C 1320 426 1400 430 1440 432 L1440 470 L0 470Z" fill="#e9dfcc"/>
+      <!-- buggy tracks -->
+      <path d="M1440 420 C 1250 400 1100 430 950 440" stroke="#121110" stroke-width="2" stroke-dasharray="6 8" fill="none" opacity=".35"/>
+      <path d="M1440 428 C 1250 408 1100 438 950 448" stroke="#121110" stroke-width="2" stroke-dasharray="6 8" fill="none" opacity=".35"/>
+      <!-- buggy -->
+      <g transform="translate(860 378)">
+        <path d="M0 40 L20 22 L60 18 L80 2 L118 2 L132 22 L150 26 L154 42 Z" fill="#e8138c" stroke="#121110" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M78 2 L70 -20 L118 -20 L122 2" fill="none" stroke="#121110" stroke-width="4" stroke-linejoin="round"/>
+        <circle cx="34" cy="44" r="16" fill="#121110"/><circle cx="34" cy="44" r="6" fill="#f3ecdf"/>
+        <circle cx="128" cy="44" r="16" fill="#121110"/><circle cx="128" cy="44" r="6" fill="#f3ecdf"/>
+        <path d="M-30 46 q 10 -10 22 -4 M-48 36 q 12 -8 24 -2" stroke="#121110" stroke-width="2" fill="none" opacity=".4"/>
+      </g>
+      <!-- flower mark on sand -->
+      <g transform="translate(150 430)" fill="#e8138c">
+        <g id="petals"><ellipse cx="0" cy="-12" rx="5" ry="11"/><ellipse cx="0" cy="-12" rx="5" ry="11" transform="rotate(72)"/><ellipse cx="0" cy="-12" rx="5" ry="11" transform="rotate(144)"/><ellipse cx="0" cy="-12" rx="5" ry="11" transform="rotate(216)"/><ellipse cx="0" cy="-12" rx="5" ry="11" transform="rotate(288)"/></g>
+        <circle r="4" fill="#ffbf1f"/>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- ======= TICKER ======= -->
+<div class="ticker" aria-hidden="true">
+  <div class="track" id="track">
+    <span>Prainhas do Pontal do Atalaia</span><span>Praia do Forno</span><span>Ilha do Farol</span><span>Gruta Azul</span><span>Dunas</span><span>Praia Grande</span><span>Fenda de Nossa Senhora</span><span>Praia do Pontal</span><span>Mirante do Atalaia</span>
+  </div>
+</div>
+
+<!-- ======= PASSEIOS ======= -->
+<section class="sec" id="passeios">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv">
+        <span class="num">01 / Passeios</span>
+        <h2>Escolha<br>o seu ritmo</h2>
+      </div>
+      <p class="rv d1">Três jeitos de conhecer Arraial. Pela água, pela areia ou pela trilha. Dá pra fazer um de manhã e outro à tarde.</p>
+    </div>
+
+    <div class="tours">
+      <!-- BARCO -->
+      <article class="ticket rv">
+        <div class="t-art">
+          <svg viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="400" height="230" fill="#7fe3d6"/>
+            <circle cx="300" cy="70" r="44" fill="#ffbf1f"/>
+            <path d="M180 120 C 220 80 250 60 290 70 C 330 80 350 110 420 118 L420 130 L180 130Z" fill="#121110"/>
+            <rect y="125" width="400" height="105" fill="#11b4ae"/>
+            <rect y="170" width="400" height="60" fill="#06807f"/>
+            <path d="M0 140 Q 50 130 100 140 T 200 140 T 300 140 T 400 140" stroke="#fbf8f2" stroke-width="3" fill="none"/>
+            <path d="M0 185 Q 50 175 100 185 T 200 185 T 300 185 T 400 185" stroke="#fbf8f2" stroke-width="3" fill="none" opacity=".5"/>
+            <g class="boat-bob"><g transform="translate(60 118)">
+              <path d="M0 20 L130 20 L114 40 L16 40Z" fill="#121110"/>
+              <path d="M24 20 L36 4 L92 4 L104 20Z" fill="#fbf8f2" stroke="#121110" stroke-width="3"/>
+              <path d="M62 4 L62 -18 L82 -10 L62 -5" fill="#e8138c" stroke="#121110" stroke-width="2"/>
+            </g></g>
+          </svg>
+          <span class="t-tag">Pela água</span>
+        </div>
+        <div class="t-body">
+          <h3>Passeio<br>de barco</h3>
+          <p class="sub">A volta clássica pelas águas transparentes, com paradas para mergulho e banho de mar.</p>
+          <ul class="stops">
+            <li>Saída da Praia dos Anjos</li>
+            <li>Prainhas do Pontal do Atalaia</li>
+            <li>Ilha do Farol</li>
+            <li>Gruta Azul e Fenda de N. Senhora</li>
+            <li>Praia do Forno</li>
+          </ul>
+        </div>
+        <div class="perf"></div>
+        <div class="t-stub">
+          <div class="cell"><span class="dt">Duração</span><span class="dd">≈ 4 horas</span></div>
+          <div class="cell"><span class="dt">Ideal para</span><span class="dd">Família toda</span></div>
+          <a class="btn" href="#reservar" data-pick="barco">Quero esse
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+
+      <!-- BUGGY -->
+      <article class="ticket rv d1">
+        <div class="t-art">
+          <svg viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="400" height="230" fill="#ffbf1f"/>
+            <circle cx="90" cy="70" r="38" fill="#fbf8f2" opacity=".7"/>
+            <path d="M0 140 C 80 90 160 90 230 130 C 290 160 340 110 400 100 L400 230 L0 230Z" fill="#e9dfcc"/>
+            <path d="M0 180 C 100 150 200 170 280 160 C 340 152 380 160 400 165 L400 230 L0 230Z" fill="#f3ecdf"/>
+            <path d="M0 196 C 120 176 240 200 400 186" stroke="#121110" stroke-dasharray="5 7" stroke-width="2" fill="none" opacity=".4"/>
+            <g transform="translate(140 126)">
+              <path d="M0 40 L20 22 L60 18 L80 2 L118 2 L132 22 L150 26 L154 42 Z" fill="#e8138c" stroke="#121110" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M78 2 L70 -20 L118 -20 L122 2" fill="none" stroke="#121110" stroke-width="4" stroke-linejoin="round"/>
+              <circle cx="34" cy="44" r="16" fill="#121110"/><circle cx="34" cy="44" r="6" fill="#ffbf1f"/>
+              <circle cx="128" cy="44" r="16" fill="#121110"/><circle cx="128" cy="44" r="6" fill="#ffbf1f"/>
+            </g>
+          </svg>
+          <span class="t-tag">Pela areia</span>
+        </div>
+        <div class="t-body">
+          <h3>Passeio<br>de buggy</h3>
+          <p class="sub">Vento no rosto, dunas e mirantes. O passeio mais divertido pra quem quer ver Arraial do alto.</p>
+          <ul class="stops">
+            <li>Busca no seu hotel ou pousada</li>
+            <li>Mirante do Pontal do Atalaia</li>
+            <li>Praia Grande</li>
+            <li>Dunas e Praia do Pontal</li>
+            <li>Lagoas da região</li>
+          </ul>
+        </div>
+        <div class="perf"></div>
+        <div class="t-stub">
+          <div class="cell"><span class="dt">Duração</span><span class="dd">≈ 4 horas</span></div>
+          <div class="cell"><span class="dt">Capacidade</span><span class="dd">Até 4 por buggy</span></div>
+          <a class="btn" href="#reservar" data-pick="buggy">Quero esse
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+
+      <!-- QUAD -->
+      <article class="ticket rv d2">
+        <div class="t-art">
+          <svg viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="400" height="230" fill="#2a1fa3"/>
+            <circle cx="320" cy="60" r="30" fill="#ffbf1f"/>
+            <g fill="#fbf8f2" opacity=".8"><circle cx="60" cy="40" r="1.6"/><circle cx="140" cy="28" r="1.2"/><circle cx="210" cy="56" r="1.4"/><circle cx="250" cy="22" r="1"/></g>
+            <path d="M-10 150 L 90 70 L 150 110 L 220 60 L 330 150Z" fill="#121110"/>
+            <path d="M0 160 C 100 140 200 150 400 135 L400 230 L0 230Z" fill="#e8138c"/>
+            <path d="M0 190 C 120 170 260 195 400 175 L400 230 L0 230Z" fill="#b80c6c"/>
+            <g transform="translate(140 118) rotate(-6)">
+              <rect x="20" y="10" width="90" height="22" rx="6" fill="#ffbf1f" stroke="#121110" stroke-width="3"/>
+              <path d="M44 10 L52 -10 L74 -10" stroke="#121110" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <path d="M70 -10 L86 -16" stroke="#121110" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="26" cy="38" r="17" fill="#121110"/><circle cx="26" cy="38" r="7" fill="#ffbf1f"/>
+              <circle cx="104" cy="38" r="17" fill="#121110"/><circle cx="104" cy="38" r="7" fill="#ffbf1f"/>
+              <path d="M-26 40 q 10 -10 22 -4 M-44 30 q 12 -8 24 -2" stroke="#fbf8f2" stroke-width="2" fill="none" opacity=".6"/>
+            </g>
+          </svg>
+          <span class="t-tag">Pela trilha</span>
+        </div>
+        <div class="t-body">
+          <h3>Passeio de<br>quadriciclo</h3>
+          <p class="sub">Você no comando. Trilhas, dunas e praias desertas com guia acompanhando o grupo todo o tempo.</p>
+          <ul class="stops">
+            <li>Instruções e equipamentos</li>
+            <li>Trilhas de areia</li>
+            <li>Dunas</li>
+            <li>Praia do Pontal</li>
+            <li>Paradas para fotos</li>
+          </ul>
+        </div>
+        <div class="perf"></div>
+        <div class="t-stub">
+          <div class="cell"><span class="dt">Duração</span><span class="dd">≈ 2 horas</span></div>
+          <div class="cell"><span class="dt">Por quadri</span><span class="dd">1 ou 2 pessoas</span></div>
+          <a class="btn" href="#reservar" data-pick="quad">Quero esse
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======= MAPA ======= -->
+<section class="sec map-sec" id="mapa">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv">
+        <span class="num">02 / Roteiros</span>
+        <h2>Por onde<br>a gente passa</h2>
+      </div>
+      <p class="rv d1">Toque em um passeio para ver o roteiro e em cada ponto do mapa para saber o que tem lá.</p>
+    </div>
+
+    <div class="map-grid">
+      <div class="rv">
+        <div class="filters" role="group" aria-label="Filtrar roteiro">
+          <button class="filter" data-f="all" aria-pressed="true"><i></i><span><b>Tudo</b><small>Todos os pontos</small></span></button>
+          <button class="filter" data-f="barco" aria-pressed="false"><i></i><span><b>Barco</b><small>Pelo mar</small></span></button>
+          <button class="filter" data-f="buggy" aria-pressed="false"><i></i><span><b>Buggy</b><small>Dunas e mirantes</small></span></button>
+          <button class="filter" data-f="quad" aria-pressed="false"><i></i><span><b>Quadriciclo</b><small>Trilhas e areia</small></span></button>
+        </div>
+        <div class="spot-info" id="spotInfo" aria-live="polite">
+          <h4>Arraial do Cabo</h4>
+          <p>Conhecida como a capital do mergulho e "Caribe brasileiro", graças à água fria e cristalina da ressurgência. Escolha um ponto no mapa.</p>
+        </div>
+      </div>
+
+      <div class="map-wrap rv d1">
+        <svg viewBox="0 0 800 560" role="img" aria-label="Mapa ilustrativo de Arraial do Cabo com os pontos dos passeios">
+          <defs>
+            <pattern id="wavesP" width="40" height="18" patternUnits="userSpaceOnUse">
+              <path d="M0 9 Q10 3 20 9 T40 9" stroke="#fff" stroke-opacity=".09" stroke-width="2" fill="none"/>
+            </pattern>
+          </defs>
+          <rect width="800" height="560" fill="url(#wavesP)"/>
+          <!-- mainland -->
+          <path d="M0 160 L0 0 L800 0 L800 40 C 740 60 700 110 660 150 C 640 175 610 190 600 230 C 592 260 610 300 590 330 C 570 356 540 350 520 330 C 500 312 470 300 440 290 C 380 270 300 268 200 262 C 120 258 50 262 0 270Z" fill="#f3ecdf"/>
+          <!-- lagoa over land -->
+          <path d="M0 40 C 80 30 170 60 260 50 C 330 44 360 70 340 100 C 300 140 160 120 60 140 C 30 146 10 150 0 150Z" fill="#11b4ae"/>
+          <text x="70" y="98" fill="#06374a" font-size="12" font-weight="800" letter-spacing="3" font-family="Bricolage Grotesque">LAGOA DE ARARUAMA</text>
+          <!-- dunes hatch -->
+          <g stroke="#d6c7a8" stroke-width="3" fill="none" stroke-linecap="round">
+            <path d="M120 200 q 20 -14 40 0"/><path d="M170 214 q 20 -14 40 0"/><path d="M230 196 q 20 -14 40 0"/><path d="M90 226 q 20 -14 40 0"/><path d="M280 218 q 20 -14 40 0"/>
+          </g>
+          <!-- town -->
+          <g fill="#d6c7a8"><rect x="470" y="200" width="14" height="14"/><rect x="490" y="190" width="12" height="18"/><rect x="508" y="206" width="16" height="12"/><rect x="530" y="196" width="12" height="14"/><rect x="480" y="222" width="12" height="12"/><rect x="500" y="230" width="16" height="10"/></g>
+          <text x="458" y="180" fill="#8a7d66" font-size="12" font-weight="800" letter-spacing="3" font-family="Bricolage Grotesque">CENTRO</text>
+          <!-- island -->
+          <path d="M560 410 C 590 380 640 370 690 380 C 740 390 770 420 760 460 C 750 500 700 520 650 512 C 600 504 560 470 560 440Z" fill="#f3ecdf"/>
+          <path d="M600 430 L640 400 L680 420 L720 404 L740 440" fill="none" stroke="#d6c7a8" stroke-width="3"/>
+          <text x="610" y="486" fill="#8a7d66" font-size="12" font-weight="800" letter-spacing="3" font-family="Bricolage Grotesque">ILHA DO CABO FRIO</text>
+          <!-- compass -->
+          <g transform="translate(740 80)" font-family="Big Shoulders Stencil Display" font-weight="800">
+            <circle r="26" fill="none" stroke="#f3ecdf" stroke-opacity=".5" stroke-width="2"/>
+            <path d="M0 -20 L6 0 L0 20 L-6 0Z" fill="#f3ecdf"/><path d="M0 -20 L6 0 L-6 0Z" fill="#e8138c"/>
+            <text y="-32" text-anchor="middle" fill="#f3ecdf" font-size="16">N</text>
+          </g>
+          <text x="40" y="420" fill="#cfe8e6" fill-opacity=".5" font-size="22" font-weight="800" letter-spacing="10" font-family="Bricolage Grotesque">OCEANO ATLÂNTICO</text>
+
+          <!-- routes -->
+          <path class="route" data-r="barco" stroke="#ffbf1f" d="M520 318 C 560 350 580 360 596 352 C 630 340 640 360 640 380 C 640 400 620 420 612 436 C 650 520 720 530 760 490 C 790 450 760 360 690 330 C 650 300 620 250 610 210"/>
+          <path class="route" data-r="buggy" stroke="#e8138c" d="M500 250 C 470 280 430 290 380 282 C 300 270 200 266 140 250 C 110 240 90 220 120 196 C 150 170 220 150 290 140"/>
+          <path class="route" data-r="quad" stroke="#a7f05a" d="M330 250 C 300 230 250 230 220 214 C 190 198 170 210 150 236 C 130 256 160 270 200 266"/>
+
+          <!-- pins -->
+          <g id="pins"></g>
+        </svg>
+        <span class="map-note">Mapa ilustrativo · fora de escala</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= SOBRE ======= -->
+<section class="sec" id="sobre">
+  <div class="wrap about">
+    <div class="about-art rv">
+      <div class="disc">
+        <svg viewBox="0 0 500 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="500" height="500" fill="#e8138c"/>
+          <circle cx="250" cy="230" r="120" fill="#ffbf1f"/>
+          <path d="M0 300 C 80 260 140 200 200 230 C 250 255 280 180 340 170 C 400 160 450 240 500 250 L500 500 L0 500Z" fill="#121110"/>
+          <rect y="330" width="500" height="170" fill="#11b4ae"/>
+          <path d="M0 350 Q 40 340 80 350 T 160 350 T 240 350 T 320 350 T 400 350 T 480 350 T 560 350" stroke="#fbf8f2" stroke-width="4" fill="none" class="wave2"/>
+          <path d="M0 400 Q 40 390 80 400 T 160 400 T 240 400 T 320 400 T 400 400 T 480 400 T 560 400" stroke="#fbf8f2" stroke-width="4" fill="none" opacity=".6" class="wave1"/>
+          <rect y="430" width="500" height="70" fill="#06807f"/>
+        </svg>
+      </div>
+      <span class="sticker">feito por gente daqui!</span>
+      <img class="logo-float" src="assets/logo.webp" alt="Logotipo da Ana Flor Tour">
+    </div>
+    <div>
+      <span class="kicker rv">03 / Quem somos</span>
+      <h2 class="rv d1">Passeio bom<br>é passeio <em>sem pressa</em></h2>
+      <p class="rv d1">A Ana Flor Tour nasceu da vontade de mostrar Arraial do Cabo do jeito que a gente gosta de ver: com tempo pra mergulhar, parar na foto, ouvir a história de cada praia e voltar com areia até no bolso.</p>
+      <p class="rv d2">Cuidamos de tudo, da reserva ao fim do passeio. Você só precisa escolher se vai pela água, pela areia ou pelos dois.</p>
+      <div class="facts rv d3">
+        <div><b>3</b><span>tipos de passeio</span></div>
+        <div><b>10+</b><span>praias e mirantes</span></div>
+        <div><b>1</b><span>conversa no WhatsApp pra reservar</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= COMO FUNCIONA ======= -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv">
+        <span class="num">04 / Como funciona</span>
+        <h2>Simples<br>assim</h2>
+      </div>
+      <p class="rv d1">Nada de cadastro, formulário gigante ou pagamento confuso. É conversa direta com a gente.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv"><h3>Monte seu passeio</h3><p>Escolha o passeio, a data e quantas pessoas vão no simulador logo abaixo.</p></div>
+      <div class="step rv d1"><h3>Mande no WhatsApp</h3><p>A mensagem já vai pronta. A gente responde com valores e horários disponíveis.</p></div>
+      <div class="step rv d2"><h3>Confirme a vaga</h3><p>Combinamos o ponto de encontro ou a busca na sua hospedagem.</p></div>
+      <div class="step rv d3"><h3>Aproveite</h3><p>Leve protetor, câmera e disposição. O resto é por nossa conta.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= BUILDER ======= -->
+<section class="sec builder-sec" id="reservar">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv">
+        <span class="num">05 / Reservar</span>
+        <h2>Monte o seu<br>passeio</h2>
+      </div>
+      <p class="rv d1">Preencha do seu jeito e veja a mensagem se formando ao lado. Um toque e ela chega pra gente no WhatsApp.</p>
+    </div>
+
+    <div class="builder">
+      <form class="b-form rv" id="bForm" onsubmit="return false">
+        <div class="field">
+          <span class="lbl">Quais passeios?</span>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="tour" value="barco"><span>Barco</span></label>
+            <label class="chip"><input type="checkbox" name="tour" value="buggy"><span>Buggy</span></label>
+            <label class="chip"><input type="checkbox" name="tour" value="quad"><span>Quadriciclo</span></label>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="fDate">Data</label>
+            <input class="inp" type="date" id="fDate">
+          </div>
+          <div class="field">
+            <span class="lbl">Período</span>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="per" value="Manhã" checked><span>Manhã</span></label>
+              <label class="chip"><input type="radio" name="per" value="Tarde"><span>Tarde</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <span class="lbl" id="lAd">Adultos</span>
+            <div class="stepper" data-step="ad" aria-labelledby="lAd">
+              <button type="button" data-d="-1" aria-label="Menos adultos">−</button>
+              <output id="oAd">2</output>
+              <button type="button" data-d="1" aria-label="Mais adultos">+</button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="lbl" id="lKid">Crianças</span>
+            <div class="stepper" data-step="kid" aria-labelledby="lKid">
+              <button type="button" data-d="-1" aria-label="Menos crianças">−</button>
+              <output id="oKid">0</output>
+              <button type="button" data-d="1" aria-label="Mais crianças">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="fName">Seu nome</label>
+            <input class="inp" type="text" id="fName" placeholder="Como podemos te chamar?" autocomplete="given-name">
+          </div>
+          <div class="field">
+            <label for="fStay">Onde vai se hospedar?</label>
+            <input class="inp" type="text" id="fStay" placeholder="Pousada, hotel ou bairro">
+          </div>
+        </div>
+      </form>
+
+      <div class="b-preview rv d1">
+        <span class="lbl">Prévia da sua mensagem</span>
+        <div class="bubble" id="bubble"></div>
+        <a class="btn" id="waSend" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3.2 29l7.3-1.9c1.8 1 3.8 1.5 5.9 1.5 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.3c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.3 1.1 1.2-4.2-.3-.4c-1.1-1.7-1.6-3.6-1.6-5.6 0-5.8 4.7-10.6 10.6-10.6s10.6 4.7 10.6 10.6-4.8 10.8-10.4 10.8zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.4z"/></svg>
+          Enviar no WhatsApp
+        </a>
+        <small>Resposta rápida em horário comercial</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= O QUE LEVAR ======= -->
+<section class="sec pack-sec" id="levar">
+  <div class="wrap pack">
+    <div class="intro">
+      <span class="num rv">06 / Checklist</span>
+      <h2 class="rv d1">O que<br>levar na<br>mochila</h2>
+      <p class="rv d2">Marque o que já separou. A gente avisa quando estiver tudo pronto.</p>
+      <div class="meter rv d3">
+        <div class="meter-bar"><i id="meterI"></i></div>
+        <p id="meterP">0 de 8 itens prontos</p>
+      </div>
+    </div>
+    <ul class="checks rv d1" id="checks">
+      <li><label><input type="checkbox"><span>Protetor solar<small>De preferência resistente à água</small></span></label></li>
+      <li><label><input type="checkbox"><span>Roupa de banho<small>Já vá vestido(a) por baixo</small></span></label></li>
+      <li><label><input type="checkbox"><span>Toalha<small>Pequena e leve</small></span></label></li>
+      <li><label><input type="checkbox"><span>Óculos de sol<small>Com cordinha, se tiver</small></span></label></li>
+      <li><label><input type="checkbox"><span>Água<small>Hidratação nunca é demais</small></span></label></li>
+      <li><label><input type="checkbox"><span>Boné ou chapéu<small>O sol de Arraial é forte</small></span></label></li>
+      <li><label><input type="checkbox"><span>Capinha à prova d'água<small>Para o celular no barco</small></span></label></li>
+      <li><label><input type="checkbox"><span>Documento com foto<small>Obrigatório no quadriciclo</small></span></label></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======= FAQ ======= -->
+<section class="sec" id="duvidas">
+  <div class="wrap faq">
+    <div class="faq-side">
+      <div class="sticky">
+        <span class="num rv">07 / Dúvidas</span>
+        <h2 class="rv d1">Perguntas<br>que todo<br>mundo faz</h2>
+      </div>
+    </div>
+    <div class="rv d1">
+      <details>
+        <summary>Qual a melhor época para os passeios?</summary>
+        <div class="ans">Arraial é bonita o ano todo. No verão o mar costuma estar mais calmo e o dia mais longo; no inverno a água fica ainda mais transparente. Em dias de mar agitado ou vento forte, a gente reagenda o passeio de barco sem custo.</div>
+      </details>
+      <details>
+        <summary>Precisa de habilitação para o quadriciclo?</summary>
+        <div class="ans">Para pilotar é preciso ser maior de idade e apresentar documento com foto. Menores podem ir como garupa, acompanhados de um responsável. Todos recebem instruções antes de sair e um guia acompanha o grupo.</div>
+      </details>
+      <details>
+        <summary>Vocês buscam no hotel ou pousada?</summary>
+        <div class="ans">No passeio de buggy, sim, a busca é feita na sua hospedagem em Arraial. Para barco e quadriciclo combinamos o ponto de encontro na hora da reserva.</div>
+      </details>
+      <details>
+        <summary>Criança pode ir?</summary>
+        <div class="ans">Pode e deve! O passeio de barco é perfeito para famílias. No buggy, crianças vão acompanhadas dos responsáveis. Conte na reserva a idade dos pequenos que a gente orienta certinho.</div>
+      </details>
+      <details>
+        <summary>O que não está incluso?</summary>
+        <div class="ans">Alimentação, bebidas, taxas de embarque e eventuais taxas ambientais cobradas pelo município ou pelas reservas ficam por conta do passageiro. Sempre avisamos antes, sem surpresa.</div>
+      </details>
+      <details>
+        <summary>Como faço para pagar?</summary>
+        <div class="ans">Tudo é combinado pelo WhatsApp. Aceitamos Pix, cartão e dinheiro. Para garantir a vaga em datas de alta temporada pode ser pedido um sinal.</div>
+      </details>
+      <details>
+        <summary>E se chover ou eu precisar cancelar?</summary>
+        <div class="ans">Se o tempo não colaborar, remarcamos para outro dia. Se for você quem precisa cancelar, é só avisar com antecedência pelo WhatsApp que a gente resolve.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ======= CTA ======= -->
+<section class="cta">
+  <div class="wrap">
+    <h2 class="rv">Arraial<br>tá te <em>esperando</em><span class="sun">.</span></h2>
+    <p class="rv d1">Fala com a gente agora e garanta seu passeio. A água é azul, o sol é certo e a vaga é limitada.</p>
+    <a href="#" class="btn pink rv d2 wa-link" target="_blank" rel="noopener">
+      <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3.2 29l7.3-1.9c1.8 1 3.8 1.5 5.9 1.5 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm5.8 15.4c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.4z"/></svg>
+      Chamar no WhatsApp
+    </a>
+  </div>
+  <div class="cta-scene" aria-hidden="true">
+    <svg viewBox="0 0 1440 200" preserveAspectRatio="none">
+      <path d="M0 80 C 200 40 300 120 520 90 C 700 64 820 20 1000 60 C 1180 100 1300 50 1440 70 L1440 200 L0 200Z" fill="#11b4ae" class="wave1"/>
+      <path d="M0 120 C 220 90 380 150 600 124 C 820 98 960 140 1200 120 C 1320 110 1400 116 1440 120 L1440 200 L0 200Z" fill="#06807f" class="wave2"/>
+      <path d="M0 160 C 240 140 420 180 720 164 C 1000 150 1200 176 1440 160 L1440 200 L0 200Z" fill="#0a4f63"/>
+    </svg>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#inicio" class="brand"><img src="assets/logo.webp" alt="" width="50" height="50"><b>Ana Flor<small>Tour · Arraial</small></b></a>
+        <p>Passeios de barco, buggy e quadriciclo em Arraial do Cabo, Rio de Janeiro.</p>
+      </div>
+      <div>
+        <h4>Passeios</h4>
+        <ul><li><a href="#passeios">Barco</a></li><li><a href="#passeios">Buggy</a></li><li><a href="#passeios">Quadriciclo</a></li><li><a href="#mapa">Roteiros no mapa</a></li></ul>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <ul><li><a href="#" class="wa-link" target="_blank" rel="noopener" id="footPhone">WhatsApp</a></li><li><a href="#" id="footIg" target="_blank" rel="noopener">Instagram</a></li><li>Arraial do Cabo · RJ</li></ul>
+      </div>
+      <div>
+        <h4>Ajuda</h4>
+        <ul><li><a href="#reservar">Como reservar</a></li><li><a href="#levar">O que levar</a></li><li><a href="#duvidas">Perguntas frequentes</a></li></ul>
+      </div>
+    </div>
+    <div class="legal"><span>© <span id="yr"></span> Ana Flor Tour. Todos os direitos reservados.</span><span>Feito com sal, sol e areia ✿</span></div>
+  </div>
+</footer>
+
+<a class="wa-float wa-link" href="#" target="_blank" rel="noopener" aria-label="Falar com a Ana Flor Tour no WhatsApp">
+  <svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3.2 29l7.3-1.9c1.8 1 3.8 1.5 5.9 1.5 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm5.8 15.4c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.4z"/></svg>
+</a>
+
+<script>
+/* ===================================================
+   CONFIGURAÇÃO — troque aqui os dados da empresa
+   =================================================== */
+const CONFIG = {
+  whatsapp: "5522999999999",          // DDI + DDD + número, só dígitos
+  instagram: "https://instagram.com/anaflortour"
+};
+
+const NAMES = {barco:"Passeio de barco", buggy:"Passeio de buggy", quad:"Passeio de quadriciclo"};
+const wa = (msg) => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+document.getElementById('footIg').href = CONFIG.instagram;
+document.querySelectorAll('.wa-link').forEach(a => a.href = wa("Olá, Ana Flor Tour! Vim pelo site e quero saber mais sobre os passeios em Arraial do Cabo."));
+
+/* ---- header behaviour ---- */
+const topBar = document.getElementById('top');
+const waFloat = document.querySelector('.wa-float');
+let lastY = 0;
+addEventListener('scroll', () => {
+  const y = scrollY;
+  topBar.classList.toggle('solid', y > 30);
+  topBar.classList.toggle('hide', y > 400 && y > lastY && !topBar.classList.contains('open'));
+  waFloat.classList.toggle('show', y > 500);
+  lastY = y;
+}, {passive:true});
+
+const menuT = document.getElementById('menuT');
+menuT.addEventListener('click', () => {
+  const o = topBar.classList.toggle('open');
+  menuT.setAttribute('aria-expanded', o);
+});
+document.querySelectorAll('#nav a').forEach(a => a.addEventListener('click', () => {
+  topBar.classList.remove('open'); menuT.setAttribute('aria-expanded', false);
+}));
+
+/* ---- ticker: duplicate for seamless loop ---- */
+const track = document.getElementById('track');
+track.innerHTML += track.innerHTML;
+
+/* ---- reveal on scroll ---- */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), {threshold:.12, rootMargin:"0px 0px -40px 0px"});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+/* ---- map ---- */
+const SPOTS = [
+  {id:"anjos",  x:520, y:318, name:"Praia dos Anjos",  t:["barco"], lx:-20, ly:30, anchor:"end",
+   d:"Ponto de saída dos barcos. Água calma, cheia de barquinhos coloridos e o cais de onde tudo começa."},
+  {id:"forno",  x:610, y:210, name:"Praia do Forno",  t:["barco"], lx:18, ly:5, anchor:"start",
+   d:"Areia avermelhada, água verde-esmeralda e cercada de vegetação. Uma das praias mais lindas do roteiro."},
+  {id:"pontal", x:596, y:352, name:"Prainhas do Atalaia", t:["barco","buggy"], lx:-16, ly:26, anchor:"end",
+   d:"Duas prainhas encaixadas entre pedras, com escadaria e vista que parece cartão-postal. Parada para banho."},
+  {id:"farol",  x:612, y:436, name:"Ilha do Farol",  t:["barco"], lx:-18, ly:6, anchor:"end",
+   d:"Considerada uma das praias mais bonitas do Brasil. Areia branquíssima e água de um azul difícil de acreditar."},
+  {id:"gruta",  x:760, y:490, name:"Gruta Azul",  t:["barco"], lx:-16, ly:32, anchor:"end",
+   d:"Caverna marinha onde a luz do sol deixa a água com um azul intenso. Vista de dentro do barco."},
+  {id:"fenda",  x:705, y:318, name:"Fenda de N. Senhora", t:["barco"], lx:0, ly:-18, anchor:"middle",
+   d:"Uma fenda gigante no paredão de pedra, com uma imagem de Nossa Senhora. Ponto de parada contemplativa."},
+  {id:"mirante",x:500, y:250, name:"Mirante do Atalaia", t:["buggy"], lx:14, ly:-12, anchor:"start",
+   d:"Vista de cima das prainhas e da ilha. O lugar preferido pra foto do grupo todo."},
+  {id:"grande", x:380, y:282, name:"Praia Grande", t:["buggy"], lx:0, ly:34, anchor:"middle",
+   d:"Mar aberto, ondas fortes e uma faixa de areia sem fim. A água mais gelada (e mais azul) de Arraial."},
+  {id:"pontalp",x:200, y:266, name:"Praia do Pontal", t:["buggy","quad"], lx:0, ly:34, anchor:"middle",
+   d:"Praia extensa e tranquila, ótima pra parar, molhar os pés e tirar fotos com o veículo."},
+  {id:"dunas",  x:150, y:236, name:"Dunas", t:["buggy","quad"], lx:-16, ly:-8, anchor:"end",
+   d:"Areia branca e fofa, sobe e desce que é pura adrenalina. O coração do passeio de quadriciclo."},
+  {id:"trilha", x:330, y:250, name:"Trilhas de areia", t:["quad"], lx:0, ly:-18, anchor:"middle",
+   d:"Caminhos de restinga entre a vegetação nativa, perfeitos pra pilotar com segurança."},
+  {id:"lagoa",  x:290, y:140, name:"Lagoas", t:["buggy"], lx:14, ly:-10, anchor:"start",
+   d:"Lagoas da região, de águas calmas e rasas, com aquele pôr do sol de cinema."}
+];
+const COLORS = {barco:"#ffbf1f", buggy:"#e8138c", quad:"#a7f05a"};
+const NS = "http://www.w3.org/2000/svg";
+const pinsG = document.getElementById('pins');
+const info = document.getElementById('spotInfo');
+SPOTS.forEach(s => {
+  const g = document.createElementNS(NS,'g');
+  g.setAttribute('class','pin'); g.setAttribute('tabindex','0'); g.setAttribute('role','button');
+  g.setAttribute('aria-label', s.name); g.dataset.t = s.t.join(' ');
+  const c = COLORS[s.t[0]];
+  g.innerHTML = `<circle class="pulse" cx="${s.x}" cy="${s.y}" r="9" fill="${c}"/>
+    <circle class="dot" cx="${s.x}" cy="${s.y}" r="8" fill="${c}" stroke="#121110" stroke-width="3"/>
+    <text x="${s.x + s.lx}" y="${s.y + s.ly}" text-anchor="${s.anchor}">${s.name}</text>`;
+  const show = () => {
+    document.querySelectorAll('.pin.active').forEach(p => p.classList.remove('active'));
+    g.classList.add('active');
+    const tags = s.t.map(t => NAMES[t].replace('Passeio de ','')).join(' · ');
+    info.innerHTML = `<h4>${s.name}</h4><p>${s.d}</p><p style="margin-top:10px;font-weight:700;color:#fff">No roteiro: ${tags}</p>`;
+  };
+  g.addEventListener('click', show);
+  g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(); }});
+  pinsG.appendChild(g);
+});
+document.querySelectorAll('.filter').forEach(b => b.addEventListener('click', () => {
+  const f = b.dataset.f;
+  document.querySelectorAll('.filter').forEach(x => x.setAttribute('aria-pressed', x === b));
+  document.querySelectorAll('.pin').forEach(p => p.classList.toggle('off', f !== 'all' && !p.dataset.t.split(' ').includes(f)));
+  document.querySelectorAll('.route').forEach(r => r.classList.toggle('off', f !== 'all' && r.dataset.r !== f));
+}));
+
+/* ---- booking builder ---- */
+const form = document.getElementById('bForm');
+const bubble = document.getElementById('bubble');
+const send = document.getElementById('waSend');
+const counts = {ad:2, kid:0};
+const dateIn = document.getElementById('fDate');
+const today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+dateIn.min = today.toISOString().slice(0,10);
+
+document.querySelectorAll('.stepper').forEach(st => {
+  const k = st.dataset.step, out = st.querySelector('output');
+  st.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => {
+    counts[k] = Math.max(k === 'ad' ? 1 : 0, Math.min(30, counts[k] + Number(btn.dataset.d)));
+    out.textContent = counts[k]; build();
+  }));
+});
+
+function fmtDate(v){
+  if (!v) return null;
+  const [y,m,d] = v.split('-').map(Number);
+  return new Date(y, m-1, d).toLocaleDateString('pt-BR', {weekday:'long', day:'numeric', month:'long'});
+}
+function build(){
+  const tours = [...form.querySelectorAll('input[name=tour]:checked')].map(i => NAMES[i.value]);
+  const per = form.querySelector('input[name=per]:checked').value;
+  const name = document.getElementById('fName').value.trim();
+  const stay = document.getElementById('fStay').value.trim();
+  const date = fmtDate(dateIn.value);
+  let ppl = `${counts.ad} adulto${counts.ad > 1 ? 's' : ''}`;
+  if (counts.kid) ppl += ` e ${counts.kid} criança${counts.kid > 1 ? 's' : ''}`;
+
+  let msg = `Olá, Ana Flor Tour! ${name ? `Aqui é ${name}. ` : ''}Quero reservar:\n\n`;
+  msg += `🌊 ${tours.length ? tours.join(' + ') : 'Ainda estou decidindo o passeio'}\n`;
+  msg += `📅 ${date ? date : 'Data a combinar'} · ${per}\n`;
+  msg += `👥 ${ppl}\n`;
+  if (stay) msg += `🏠 Hospedagem: ${stay}\n`;
+  msg += `\nPodem me passar valores e horários?`;
+  bubble.textContent = msg;
+  send.href = wa(msg);
+}
+form.addEventListener('input', build);
+form.addEventListener('change', build);
+build();
+
+/* "Quero esse" buttons preselect the tour */
+document.querySelectorAll('[data-pick]').forEach(a => a.addEventListener('click', () => {
+  form.querySelectorAll('input[name=tour]').forEach(i => i.checked = i.value === a.dataset.pick);
+  build();
+}));
+
+/* ---- checklist ---- */
+const checks = [...document.querySelectorAll('#checks input')];
+const meterI = document.getElementById('meterI'), meterP = document.getElementById('meterP');
+function meter(){
+  const n = checks.filter(c => c.checked).length;
+  meterI.style.width = (n / checks.length * 100) + '%';
+  meterP.textContent = n === checks.length ? 'Mochila pronta! Bora pra Arraial ✿' : `${n} de ${checks.length} itens prontos`;
+}
+checks.forEach(c => c.addEventListener('change', meter));
+</script>
+</body>
+</html>
