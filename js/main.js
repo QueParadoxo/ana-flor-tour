@@ -25,8 +25,10 @@ const desktopFino = () => matchMedia("(pointer: fine) and (min-width: 1024px)").
 const temGsap = typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined";
 
 /* ---------- WhatsApp ---------- */
+// Emojis de 4 bytes (🌸, 📅…) chegam como "�" no WhatsApp Desktop/Web: ficam de fora da mensagem.
+const semEmoji = (t) => t.replace(/[\u{1F000}-\u{1FFFF}\u{FE0F}\u{200D}]/gu, "").replace(/ {2,}/g, " ").replace(/[ \t]+\n/g, "\n").trim();
 const linkWhats = (texto) =>
-  `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(texto)}`;
+  `https://api.whatsapp.com/send?phone=${CONFIG.whatsapp}&text=${encodeURIComponent(semEmoji(texto))}`;
 
 function ligarWhats() {
   $$("[data-whats]").forEach((a) => {
@@ -155,12 +157,13 @@ function reserva() {
 
   const valorDe = (p) => p.unidade === "pessoa" ? p.preco * pessoas : p.preco * Math.ceil(pessoas / p.capacidade);
   const dataBR = (iso) => iso ? iso.split("-").reverse().join("/") : "";
+  const dataPassada = () => Boolean(campoData.value) && campoData.value < campoData.min;
 
   function mensagem() {
     const nome = $('[data-campo="nome"]').value.trim();
     const obs = $('[data-campo="obs"]').value.trim();
     const lista = PASSEIOS.filter((p) => escolhidos.has(p.id));
-    const linhas = ["Olá, Ana Flor Tour! 🌸", ""];
+    const linhas = ["Olá, Ana Flor Tour!", ""];
     if (nome) linhas.push(`Sou ${nome}.`);
     if (lista.length) {
       linhas.push(lista.length > 1 ? "Quero reservar estes passeios:" : "Quero reservar:");
@@ -169,11 +172,11 @@ function reserva() {
       linhas.push("Quero reservar um passeio.");
     }
     linhas.push("");
-    linhas.push(`📅 Data: ${dataBR(campoData.value) || "a combinar"}`);
-    linhas.push(`👥 Pessoas: ${pessoas}`);
-    if (obs) linhas.push(`📝 ${obs}`);
+    linhas.push(`*Data:* ${dataBR(campoData.value) || "a combinar"}`);
+    linhas.push(`*Pessoas:* ${pessoas}`);
+    if (obs) linhas.push(`*Obs.:* ${obs}`);
     if (lista.length) linhas.push("", `Estimativa do site: ${moeda.format(lista.reduce((s, p) => s + valorDe(p), 0))}`);
-    return linhas.join("\n");
+    return semEmoji(linhas.join("\n"));
   }
 
   function atualizar() {
@@ -187,7 +190,7 @@ function reserva() {
       b.setAttribute("aria-pressed", String(sim));
       $("span", b).textContent = sim ? "Na reserva" : "Quero esse";
     });
-    if (lista.length) aviso.textContent = "";
+    aviso.textContent = dataPassada() ? "Essa data já passou. Escolha hoje ou um dia mais pra frente." : (lista.length ? "" : aviso.textContent);
   }
 
   window.__alternarPasseio = (id, forcar) => {
@@ -213,6 +216,11 @@ function reserva() {
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
+    if (dataPassada()) {
+      aviso.textContent = "Essa data já passou. Escolha hoje ou um dia mais pra frente.";
+      campoData.focus();
+      return;
+    }
     if (!escolhidos.size) {
       aviso.textContent = "Escolha pelo menos um passeio ali em cima ✿";
       fichas.scrollIntoView({ behavior: "smooth", block: "center" });
