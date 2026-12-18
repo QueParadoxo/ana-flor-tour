@@ -234,9 +234,11 @@ html:not(.anima) .abertura { display: none; }
 .hero__sub em { font-family: var(--f-serif); font-style: italic; color: var(--agua); }
 .hero__acoes { display: flex; flex-wrap: wrap; gap: .7rem; }
 
+/* Selo preso ao bloco do título: nunca encosta no texto, qualquer que seja a altura da tela */
+.hero__marca { position: relative; }
 .selo {
   position: absolute; z-index: 3;
-  right: var(--margem); top: calc(var(--topo-h) + 4.5rem);
+  right: 0; bottom: 0;
   width: clamp(120px, 12vw, 172px); aspect-ratio: 1;
   display: grid; place-items: center;
 }
@@ -724,7 +726,7 @@ html.anima .hero__titulo .linha > span { transform: translateY(105%); }
   .topo__marca span { display: none; }
   .topo__cta span { display: none; }
   .topo__cta { padding: .78rem; }
-  .selo { top: calc(var(--topo-h) + 1.4rem); width: 92px; }
+  .selo { top: 0; bottom: auto; width: clamp(78px, 24vw, 104px); }
   .hero__titulo { font-size: clamp(4.4rem, min(21vw, 15vh), 9rem); }
   .hero__titulo .linha:nth-child(2) { padding-left: 0; }
   .hero__acoes { width: 100%; flex-direction: column; }

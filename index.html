@@ -104,11 +104,20 @@
 
     <div class="hero__conteudo">
       <p class="hero__coord mono" data-hero-item>22°57′S · 42°01′O &nbsp;/&nbsp; Arraial do Cabo, RJ</p>
-      <h1 class="hero__titulo" data-hero-titulo>
-        <span class="linha"><span>Terra,</span></span>
-        <span class="linha"><span>mar <i>&amp;</i></span></span>
-        <span class="linha"><span>ar<b class="ponto">.</b></span></span>
-      </h1>
+      <div class="hero__marca">
+        <h1 class="hero__titulo" data-hero-titulo>
+          <span class="linha"><span>Terra,</span></span>
+          <span class="linha"><span>mar <i>&amp;</i></span></span>
+          <span class="linha"><span>ar<b class="ponto">.</b></span></span>
+        </h1>
+        <div class="selo" data-hero-item aria-hidden="true">
+          <svg class="selo__texto" viewBox="0 0 200 200">
+            <defs><path id="circulo" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+            <text><textPath href="#circulo">ANA FLOR TOUR ✿ ARRAIAL DO CABO ✿ TERRA ✿ MAR ✿ AR ✿ </textPath></text>
+          </svg>
+          <svg class="selo__flor"><use href="#flor"/></svg>
+        </div>
+      </div>
       <div class="hero__rodape">
         <p class="hero__sub" data-hero-item>
           Barco, mergulho, bugre, quadriciclo e paramotor no <em>Caribe brasileiro</em>.
@@ -121,13 +130,6 @@
       </div>
     </div>
 
-    <div class="selo" data-hero-item aria-hidden="true">
-      <svg class="selo__texto" viewBox="0 0 200 200">
-        <defs><path id="circulo" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
-        <text><textPath href="#circulo">ANA FLOR TOUR ✿ ARRAIAL DO CABO ✿ TERRA ✿ MAR ✿ AR ✿ </textPath></text>
-      </svg>
-      <svg class="selo__flor"><use href="#flor"/></svg>
-    </div>
 
     <a class="hero__rolar mono" href="#elementos" aria-label="Rolar para baixo"><span>role</span><i></i></a>
   </section>
