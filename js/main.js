@@ -25,8 +25,10 @@ const desktopFino = () => matchMedia("(pointer: fine) and (min-width: 1024px)").
 const temGsap = typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined";
 
 /* ---------- WhatsApp ---------- */
-// Emojis de 4 bytes (🌸, 📅…) chegam como "�" no WhatsApp Desktop/Web: ficam de fora da mensagem.
-const semEmoji = (t) => t.replace(/[\u{1F000}-\u{1FFFF}\u{FE0F}\u{200D}]/gu, "").replace(/ {2,}/g, " ").replace(/[ \t]+\n/g, "\n").trim();
+// Emojis de 4 bytes (🌸, 📅…) chegam como "�" no WhatsApp Desktop/Web.
+// Os de 3 bytes (☀️ ⏰ ✌️ ✍️ ✨…) passam normal, como o "•": a mensagem usa só esses,
+// e qualquer emoji de 4 bytes digitado pelo cliente é removido antes do envio.
+const semEmoji = (t) => t.replace(/[\u{10000}-\u{10FFFF}\u{200D}]/gu, "").replace(/ {2,}/g, " ").replace(/[ \t]+\n/g, "\n").trim();
 const linkWhats = (texto) =>
   `https://api.whatsapp.com/send?phone=${CONFIG.whatsapp}&text=${encodeURIComponent(semEmoji(texto))}`;
 
@@ -163,19 +165,19 @@ function reserva() {
     const nome = $('[data-campo="nome"]').value.trim();
     const obs = $('[data-campo="obs"]').value.trim();
     const lista = PASSEIOS.filter((p) => escolhidos.has(p.id));
-    const linhas = ["Olá, Ana Flor Tour!", ""];
+    const linhas = ["Olá, Ana Flor Tour! ☀️", ""];
     if (nome) linhas.push(`Sou ${nome}.`);
     if (lista.length) {
       linhas.push(lista.length > 1 ? "Quero reservar estes passeios:" : "Quero reservar:");
-      lista.forEach((p) => linhas.push(`• ${p.nome}`));
+      lista.forEach((p) => linhas.push(`✅ ${p.nome}`));
     } else {
       linhas.push("Quero reservar um passeio.");
     }
     linhas.push("");
-    linhas.push(`*Data:* ${dataBR(campoData.value) || "a combinar"}`);
-    linhas.push(`*Pessoas:* ${pessoas}`);
-    if (obs) linhas.push(`*Obs.:* ${obs}`);
-    if (lista.length) linhas.push("", `Estimativa do site: ${moeda.format(lista.reduce((s, p) => s + valorDe(p), 0))}`);
+    linhas.push(`⏰ *Data:* ${dataBR(campoData.value) || "a combinar"}`);
+    linhas.push(`✌️ *Pessoas:* ${pessoas}`);
+    if (obs) linhas.push(`✍️ *Obs.:* ${obs}`);
+    if (lista.length) linhas.push("", `✨ Estimativa do site: ${moeda.format(lista.reduce((s, p) => s + valorDe(p), 0))}`);
     return semEmoji(linhas.join("\n"));
   }
 
