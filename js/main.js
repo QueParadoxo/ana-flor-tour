@@ -376,7 +376,7 @@ function animar() {
   tl.to(".abertura__flor", { scale: 1.25, rotate: 200, duration: 0.9, ease: "power2.inOut" })
     .to(abertura, { yPercent: -100, duration: 1.1, ease: "expo.inOut" }, "+=0.05")
     .add(() => abertura.remove())
-    .from(".hero__poster, .hero__midia video", { scale: 1.18, duration: 2.2 }, "<0.1")
+    .from(".hero__poster, .hero__midia video", { scale: 1.1, duration: 2.2 }, "<0.1")
     .to(".hero__titulo .linha > span", { y: 0, duration: 1.4, stagger: 0.11 }, "<0.25")
     .to("[data-hero-item]", { opacity: 1, duration: 1.2, stagger: 0.08 }, "<0.45")
     .from("[data-hero-item]", { y: 20, duration: 1.2, stagger: 0.08, clearProps: "transform" }, "<");
@@ -428,7 +428,7 @@ function animar() {
     });
     cena.to(trilho, { x: () => -distancia(), ease: "none" }, 0)
         .fromTo(barra, { scaleX: 0 }, { scaleX: 1, ease: "none" }, 0);
-    $$(".card__midia", trilho).forEach((m) => cena.fromTo(m, { xPercent: -7 }, { xPercent: 7, ease: "none" }, 0));
+    $$(".card__midia", trilho).forEach((m) => cena.fromTo(m, { xPercent: -4 }, { xPercent: 4, ease: "none" }, 0));
     return () => secao.classList.remove("vitrine-ativa");
   });
 
@@ -439,7 +439,7 @@ function animar() {
     clipPath: "inset(0% 0% round 0px)", ease: "none",
     scrollTrigger: { trigger: ".imersao", start: "top 85%", end: "top 5%", scrub: true },
   });
-  gsap.fromTo(".imersao__janela video, .imersao__janela img", { scale: 1.2 }, {
+  gsap.fromTo(".imersao__janela video, .imersao__janela img", { scale: 1.08 }, {
     scale: 1, ease: "none",
     scrollTrigger: { trigger: ".imersao", start: "top bottom", end: "bottom top", scrub: true },
   });
