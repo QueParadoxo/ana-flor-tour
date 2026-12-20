@@ -18,3 +18,8 @@ Site estático (HTML + CSS + JS), sem build. Para testar localmente:
 Os loops em `videos/` foram gerados dos originais (`IMG_*.MP4`) com
 `ferramentas/gerar-videos.py`. **Não suba os `IMG_*.MP4` junto com o site**
 (são ~830 MB). Para publicar, basta: `index.html`, `css/`, `js/`, `assets/`, `videos/`.
+
+## Versão em espanhol (/es/)
+- `es/index.html` é **gerada** a partir do `index.html`: não edite ela direto.
+- Mudou algum texto em português? Rode `python ferramentas/gerar-es.py`. Se algum texto da lista de tradução não for mais encontrado, o script avisa qual atualizar.
+- Os textos da reserva e da mensagem do WhatsApp em espanhol ficam em `js/main.js`, no objeto `T`.

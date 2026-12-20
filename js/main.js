@@ -21,6 +21,50 @@ const PASSEIOS = [
   { id: "paramotor", nome: "Voo de paramotor",       elemento: "Ar",    tom: "var(--ceu)",  preco: null, unidade: "pessoa" },
 ];
 
+/* ---------- Idioma: a página em /es/ tem <html lang="es"> ---------- */
+const ES = document.documentElement.lang.startsWith("es");
+const T = ES ? {
+  menuAbrir: "Abrir menú", menuFechar: "Cerrar menú",
+  pessoa: "persona", consulta: "precio a consultar", aPartir: "desde ",
+  ola: "¡Hola, Ana Flor Tour! ☀️", sou: (n) => `Soy ${n}.`,
+  reservarVarios: "Quiero reservar estos paseos:", reservarUm: "Quiero reservar:", reservarAlgum: "Quiero reservar un paseo.",
+  data: "Fecha", pessoas: "Personas", obs: "Obs.", aCombinarData: "a acordar",
+  estimativa: "Estimación del sitio", valorCombinar: "Precio a acordar", aParte: "Aparte",
+  aCombinar: "A acordar",
+  dataPassada: "Esa fecha ya pasó. Elige hoy o un día más adelante.",
+  escolha: "Elige al menos un paseo arriba ✿",
+  entrou: (n) => `${n} se sumó a tu reserva`, saiu: (n) => `${n} salió de la reserva`,
+  naReserva: "En la reserva", queroEsse: "Lo quiero", verReserva: "Ver reserva",
+} : {
+  menuAbrir: "Abrir menu", menuFechar: "Fechar menu",
+  pessoa: "pessoa", consulta: "valor sob consulta", aPartir: "a partir de ",
+  ola: "Olá, Ana Flor Tour! ☀️", sou: (n) => `Sou ${n}.`,
+  reservarVarios: "Quero reservar estes passeios:", reservarUm: "Quero reservar:", reservarAlgum: "Quero reservar um passeio.",
+  data: "Data", pessoas: "Pessoas", obs: "Obs.", aCombinarData: "a combinar",
+  estimativa: "Estimativa do site", valorCombinar: "Valor a combinar", aParte: "À parte",
+  aCombinar: "A combinar",
+  dataPassada: "Essa data já passou. Escolha hoje ou um dia mais pra frente.",
+  escolha: "Escolha pelo menos um passeio ali em cima ✿",
+  entrou: (n) => `${n} entrou na sua reserva`, saiu: (n) => `${n} saiu da reserva`,
+  naReserva: "Na reserva", queroEsse: "Quero esse", verReserva: "Ver reserva",
+};
+if (ES) {
+  const es = {
+    barco: ["Paseo en barco"], cilindro: ["Buceo con tanque"], snorkel: ["Snorkel con tortugas"],
+    bugre: ["Buggy tradicional", "buggy"], arubinha: ["Buggy Arubinha", "buggy"],
+    quadri: ["Cuatriciclo por senderos", "cuatri"], paramotor: ["Vuelo en paramotor"],
+  };
+  const elementos = { Terra: "Tierra", Mar: "Mar", Ar: "Aire" };
+  PASSEIOS.forEach((p) => {
+    const [nome, rotulo] = es[p.id];
+    p.nome = nome;
+    if (rotulo) p.rotulo = rotulo;
+    p.elemento = elementos[p.elemento];
+    if (p.taxa === EMBARQUE) p.taxa = "embarque en el puerto R$ 15/persona";
+    else if (p.taxa) p.taxa = "entrada a la Ponta da Alcaira R$ 15";
+  });
+}
+
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const reduzido = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -69,7 +113,7 @@ function topo() {
   const gaveta = $("[data-gaveta]");
   const alternar = (abrir) => {
     botao.setAttribute("aria-expanded", String(abrir));
-    botao.setAttribute("aria-label", abrir ? "Fechar menu" : "Abrir menu");
+    botao.setAttribute("aria-label", abrir ? T.menuFechar : T.menuAbrir);
     gaveta.hidden = !abrir;
     document.documentElement.style.overflow = abrir ? "hidden" : "";
     if (abrir) t.classList.remove("escondido");
@@ -155,7 +199,7 @@ function reserva() {
     <button type="button" class="ficha" data-ficha="${p.id}" aria-pressed="false" style="--tom:${p.tom}">
       <span class="ficha__marca">${check}</span>
       <b>${p.nome}</b>
-      <small>${p.elemento} · ${p.preco == null ? "valor sob consulta" : `${p.tabela ? "a partir de " : ""}${moeda.format(p.preco)}/${p.rotulo || "pessoa"}`}</small>
+      <small>${p.elemento} · ${p.preco == null ? T.consulta : `${p.tabela ? T.aPartir : ""}${moeda.format(p.preco)}/${p.rotulo || T.pessoa}`}</small>
     </button>`).join("");
 
   // data mínima = hoje (fuso de Arraial)
@@ -182,41 +226,41 @@ function reserva() {
     const nome = $('[data-campo="nome"]').value.trim();
     const obs = $('[data-campo="obs"]').value.trim();
     const lista = PASSEIOS.filter((p) => escolhidos.has(p.id));
-    const linhas = ["Olá, Ana Flor Tour! ☀️", ""];
-    if (nome) linhas.push(`Sou ${nome}.`);
+    const linhas = [T.ola, ""];
+    if (nome) linhas.push(T.sou(nome));
     if (lista.length) {
-      linhas.push(lista.length > 1 ? "Quero reservar estes passeios:" : "Quero reservar:");
+      linhas.push(lista.length > 1 ? T.reservarVarios : T.reservarUm);
       lista.forEach((p) => linhas.push(`✅ ${p.nome}`));
     } else {
-      linhas.push("Quero reservar um passeio.");
+      linhas.push(T.reservarAlgum);
     }
     linhas.push("");
-    linhas.push(`⏰ *Data:* ${dataBR(campoData.value) || "a combinar"}`);
-    linhas.push(`✌️ *Pessoas:* ${pessoas}`);
-    if (obs) linhas.push(`✍️ *Obs.:* ${obs}`);
+    linhas.push(`⏰ *${T.data}:* ${dataBR(campoData.value) || T.aCombinarData}`);
+    linhas.push(`✌️ *${T.pessoas}:* ${pessoas}`);
+    if (obs) linhas.push(`✍️ *${T.obs}:* ${obs}`);
     const comPreco = lista.filter((p) => p.preco != null);
     const consulta = lista.filter((p) => p.preco == null);
     if (lista.length) linhas.push("");
-    if (comPreco.length) linhas.push(`✨ Estimativa do site: ${moeda.format(comPreco.reduce((s, p) => s + valorDe(p), 0))}`);
-    if (consulta.length) linhas.push(`❓ Valor a combinar: ${consulta.map((p) => p.nome).join(", ")}`);
+    if (comPreco.length) linhas.push(`✨ ${T.estimativa}: ${moeda.format(comPreco.reduce((s, p) => s + valorDe(p), 0))}`);
+    if (consulta.length) linhas.push(`❓ ${T.valorCombinar}: ${consulta.map((p) => p.nome).join(", ")}`);
     const taxas = taxasDe(lista);
-    if (taxas.length) linhas.push(`⚓ À parte: ${taxas.join(" · ")}`);
+    if (taxas.length) linhas.push(`⚓ ${T.aParte}: ${taxas.join(" · ")}`);
     return semEmoji(linhas.join("\n"));
   }
 
   function atualizar() {
     const lista = PASSEIOS.filter((p) => escolhidos.has(p.id));
     const comPreco = lista.filter((p) => p.preco != null);
-    total.textContent = !lista.length ? "—" : comPreco.length ? moeda.format(comPreco.reduce((s, p) => s + valorDe(p), 0)) : "A combinar";
+    total.textContent = !lista.length ? "—" : comPreco.length ? moeda.format(comPreco.reduce((s, p) => s + valorDe(p), 0)) : T.aCombinar;
     previaMsg.textContent = mensagem();
     previaMsg.classList.remove("digitando"); void previaMsg.offsetWidth; previaMsg.classList.add("digitando");
     $$("[data-ficha]").forEach((b) => b.setAttribute("aria-pressed", String(escolhidos.has(b.dataset.ficha))));
     $$("[data-quero]").forEach((b) => {
       const sim = escolhidos.has(b.dataset.quero);
       b.setAttribute("aria-pressed", String(sim));
-      $("span", b).textContent = sim ? "Na reserva" : "Quero esse";
+      $("span", b).textContent = sim ? T.naReserva : T.queroEsse;
     });
-    aviso.textContent = dataPassada() ? "Essa data já passou. Escolha hoje ou um dia mais pra frente." : (lista.length ? "" : aviso.textContent);
+    aviso.textContent = dataPassada() ? T.dataPassada : (lista.length ? "" : aviso.textContent);
   }
 
   window.__alternarPasseio = (id, forcar) => {
@@ -243,12 +287,12 @@ function reserva() {
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     if (dataPassada()) {
-      aviso.textContent = "Essa data já passou. Escolha hoje ou um dia mais pra frente.";
+      aviso.textContent = T.dataPassada;
       campoData.focus();
       return;
     }
     if (!escolhidos.size) {
-      aviso.textContent = "Escolha pelo menos um passeio ali em cima ✿";
+      aviso.textContent = T.escolha;
       fichas.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
@@ -259,7 +303,7 @@ function reserva() {
   $$("[data-quero]").forEach((b) => b.addEventListener("click", () => {
     const ligou = window.__alternarPasseio(b.dataset.quero);
     const p = PASSEIOS.find((x) => x.id === b.dataset.quero);
-    avisar(ligou ? `${p.nome} entrou na sua reserva` : `${p.nome} saiu da reserva`, ligou);
+    avisar(ligou ? T.entrou(p.nome) : T.saiu(p.nome), ligou);
   }));
   // Links que já chegam com um passeio marcado
   $$("[data-pre]").forEach((a) => a.addEventListener("click", () => window.__alternarPasseio(a.dataset.pre, true)));
@@ -277,7 +321,7 @@ function avisar(texto, comLink) {
     t.setAttribute("role", "status");
     document.body.appendChild(t);
   }
-  t.innerHTML = `<svg><use href="#flor"/></svg><span></span>${comLink ? '<a href="#reservar">Ver reserva</a>' : ""}`;
+  t.innerHTML = `<svg><use href="#flor"/></svg><span></span>${comLink ? `<a href="#reservar">${T.verReserva}</a>` : ""}`;
   $("span", t).textContent = texto;
   const link = $("a", t);
   if (link) link.addEventListener("click", (e) => { e.preventDefault(); irPara("#reservar"); t.classList.remove("visivel"); });
