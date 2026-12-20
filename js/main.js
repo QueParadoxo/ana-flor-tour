@@ -7,15 +7,18 @@ const CONFIG = {
   whatsapp: "5522999931892",
 };
 
-// ⚠️ Valores e detalhes de exemplo: troque pelos reais.
-// unidade: "pessoa" multiplica pelo grupo; "bugre"/"quadri" dividem o grupo pela capacidade.
+// Valores reais em INFORMACOES-PASSEIOS.md. ⚠️ Snorkel e paramotor ainda são exemplos.
+// unidade "pessoa": multiplica pelo grupo. "veiculo": divide o grupo pela capacidade;
+// com "tabela", o preço do veículo depende de quantas pessoas vão nele (mínimo 2).
+const EMBARQUE = "embarque no porto R$ 15/pessoa";
 const PASSEIOS = [
-  { id: "barco",     nome: "Passeio de barco",        elemento: "Mar",   tom: "var(--agua)", preco: 80,  unidade: "pessoa" },
-  { id: "cilindro",  nome: "Mergulho com cilindro",   elemento: "Mar",   tom: "var(--agua)", preco: 380, unidade: "pessoa" },
-  { id: "snorkel",   nome: "Snorkel com tartarugas",  elemento: "Mar",   tom: "var(--agua)", preco: 150, unidade: "pessoa" },
-  { id: "bugre",     nome: "Bugre pelas dunas",       elemento: "Terra", tom: "var(--flor)", preco: 450, unidade: "veiculo", capacidade: 4 },
-  { id: "quadri",    nome: "Quadriciclo na trilha",   elemento: "Terra", tom: "var(--sol)",  preco: 350, unidade: "veiculo", capacidade: 2 },
-  { id: "paramotor", nome: "Voo de paramotor",        elemento: "Ar",    tom: "var(--flor)", preco: 490, unidade: "pessoa" },
+  { id: "barco",     nome: "Passeio de barco",       elemento: "Mar",   tom: "var(--agua)", preco: 149.99, unidade: "pessoa", taxa: EMBARQUE },
+  { id: "cilindro",  nome: "Mergulho com cilindro",  elemento: "Mar",   tom: "var(--agua)", preco: 300, unidade: "pessoa", taxa: EMBARQUE },
+  { id: "snorkel",   nome: "Snorkel com tartarugas", elemento: "Mar",   tom: "var(--agua)", preco: 150, unidade: "pessoa" },
+  { id: "bugre",     nome: "Bugre tradicional",      elemento: "Terra", tom: "var(--flor)", preco: 300, unidade: "veiculo", capacidade: 4, tabela: { 2: 300, 3: 350, 4: 400 }, rotulo: "bugre" },
+  { id: "arubinha",  nome: "Bugre Arubinha",         elemento: "Terra", tom: "var(--flor)", preco: 650, unidade: "veiculo", capacidade: 4, tabela: { 2: 650, 3: 700, 4: 800 }, rotulo: "bugre", taxa: "entrada na Ponta da Alcaira R$ 15" },
+  { id: "quadri",    nome: "Quadriciclo na trilha",  elemento: "Terra", tom: "var(--sol)",  preco: 350, unidade: "veiculo", capacidade: 2, rotulo: "quadri" },
+  { id: "paramotor", nome: "Voo de paramotor",       elemento: "Ar",    tom: "var(--flor)", preco: 490, unidade: "pessoa" },
 ];
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -144,20 +147,33 @@ function reserva() {
   const escolhidos = new Set();
   let pessoas = 2;
 
-  const moeda = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+  const moedaBR = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: 0, maximumFractionDigits: 2 });
+  const moeda = { format: (v) => moedaBR.format(Math.round(v * 100) / 100).replace(/,(\d)$/, ",$10") };
   const check = '<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
 
   fichas.innerHTML = PASSEIOS.map((p) => `
     <button type="button" class="ficha" data-ficha="${p.id}" aria-pressed="false" style="--tom:${p.tom}">
       <span class="ficha__marca">${check}</span>
       <b>${p.nome}</b>
-      <small>${p.elemento} · ${moeda.format(p.preco)}/${p.unidade === "pessoa" ? "pessoa" : p.id}</small>
+      <small>${p.elemento} · ${p.tabela ? "a partir de " : ""}${moeda.format(p.preco)}/${p.rotulo || "pessoa"}</small>
     </button>`).join("");
 
   // data mínima = hoje (fuso de Arraial)
   campoData.min = new Date().toLocaleDateString("sv-SE", { timeZone: "America/Sao_Paulo" });
 
-  const valorDe = (p) => p.unidade === "pessoa" ? p.preco * pessoas : p.preco * Math.ceil(pessoas / p.capacidade);
+  const valorDe = (p) => {
+    if (p.unidade === "pessoa") return p.preco * pessoas;
+    const veiculos = Math.ceil(pessoas / p.capacidade);
+    if (!p.tabela) return p.preco * veiculos;
+    // divide o grupo da forma mais equilibrada entre os bugres (ex.: 5 pessoas = 3 + 2)
+    let soma = 0;
+    for (let i = 0; i < veiculos; i++) {
+      const nele = Math.floor(pessoas / veiculos) + (i < pessoas % veiculos ? 1 : 0);
+      soma += p.tabela[Math.max(2, nele)];
+    }
+    return soma;
+  };
+  const taxasDe = (lista) => [...new Set(lista.filter((p) => p.taxa).map((p) => p.taxa))];
   const dataBR = (iso) => iso ? iso.split("-").reverse().join("/") : "";
   const dataPassada = () => Boolean(campoData.value) && campoData.value < campoData.min;
 
@@ -178,6 +194,8 @@ function reserva() {
     linhas.push(`✌️ *Pessoas:* ${pessoas}`);
     if (obs) linhas.push(`✍️ *Obs.:* ${obs}`);
     if (lista.length) linhas.push("", `✨ Estimativa do site: ${moeda.format(lista.reduce((s, p) => s + valorDe(p), 0))}`);
+    const taxas = taxasDe(lista);
+    if (taxas.length) linhas.push(`⚓ À parte: ${taxas.join(" · ")}`);
     return semEmoji(linhas.join("\n"));
   }
 

@@ -32,9 +32,13 @@ JOBS = {
                           seg("IMG_8932", 57.5, 58.5)], 22),
     "card-cilindro": (C, [seg("IMG_8930", 44.3, 48.4), seg("IMG_8930", 58.9, 61.2), seg("IMG_8930", 42.8, 44.3)], 22),
     "card-snorkel":  (C, [seg("IMG_3006", 8.6, 15.6)], 22),
-    "card-bugre":    (C, [seg("IMG_6951", 58.5, 59.6), seg("IMG_6951", 36.5, 38.5), seg("IMG_6951", 43.0, 46.0)], 22),
+    "card-bugre":    (C, [seg("IMG_6287", 6.0, 7.0), seg("IMG_6287", 1.0, 2.0), seg("IMG_6287", 27.0, 29.0),
+                          seg("IMG_6287", 21.0, 23.0)], 22),
+    "card-arubinha": (C, [seg("IMG_6287", 17.0, 19.0), seg("IMG_6287", 29.0, 31.0), seg("IMG_6287", 37.0, 39.5),
+                          seg("IMG_6287", 34.0, 36.0)], 22),
     "card-quadri":   (C, [seg("IMG_3719", 14.4, 15.9), seg("IMG_3719", 17.5, 18.8), seg("IMG_3719", 44.1, 48.1)], 22),
-    "card-paramotor": (C, [seg("IMG_6951", 46.0, 48.0), seg("IMG_6951", 52.5, 55.0), seg("IMG_6951", 3.5, 5.0)], 22),
+    "card-paramotor": (C, [seg("IMG_4649.MOV", 15.0, 16.05), seg("IMG_4649.MOV", 25.0, 27.4),
+                           seg("IMG_4649.MOV", 13.4, 15.0), seg("IMG_4649.MOV", 23.6, 25.0)], 22),
     "loja":          ((1080, 1080), [seg("IMG_8930", 3.6, 5.9)], 22),
 }
 
@@ -52,11 +56,11 @@ def run(name, size, segs, crf):
     w, h = size
     args = [FF, "-hide_banner", "-loglevel", "error", "-y"]
     for f, a, b in segs:
-        args += ["-ss", f"{a:.2f}", "-t", f"{b - a:.2f}", "-i", os.path.join(SRC, f + ".MP4")]
+        args += ["-ss", f"{a:.2f}", "-t", f"{b - a:.2f}", "-i", os.path.join(SRC, f if "." in f else f + ".MP4")]
     chains = []
     for i in range(len(segs)):
         chains.append(
-            f"[{i}:v]fps=24,scale={w}:{h}:force_original_aspect_ratio=increase:flags=lanczos,"
+            f"[{i}:v:0]fps=24,scale={w}:{h}:force_original_aspect_ratio=increase:flags=lanczos,"
             f"crop={w}:{h},setsar=1,format=yuv420p[v{i}]"
         )
     joined = "".join(f"[v{i}]" for i in range(len(segs)))
