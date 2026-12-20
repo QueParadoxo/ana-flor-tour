@@ -249,6 +249,32 @@ html:not(.anima) .abertura { display: none; }
 .hero__sub { margin: 0; max-width: 33rem; color: var(--suave); font-size: clamp(1rem, .95rem + .3vw, 1.2rem); }
 .hero__sub em { font-family: var(--f-serif); font-style: italic; color: var(--agua); }
 .hero__acoes { display: flex; flex-wrap: wrap; gap: .7rem; }
+.hero__texto { display: grid; gap: 1rem; justify-items: start; }
+
+/* ---------- nota do Google ---------- */
+.nota-google {
+  display: inline-flex; align-items: center; gap: .55rem; flex-wrap: wrap;
+  padding: .5rem .95rem .5rem .6rem; border-radius: 999px;
+  background: rgb(246 239 226 / .08); box-shadow: inset 0 0 0 1px var(--linha);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  color: var(--areia); text-decoration: none; font-size: .86rem; line-height: 1.2;
+  transition: background .3s, box-shadow .3s;
+}
+.nota-google b {
+  display: grid; place-items: center; min-width: 2.35rem; height: 2.35rem; padding: 0 .35rem; border-radius: 999px;
+  background: var(--sol); color: var(--tinta); font: 800 1.15rem/1 var(--f-titulo); letter-spacing: .02em;
+}
+.nota-google__estrelas { display: inline-flex; gap: .1rem; color: var(--sol); }
+.nota-google__estrelas svg { width: .95rem; height: .95rem; }
+.nota-google > span:not(.nota-google__estrelas) { color: var(--suave); }
+.nota-google__seta { width: .95rem; height: .95rem; color: var(--suave); transition: transform .4s var(--ease); }
+.nota-google:hover { background: rgb(246 239 226 / .14); box-shadow: inset 0 0 0 1px rgb(255 198 41 / .55); }
+.nota-google:hover .nota-google__seta { transform: translateX(3px); color: var(--sol); }
+.nota-google--reserva { margin-top: .2rem; justify-self: start; }
+@media (min-width: 861px) {
+  /* no computador o selo fica no alto, à direita, na linha das coordenadas: não aumenta a altura do topo */
+  .hero .nota-google { position: absolute; top: calc(var(--topo-h) + 4rem - 1rem); right: var(--margem); }
+}
 
 /* Selo preso ao bloco do título: nunca encosta no texto, qualquer que seja a altura da tela */
 .hero__marca { position: relative; }

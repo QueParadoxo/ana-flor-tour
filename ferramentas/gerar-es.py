@@ -178,6 +178,9 @@ PARES = [
     ('Atendimento, check-in dos passeios e saída dos quadriciclos. No bugre, buscamos na sua pousada se você estiver nas partes baixas de Arraial.',
      'Atención, check-in de los paseos y salida de los cuatriciclos. En el buggy, te buscamos en tu posada si estás en la parte baja de Arraial.'),
     ('<span>Abrir no Maps</span>', '<span>Abrir en Maps</span>'),
+    ('<span>+240 avaliações no Google</span>', '<span>+240 reseñas en Google</span>'),
+    ('aria-label="Nota 5,0 de 5 no Google, com mais de 240 avaliações. Abrir no Google Maps"',
+     'aria-label="Calificación de 5,0 sobre 5 en Google, con más de 240 reseñas. Abrir en Google Maps"'),
     ('<span>Avisar que estou indo</span>', '<span>Avisar que voy</span>'),
 
     # ---------- dúvidas ----------

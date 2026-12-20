@@ -189,6 +189,10 @@ PARES = [
     ('Atendimento, check-in dos passeios e saída dos quadriciclos. No bugre, buscamos na sua pousada se você estiver nas partes baixas de Arraial.',
      'Customer service, tour check-in and ATV departures. For buggy tours, we pick you up at your guesthouse if you\'re staying in the lower parts of Arraial.'),
     ('<span>Abrir no Maps</span>', '<span>Open in Maps</span>'),
+    ('<b>5,0</b>', '<b>5.0</b>'),
+    ('<span>+240 avaliações no Google</span>', '<span>240+ Google reviews</span>'),
+    ('aria-label="Nota 5,0 de 5 no Google, com mais de 240 avaliações. Abrir no Google Maps"',
+     'aria-label="Rated 5.0 out of 5 on Google, with 240+ reviews. Open in Google Maps"'),
     ('<span>Avisar que estou indo</span>', '<span>Let us know you\'re on your way</span>'),
     ('title="Mapa: Rua Rebeche', 'title="Map: Rua Rebeche'),
 
