@@ -511,6 +511,23 @@ function animar() {
 }
 
 /* ---------- Links internos sem Lenis (ex.: "Ver os 6 passeios") ---------- */
+/* ---------- Selo: o texto ocupa a volta inteira, em qualquer navegador ---------- */
+// (o Firefox ignora textLength no textPath, então medimos e ajustamos o espaçamento)
+function ajustarSelo() {
+  const caminho = $("[data-selo-texto]");
+  if (!caminho) return;
+  const texto = caminho.parentNode;
+  const volta = 2 * Math.PI * 78; // raio do círculo do selo
+  const letras = [...caminho.textContent].length;
+  const medir = () => {
+    texto.style.letterSpacing = "0px";
+    const largura = texto.getComputedTextLength();
+    if (largura) texto.style.letterSpacing = `${Math.max(0, (volta - largura) / letras)}px`;
+  };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(medir);
+  addEventListener("resize", medir, { passive: true });
+}
+
 function ancoras() {
   $$('a[href^="#"]').forEach((a) => {
     const id = a.getAttribute("href");
@@ -535,3 +552,4 @@ profundidade();
 progressoNativo();
 animar();
 ancoras();
+ajustarSelo();
