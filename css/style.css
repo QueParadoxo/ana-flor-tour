@@ -12,6 +12,7 @@
   --flor-escura: #d1106f;
   --sol: #ffc629;
   --agua: #3ef0da;
+  --ceu: #8fd0ff;
   --agua-funda: #0b5f78;
   --areia: #f6efe2;
   --areia-2: #ece1cc;
@@ -81,7 +82,8 @@ button, input, textarea { font: inherit; color: inherit; }
 .cabeca__sub { color: var(--suave); max-width: 34rem; margin: 1.4rem 0 0; }
 
 /* Máscara das linhas (SplitText): folga para acentos e itálicos não serem cortados */
-.linha-s-mask { padding: .16em .06em .08em 0; margin: -.16em -.06em -.08em 0; }
+/* SplitText nomeia a máscara como "linha-s-mask" ou "linha-mask-s-mask" conforme a versão */
+.linha-s-mask, .linha-mask-s-mask { padding: .16em .06em .08em 0; margin: -.16em -.06em -.08em 0; }
 
 /* ---------- Botões ---------- */
 .botao {
@@ -243,7 +245,7 @@ html:not(.anima) .abertura { display: none; }
   display: grid; place-items: center;
 }
 .selo__texto { position: absolute; inset: 0; width: 100%; height: 100%; animation: girar 22s linear infinite; }
-.selo__texto text { fill: var(--areia); font-family: var(--f-mono); font-size: 13.2px; letter-spacing: 2.6px; }
+.selo__texto text { fill: var(--areia); font-family: var(--f-mono); font-size: 15.5px; letter-spacing: 0; }
 .selo__flor { width: 42%; height: 42%; color: var(--flor); filter: drop-shadow(0 0 18px rgb(255 46 147 / .55)); }
 
 .hero__rolar {
@@ -357,8 +359,7 @@ html:not(.anima) .elemento__nome { --fill: 100%; }
   background: linear-gradient(180deg, rgb(12 11 46 / .55) 0%, rgb(12 11 46 / 0) 26%, rgb(12 11 46 / .25) 48%, rgb(12 11 46 / .96) 86%);
 }
 .card__corpo { padding: 1.3rem; display: flex; flex-direction: column; height: 100%; }
-.card__topo { display: flex; justify-content: space-between; align-items: center; }
-.card__topo .mono { color: var(--areia); }
+.card__topo { display: flex; justify-content: flex-end; align-items: center; }
 .etiqueta {
   font-family: var(--f-mono); font-size: .66rem; letter-spacing: .12em; text-transform: uppercase;
   padding: .45rem .7rem; border-radius: 999px;

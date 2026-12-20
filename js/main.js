@@ -17,8 +17,8 @@ const PASSEIOS = [
   { id: "snorkel",   nome: "Snorkel com tartarugas", elemento: "Mar",   tom: "var(--agua)", preco: null, unidade: "pessoa" },
   { id: "bugre",     nome: "Bugre tradicional",      elemento: "Terra", tom: "var(--flor)", preco: 300, unidade: "veiculo", capacidade: 4, tabela: { 2: 300, 3: 350, 4: 400 }, rotulo: "bugre" },
   { id: "arubinha",  nome: "Bugre Arubinha",         elemento: "Terra", tom: "var(--flor)", preco: 650, unidade: "veiculo", capacidade: 4, tabela: { 2: 650, 3: 700, 4: 800 }, rotulo: "bugre", taxa: "entrada na Ponta da Alcaira R$ 15" },
-  { id: "quadri",    nome: "Quadriciclo na trilha",  elemento: "Terra", tom: "var(--sol)",  preco: 350, unidade: "veiculo", capacidade: 2, rotulo: "quadri" },
-  { id: "paramotor", nome: "Voo de paramotor",       elemento: "Ar",    tom: "var(--flor)", preco: null, unidade: "pessoa" },
+  { id: "quadri",    nome: "Quadriciclo na trilha",  elemento: "Terra", tom: "var(--flor)", preco: 350, unidade: "veiculo", capacidade: 2, rotulo: "quadri" },
+  { id: "paramotor", nome: "Voo de paramotor",       elemento: "Ar",    tom: "var(--ceu)",  preco: null, unidade: "pessoa" },
 ];
 
 const $ = (s, el = document) => el.querySelector(s);
