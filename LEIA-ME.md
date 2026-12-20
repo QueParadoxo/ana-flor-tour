@@ -19,13 +19,14 @@ Os loops em `videos/` foram gerados dos originais (`IMG_*.MP4`) com
 `ferramentas/gerar-videos.py`. **Não suba os `IMG_*.MP4` junto com o site**
 (são ~830 MB). Para publicar, basta: `index.html`, `css/`, `js/`, `assets/`, `videos/`.
 
-## Versão em espanhol (/es/)
-- `es/index.html` é **gerada** a partir do `index.html`: não edite ela direto.
-- Mudou algum texto em português? Rode `python ferramentas/gerar-es.py`. Se algum texto da lista de tradução não for mais encontrado, o script avisa qual atualizar.
-- Os textos da reserva e da mensagem do WhatsApp em espanhol ficam em `js/main.js`, no objeto `T`.
+## Versões em espanhol (/es/) e inglês (/en/)
+- `es/index.html` e `en/index.html` são **geradas** a partir do `index.html`: não edite elas direto.
+- Mudou algum texto em português? Rode `python ferramentas/gerar-es.py` e `python ferramentas/gerar-en.py`. Se algum texto da lista de tradução não for mais encontrado, o script avisa qual atualizar.
+- Os textos da reserva e da mensagem do WhatsApp nos três idiomas ficam em `js/main.js` (objetos `T` e `TRADUCAO`).
+- O seletor PT · ES · EN (topo e menu do celular) e os caminhos `../` ficam em `ferramentas/traducao.py`.
 
 ## Informações dos passeios (painel dos cards)
-- O conteúdo do painel "Informações" de cada card fica em `ferramentas/info-passeios.py` (português e espanhol lado a lado).
+- O conteúdo do painel "Informações" de cada card fica em `ferramentas/info-passeios.py` (português, espanhol e inglês lado a lado).
 - Mudou alguma informação? Edite a lista `PASSEIOS` desse arquivo e rode, nesta ordem:
-  `python ferramentas/info-passeios.py` e depois `python ferramentas/gerar-es.py`.
+  `python ferramentas/info-passeios.py`, `python ferramentas/gerar-es.py` e `python ferramentas/gerar-en.py`.
 - Desktop: o painel abre ao passar o mouse. Celular: botão "Informações" no topo do card.

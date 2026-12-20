@@ -1,133 +1,172 @@
-"""Painéis de informações dos cards de passeios (português e espanhol).
+"""Painéis de informações dos cards de passeios (português, espanhol e inglês).
 
 Uso:  python ferramentas/info-passeios.py
 - Coloca (ou atualiza) o painel de informações de cada card no index.html.
-- O gerar-es.py usa este mesmo arquivo para montar os painéis em espanhol.
-Para mudar uma informação: edite a lista PASSEIOS abaixo e rode este script e o gerar-es.py.
-Cada texto é um par (português, espanhol).
+- O gerar-es.py e o gerar-en.py usam este mesmo arquivo para montar os painéis traduzidos.
+Para mudar uma informação: edite a lista PASSEIOS abaixo e rode este script, o gerar-es.py e o gerar-en.py.
+Cada texto é um trio (português, espanhol, inglês). Um texto sozinho (sem parênteses) vale para os três.
 """
 import io, os, re
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-PAGAMENTO = ("Dinheiro ou Pix · cartão: consulte o valor", "Efectivo o Pix · tarjeta: consulta el valor")
-INCLUSO = ("Incluso", "Incluido")
-BOM_SABER = ("Bom saber", "Bueno saber")
-ROTEIRO = ("Roteiro", "Recorrido")
-VALORES_BUGRE = ("Valor por bugre", "Precio por buggy")
-BUGRE_VALORES = lambda a, b, c: [(("2 pessoas", "2 personas"), a), (("3 pessoas", "3 personas"), b), (("4 pessoas", "4 personas"), c)]
+PAGAMENTO = ("Dinheiro ou Pix · cartão: consulte o valor", "Efectivo o Pix · tarjeta: consulta el valor",
+             "Cash or Pix · card: ask for the price")
+INCLUSO = ("Incluso", "Incluido", "Included")
+BOM_SABER = ("Bom saber", "Bueno saber", "Good to know")
+ROTEIRO = ("Roteiro", "Recorrido", "Route")
+DURACAO = ("Duração", "Duración", "Duration")
+SAIDAS = ("Saídas", "Salidas", "Departures")
+LOCAL = ("Local", "Lugar", "Where")
+NAO_NADAR = ("<b>Não precisa saber nadar</b>", "<b>No hace falta saber nadar</b>", "<b>No need to know how to swim</b>")
+EMBARQUE = ("<b>Taxa de embarque no porto:</b> R$ 15 por pessoa, à parte",
+            "<b>Tasa de embarque en el puerto:</b> R$ 15 por persona, aparte",
+            "<b>Port boarding fee:</b> R$ 15 per person, paid separately")
+VALORES_BUGRE = ("Valor por bugre", "Precio por buggy", "Price per buggy")
+BUGRE_VALORES = lambda a, b, c: [(("2 pessoas", "2 personas", "2 people"), a), (("3 pessoas", "3 personas", "3 people"), b),
+                                 (("4 pessoas", "4 personas", "4 people"), c)]
 BUGRE_INCLUSO = [
-    ("Nosso motorista dirige", "Nuestro conductor maneja"),
-    ("Som do jeito que você quiser", "Música a tu gusto"),
-    ("Assistência de fotos grátis", "Ayuda con las fotos, gratis"),
-    ("Buscamos na pousada (partes baixas de Arraial)", "Te buscamos en la posada (parte baja de Arraial)"),
+    ("Nosso motorista dirige", "Nuestro conductor maneja", "Our driver does the driving"),
+    ("Som do jeito que você quiser", "Música a tu gusto", "Your choice of music"),
+    ("Assistência de fotos grátis", "Ayuda con las fotos, gratis", "Free help with photos"),
+    ("Buscamos na pousada (partes baixas de Arraial)", "Te buscamos en la posada (parte baja de Arraial)",
+     "Pick-up at your guesthouse (lower parts of Arraial)"),
+]
+BUGRE_SABER = [
+    ("Até 4 pessoas por bugre, contando crianças", "Hasta 4 personas por buggy, niños incluidos", "Up to 4 people per buggy, kids included"),
+    ("Cor do bugre conforme a disponibilidade do dia", "Color del buggy según la disponibilidad del día", "Buggy color depends on the day's availability"),
 ]
 
 # dados: (rótulo, valor) · secoes: (título, tipo, conteúdo) com tipo roteiro | lista | texto | valores
 PASSEIOS = {
     "barco": {
-        "dados": [(("Saída", "Salida"), ("11h", "11 h")), (("Duração", "Duración"), ("4 a 5 h", "4 a 5 h")),
-                  (("Check-in", "Check-in"), ("40 a 60 min antes", "40 a 60 min antes"))],
+        "dados": [(("Saída", "Salida", "Departure"), ("11h", "11 h", "11 am")), (DURACAO, ("4 a 5 h", "4 a 5 h", "4 to 5 h")),
+                  ("Check-in", ("40 a 60 min antes", "40 a 60 min antes", "40 to 60 min before"))],
         "secoes": [
             (ROTEIRO, "roteiro", ["Prainhas do Pontal do Atalaia", "Ilha do Farol", "Enseada do Forno", "Pedra do Gorila",
-                                  ("Fenda de Nossa Senhora", "Fenda de Nossa Senhora"), ("Impacto do Meteoro", "Impacto del Meteoro"), ("Gruta Azul", "Gruta Azul")]),
-            (INCLUSO, "lista", [("Barco com tobogã", "Barco con tobogán"), ("Água mineral liberada", "Agua mineral libre")]),
+                                  "Fenda de Nossa Senhora", ("Impacto do Meteoro", "Impacto del Meteoro", "Meteor Impact"), "Gruta Azul"]),
+            (INCLUSO, "lista", [("Barco com tobogã", "Barco con tobogán", "Boat with a water slide"),
+                                ("Água mineral liberada", "Agua mineral libre", "Free mineral water")]),
             (BOM_SABER, "lista", [
-                ("<b>Taxa de embarque no porto:</b> R$ 15 por pessoa, à parte", "<b>Tasa de embarque en el puerto:</b> R$ 15 por persona, aparte"),
-                ("Bar a bordo com petiscos, refrigerante, cerveja e caipirinha (à parte)", "Bar a bordo con picoteo, refrescos, cerveza y caipiriña (aparte)"),
-                ("O roteiro pode mudar conforme o clima do dia", "El recorrido puede cambiar según el clima del día"),
+                EMBARQUE,
+                ("Bar a bordo com petiscos, refrigerante, cerveja e caipirinha (à parte)",
+                 "Bar a bordo con picoteo, refrescos, cerveza y caipiriña (aparte)",
+                 "Bar on board with snacks, sodas, beer and caipirinhas (paid separately)"),
+                ("O roteiro pode mudar conforme o clima do dia", "El recorrido puede cambiar según el clima del día",
+                 "The route may change with the day's weather"),
             ]),
         ],
     },
     "cilindro": {
-        "dados": [(("Check-in", "Check-in"), ("8h na agência", "8 h en la agencia")), (("Embarque", "Embarque"), ("9h", "9 h")),
-                  (("Duração", "Duración"), ("4 h no total", "4 h en total")), (("Debaixo d'água", "Bajo el agua"), ("30 min", "30 min"))],
+        "dados": [("Check-in", ("8h na agência", "8 h en la agencia", "8 am at our office")),
+                  (("Embarque", "Embarque", "Boarding"), ("9h", "9 h", "9 am")),
+                  (DURACAO, ("4 h no total", "4 h en total", "4 h in total")), (("Debaixo d'água", "Bajo el agua", "Underwater"), "30 min")],
         "secoes": [
-            (("Local", "Lugar"), "texto", ("Ilha dos Porcos, ou o ponto com melhor visibilidade no dia.", "Ilha dos Porcos, o el punto con mejor visibilidad del día.")),
-            (INCLUSO, "lista", [("Todo o equipamento", "Todo el equipo"), ("Tour guiado pelo instrutor", "Recorrido guiado por el instructor"),
-                                ("Embarcação de 2 andares", "Embarcación de 2 pisos")]),
+            (LOCAL, "texto", ("Ilha dos Porcos, ou o ponto com melhor visibilidade no dia.", "Ilha dos Porcos, o el punto con mejor visibilidad del día.",
+                              "Ilha dos Porcos, or wherever visibility is best that day.")),
+            (INCLUSO, "lista", [("Todo o equipamento", "Todo el equipo", "All the gear"),
+                                ("Tour guiado pelo instrutor", "Recorrido guiado por el instructor", "Tour guided by the instructor"),
+                                ("Embarcação de 2 andares", "Embarcación de 2 pisos", "Two-deck boat")]),
             (BOM_SABER, "lista", [
-                ("<b>Não precisa saber nadar</b>", "<b>No hace falta saber nadar</b>"),
-                ("<b>Taxa de embarque no porto:</b> R$ 15 por pessoa, à parte", "<b>Tasa de embarque en el puerto:</b> R$ 15 por persona, aparte"),
+                NAO_NADAR, EMBARQUE,
                 ("Fotos subaquáticas profissionais, à parte: R$ 90 a R$ 100, enviadas em até 78h",
-                 "Fotos submarinas profesionales, aparte: R$ 90 a R$ 100, enviadas en hasta 78 h"),
+                 "Fotos submarinas profesionales, aparte: R$ 90 a R$ 100, enviadas en hasta 78 h",
+                 "Professional underwater photos, paid separately: R$ 90 to R$ 100, sent within 78 h"),
             ]),
         ],
     },
     "snorkel": {
-        "dados": [(("Duração", "Duración"), ("1h30", "1 h 30")), (("Local", "Lugar"), ("Prainha ou Graçainha", "Prainha o Graçainha"))],
+        "dados": [(DURACAO, ("1h30", "1 h 30", "1 h 30")), (LOCAL, ("Prainha ou Graçainha", "Prainha o Graçainha", "Prainha or Graçainha"))],
         "secoes": [
-            (("Como funciona", "Cómo funciona"), "texto", (
+            (("Como funciona", "Cómo funciona", "How it works"), "texto", (
                 "Aula introdutória e adaptação na beira da praia, com instruções e treino. Depois, a bancada de corais para fotos e contemplação. O local depende da maré.",
-                "Clase introductoria y adaptación en la orilla, con instrucciones y práctica. Después, el banco de corales para fotos y contemplación. El lugar depende de la marea.")),
-            (INCLUSO, "lista", [("Instrutor com você na água", "Instructor contigo en el agua"), ("Fotos de cortesia", "Fotos de cortesía")]),
+                "Clase introductoria y adaptación en la orilla, con instrucciones y práctica. Después, el banco de corales para fotos y contemplación. El lugar depende de la marea.",
+                "An intro lesson and practice at the water's edge, then out to the coral bank for photos and sightseeing. The spot depends on the tide.")),
+            (INCLUSO, "lista", [("Instrutor com você na água", "Instructor contigo en el agua", "An instructor with you in the water"),
+                                ("Fotos de cortesia", "Fotos de cortesía", "Complimentary photos")]),
             (BOM_SABER, "lista", [
-                ("<b>Não precisa saber nadar</b>", "<b>No hace falta saber nadar</b>"),
-                ("Acontece mesmo com chuva", "Se hace incluso con lluvia"),
-                ("Água sem visibilidade? Você reagenda ou pede o reembolso", "¿Agua sin visibilidad? Reprogramas o pides el reembolso"),
+                NAO_NADAR,
+                ("Acontece mesmo com chuva", "Se hace incluso con lluvia", "It goes ahead even in the rain"),
+                ("Água sem visibilidade? Você reagenda ou pede o reembolso", "¿Agua sin visibilidad? Reprogramas o pides el reembolso",
+                 "Poor visibility? You can reschedule or get a refund"),
             ]),
         ],
     },
     "bugre": {
-        "dados": [(("Saídas", "Salidas"), ("8h · 10h30 · 13h30 · 16h30", "8 h · 10:30 · 13:30 · 16:30")), (("Duração", "Duración"), ("2 h", "2 h"))],
+        "dados": [(SAIDAS, ("8h · 10h30 · 13h30 · 16h30", "8 h · 10:30 · 13:30 · 16:30", "8:00 · 10:30 · 13:30 · 16:30")), (DURACAO, "2 h")],
         "secoes": [
-            (ROTEIRO, "roteiro", ["Mirante da Prainha", "Curvinha do Pontal", "Praia do Pontal", ("Lagoa Vermelha e Praia do Foguete", "Lagoa Vermelha y Praia do Foguete"), "Praia Grande"]),
+            (ROTEIRO, "roteiro", ["Mirante da Prainha", "Curvinha do Pontal", "Praia do Pontal",
+                                  ("Lagoa Vermelha e Praia do Foguete", "Lagoa Vermelha y Praia do Foguete", "Lagoa Vermelha and Praia do Foguete"),
+                                  "Praia Grande"]),
             (VALORES_BUGRE, "valores", BUGRE_VALORES("R$ 300", "R$ 350", "R$ 400")),
             (INCLUSO, "lista", BUGRE_INCLUSO),
-            (BOM_SABER, "lista", [("Até 4 pessoas por bugre, contando crianças", "Hasta 4 personas por buggy, niños incluidos"),
-                                  ("Cor do bugre conforme a disponibilidade do dia", "Color del buggy según la disponibilidad del día")]),
+            (BOM_SABER, "lista", BUGRE_SABER),
         ],
     },
     "arubinha": {
-        "dados": [(("Saídas", "Salidas"), ("7h · 14h", "7 h · 14 h")), (("Duração", "Duración"), ("4 h, com ida e volta", "4 h, ida y vuelta incluidas"))],
+        "dados": [(SAIDAS, ("7h · 14h", "7 h · 14 h", "7:00 · 14:00")),
+                  (DURACAO, ("4 h, com ida e volta", "4 h, ida y vuelta incluidas", "4 h, round trip included"))],
         "secoes": [
-            (ROTEIRO, "roteiro", ["Mirante da Prainha", ("Pórtico de Arraial", "Pórtico de Arraial"), "Ponta da Alcaira",
-                                  ("Quiosque da Andréia, Caranguejo ou similar (Monte Alto)", "Quiosco de Andréia, Caranguejo o similar (Monte Alto)")]),
+            (ROTEIRO, "roteiro", ["Mirante da Prainha", "Pórtico de Arraial", "Ponta da Alcaira",
+                                  ("Quiosque da Andréia, Caranguejo ou similar (Monte Alto)", "Quiosco de Andréia, Caranguejo o similar (Monte Alto)",
+                                   "Quiosque da Andréia, Caranguejo or similar (Monte Alto)")]),
             (VALORES_BUGRE, "valores", BUGRE_VALORES("R$ 650", "R$ 700", "R$ 800")),
             (INCLUSO, "lista", BUGRE_INCLUSO),
-            (BOM_SABER, "lista", [("<b>Entrada na Ponta da Alcaira:</b> R$ 15, à parte", "<b>Entrada a la Ponta da Alcaira:</b> R$ 15, aparte"),
-                                  ("Até 4 pessoas por bugre, contando crianças", "Hasta 4 personas por buggy, niños incluidos"),
-                                  ("Cor do bugre conforme a disponibilidade do dia", "Color del buggy según la disponibilidad del día")]),
+            (BOM_SABER, "lista", [("<b>Entrada na Ponta da Alcaira:</b> R$ 15, à parte", "<b>Entrada a la Ponta da Alcaira:</b> R$ 15, aparte",
+                                   "<b>Ponta da Alcaira entry:</b> R$ 15, paid separately")] + BUGRE_SABER),
         ],
     },
     "quadri": {
-        "dados": [(("Saídas", "Salidas"), ("8h · 10h30 · 13h30 · 16h30", "8 h · 10:30 · 13:30 · 16:30")), (("Duração", "Duración"), ("2 h", "2 h")),
-                  (("Check-in", "Check-in"), ("40 min antes, na base", "40 min antes, en la base"))],
+        "dados": [(SAIDAS, ("8h · 10h30 · 13h30 · 16h30", "8 h · 10:30 · 13:30 · 16:30", "8:00 · 10:30 · 13:30 · 16:30")), (DURACAO, "2 h"),
+                  ("Check-in", ("40 min antes, na base", "40 min antes, en la base", "40 min before, at our base"))],
         "secoes": [
-            (ROTEIRO, "roteiro", ["Rebeche", ("Ruína da Álcalis", "Ruina da Álcalis"), "Trilha da Pedreira", "Lagoa Rosada", "Ponte Caída",
-                                  "Enseada do Gabriel", "Trilha Nova", ("Panorâmico do Pórtico", "Panorámico del Pórtico"),
-                                  ("Trilhas off-road 4x4", "Senderos off-road 4x4"), "Praia Grande"]),
-            (INCLUSO, "lista", [("Guia credenciado", "Guía acreditado"), ("Banheiro e chuveirão", "Baño y ducha"),
-                                ("Assistência de fotos grátis (no seu celular)", "Ayuda con las fotos, gratis (en tu celular)")]),
+            (ROTEIRO, "roteiro", ["Rebeche", ("Ruína da Álcalis", "Ruina da Álcalis", "Álcalis ruins"), "Trilha da Pedreira", "Lagoa Rosada",
+                                  "Ponte Caída", "Enseada do Gabriel", "Trilha Nova",
+                                  ("Panorâmico do Pórtico", "Panorámico del Pórtico", "Pórtico lookout"),
+                                  ("Trilhas off-road 4x4", "Senderos off-road 4x4", "4x4 off-road trails"), "Praia Grande"]),
+            (INCLUSO, "lista", [("Guia credenciado", "Guía acreditado", "Licensed guide"), ("Banheiro e chuveirão", "Baño y ducha", "Restroom and shower"),
+                                ("Assistência de fotos grátis (no seu celular)", "Ayuda con las fotos, gratis (en tu celular)",
+                                 "Free help with photos (on your phone)")]),
             (BOM_SABER, "lista", [
-                ("<b>Valor por quadri</b>, até 2 pessoas (piloto e garupa)", "<b>Precio por cuatri</b>, hasta 2 personas (conductor y acompañante)"),
-                ("<b>Obrigatório:</b> CNH de carro e sapato fechado (piloto e garupa)", "<b>Obligatorio:</b> licencia de conducir de auto y calzado cerrado (los dos)"),
-                ("Crianças a partir de 10 anos", "Niños desde 10 años"),
-                ("Automático ou semiautomático, conforme disponibilidade", "Automático o semiautomático, según disponibilidad"),
-                ("Fotos com o aparelho do guia: à parte, direto com ele", "Fotos con la cámara del guía: aparte, directo con él"),
+                ("<b>Valor por quadri</b>, até 2 pessoas (piloto e garupa)", "<b>Precio por cuatri</b>, hasta 2 personas (conductor y acompañante)",
+                 "<b>Price per ATV</b>, up to 2 people (driver and passenger)"),
+                ("<b>Obrigatório:</b> CNH de carro e sapato fechado (piloto e garupa)",
+                 "<b>Obligatorio:</b> licencia de conducir de auto y calzado cerrado (los dos)",
+                 "<b>Required:</b> a car driver's license and closed-toe shoes (both riders)"),
+                ("Crianças a partir de 10 anos", "Niños desde 10 años", "Kids from 10 years old"),
+                ("Automático ou semiautomático, conforme disponibilidade", "Automático o semiautomático, según disponibilidad",
+                 "Automatic or semi-automatic, depending on availability"),
+                ("Fotos com o aparelho do guia: à parte, direto com ele", "Fotos con la cámara del guía: aparte, directo con él",
+                 "Photos with the guide's camera: paid separately, directly to him"),
             ]),
         ],
     },
     "paramotor": {
-        "dados": [(("Voo", "Vuelo"), ("cerca de 15 min", "unos 15 min")), (("Valor", "Precio"), ("por pessoa", "por persona"))],
+        "dados": [(("Voo", "Vuelo", "Flight"), ("cerca de 15 min", "unos 15 min", "about 15 min")),
+                  (("Valor", "Precio", "Price"), ("por pessoa", "por persona", "per person"))],
         "secoes": [
-            (("Onde", "Dónde"), "texto", ("Sobre a Praia Grande ou a Praia do Pontal, conforme o clima do dia.",
-                                          "Sobre la Praia Grande o la Praia do Pontal, según el clima del día.")),
-            (INCLUSO, "lista", [("Voo duplo com instrutor", "Vuelo biplaza con instructor")]),
-            (BOM_SABER, "lista", [("Fotos e vídeos à parte (consulte o valor)", "Fotos y videos aparte (consulta el valor)"),
-                                  ("O roteiro do voo depende das condições do tempo", "La ruta del vuelo depende de las condiciones del tiempo")]),
+            (("Onde", "Dónde", "Where"), "texto", ("Sobre a Praia Grande ou a Praia do Pontal, conforme o clima do dia.",
+                                                   "Sobre la Praia Grande o la Praia do Pontal, según el clima del día.",
+                                                   "Over Praia Grande or Praia do Pontal, depending on the day's weather.")),
+            (INCLUSO, "lista", [("Voo duplo com instrutor", "Vuelo biplaza con instructor", "Tandem flight with an instructor")]),
+            (BOM_SABER, "lista", [("Fotos e vídeos à parte (consulte o valor)", "Fotos y videos aparte (consulta el valor)",
+                                   "Photos and videos paid separately (ask for the price)"),
+                                  ("O roteiro do voo depende das condições do tempo", "La ruta del vuelo depende de las condiciones del tiempo",
+                                   "The flight route depends on the weather")]),
         ],
     },
 }
 
+LINGUAS = {"pt": 0, "es": 1, "en": 2}
+
 
 def _t(x, i):
-    """Texto no idioma i (0 = pt, 1 = es). Uma string sozinha vale para os dois."""
+    """Texto no idioma i (0 = pt, 1 = es, 2 = en). Uma string sozinha vale para os três."""
     return x if isinstance(x, str) else x[i]
 
 
 def painel(pid, lang="pt"):
-    i = 0 if lang == "pt" else 1
+    i = LINGUAS[lang]
     p = PASSEIOS[pid]
     ind = "              "
     h = [f'            <div class="card__info" id="info-{pid}" data-info-painel><div class="info__rolagem" data-info-rolagem>',
@@ -166,7 +205,7 @@ def aplicar(html, lang="pt"):
             ini = html.index(f'data-card="{pid}"')
             fim = html.index("\n          </article>", ini)
             html = html[:fim] + "\n" + novo + html[fim:]
-        # botão Informações no topo do card (só no índice em português; o gerar-es traduz o rótulo)
+        # botão Informações no topo do card (só no índice em português; os geradores traduzem o rótulo)
         ini = html.index(f'data-card="{pid}"')
         topo = html.index('<div class="card__topo">', ini)
         if 'data-info ' not in html[topo:topo + 300]:

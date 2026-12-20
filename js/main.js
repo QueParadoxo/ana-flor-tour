@@ -21,9 +21,23 @@ const PASSEIOS = [
   { id: "paramotor", nome: "Voo de paramotor",       elemento: "Ar",    tom: "var(--ceu)",  preco: 500, unidade: "pessoa" },
 ];
 
-/* ---------- Idioma: a página em /es/ tem <html lang="es"> ---------- */
-const ES = document.documentElement.lang.startsWith("es");
-const T = ES ? {
+/* ---------- Idioma: /es/ tem <html lang="es">, /en/ tem <html lang="en"> ---------- */
+const LANG = document.documentElement.lang.slice(0, 2);
+const ES = LANG === "es", EN = LANG === "en";
+const T = EN ? {
+  menuAbrir: "Open menu", menuFechar: "Close menu",
+  pessoa: "person", consulta: "price on request", aPartir: "from ",
+  ola: "Hi, Ana Flor Tour! ☀️", sou: (n) => `I'm ${n}.`,
+  reservarVarios: "I'd like to book these tours:", reservarUm: "I'd like to book:", reservarAlgum: "I'd like to book a tour.",
+  data: "Date", pessoas: "People", obs: "Notes", aCombinarData: "to be arranged",
+  estimativa: "Website estimate", valorCombinar: "Price to be arranged", aParte: "Paid separately",
+  aCombinar: "To be arranged",
+  dataPassada: "That date has already passed. Pick today or a later day.",
+  escolha: "Pick at least one tour above ✿",
+  entrou: (n) => `${n} added to your booking`, saiu: (n) => `${n} removed from your booking`,
+  naReserva: "Added", queroEsse: "Book this", verReserva: "See booking",
+  info: "Info", fecharInfo: "Close",
+} : ES ? {
   menuAbrir: "Abrir menú", menuFechar: "Cerrar menú",
   pessoa: "persona", consulta: "precio a consultar", aPartir: "desde ",
   ola: "¡Hola, Ana Flor Tour! ☀️", sou: (n) => `Soy ${n}.`,
@@ -50,20 +64,35 @@ const T = ES ? {
   naReserva: "Na reserva", queroEsse: "Quero esse", verReserva: "Ver reserva",
   info: "Informações", fecharInfo: "Fechar",
 };
-if (ES) {
-  const es = {
-    barco: ["Paseo en barco"], cilindro: ["Buceo con tanque"], snorkel: ["Snorkel con tortugas"],
-    bugre: ["Buggy tradicional", "buggy"], arubinha: ["Buggy Arubinha", "buggy"],
-    quadri: ["Cuatriciclo por senderos", "cuatri"], paramotor: ["Vuelo en paramotor"],
-  };
-  const elementos = { Terra: "Tierra", Mar: "Mar", Ar: "Aire" };
+// nomes e taxas dos passeios nas outras línguas: [nome, rótulo do veículo]
+const TRADUCAO = {
+  es: {
+    nomes: {
+      barco: ["Paseo en barco"], cilindro: ["Buceo con tanque"], snorkel: ["Snorkel con tortugas"],
+      bugre: ["Buggy tradicional", "buggy"], arubinha: ["Buggy Arubinha", "buggy"],
+      quadri: ["Cuatriciclo por senderos", "cuatri"], paramotor: ["Vuelo en paramotor"],
+    },
+    elementos: { Terra: "Tierra", Mar: "Mar", Ar: "Aire" },
+    embarque: "embarque en el puerto R$ 15/persona", alcaira: "entrada a la Ponta da Alcaira R$ 15",
+  },
+  en: {
+    nomes: {
+      barco: ["Boat tour"], cilindro: ["Scuba diving"], snorkel: ["Snorkel with turtles"],
+      bugre: ["Classic buggy tour", "buggy"], arubinha: ["Arubinha buggy tour", "buggy"],
+      quadri: ["ATV trail ride", "ATV"], paramotor: ["Paramotor flight"],
+    },
+    elementos: { Terra: "Land", Mar: "Sea", Ar: "Air" },
+    embarque: "port boarding fee R$ 15/person", alcaira: "Ponta da Alcaira entry R$ 15",
+  },
+}[LANG];
+if (TRADUCAO) {
   PASSEIOS.forEach((p) => {
-    const [nome, rotulo] = es[p.id];
+    const [nome, rotulo] = TRADUCAO.nomes[p.id];
     p.nome = nome;
     if (rotulo) p.rotulo = rotulo;
-    p.elemento = elementos[p.elemento];
-    if (p.taxa === EMBARQUE) p.taxa = "embarque en el puerto R$ 15/persona";
-    else if (p.taxa) p.taxa = "entrada a la Ponta da Alcaira R$ 15";
+    p.elemento = TRADUCAO.elementos[p.elemento];
+    if (p.taxa === EMBARQUE) p.taxa = TRADUCAO.embarque;
+    else if (p.taxa) p.taxa = TRADUCAO.alcaira;
   });
 }
 

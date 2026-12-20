@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ana Flor Tour · Arraial do Cabo by land, sea and air</title>
+  <meta name="description" content="Boat tours, scuba diving, snorkeling, buggy rides, ATV trails and paramotor flights in Arraial do Cabo, Rio de Janeiro, Brazil. Build your tour and book on WhatsApp.">
+  <meta name="theme-color" content="#0c0b2e">
+  <link rel="alternate" hreflang="pt-BR" href="https://queparadoxo.github.io/ana-flor-tour/">
+  <link rel="alternate" hreflang="es" href="https://queparadoxo.github.io/ana-flor-tour/es/">
+  <link rel="alternate" hreflang="en" href="https://queparadoxo.github.io/ana-flor-tour/en/">
+  <link rel="icon" href="../assets/logo.webp">
+  <meta property="og:title" content="Ana Flor Tour · Arraial do Cabo">
+  <meta property="og:description" content="Land, sea and air in the Brazilian Caribbean.">
+  <meta property="og:image" content="../videos/hero-desktop.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@600;800;900&family=Big+Shoulders+Display:wght@700;800;900&family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=Fraunces:ital,opsz,wght@1,9..144,300..700&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css?v=20261221d">
+
+  <script>
+    // Estado inicial das animações. Se o GSAP não rodar em 3,5 s, mostra tudo assim mesmo.
+    // Recarregar no meio da página bagunça as cenas fixadas: sempre começa do topo.
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    (function (h) {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      h.classList.add('anima');
+      setTimeout(function () { if (!window.__animou) h.classList.remove('anima'); }, 3500);
+    })(document.documentElement);
+  </script>
+</head>
+<body>
+
+<!-- Flor da marca, reutilizada em todo o site -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="flor" viewBox="-50 -50 100 100">
+      <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round">
+        <path id="petala" d="M0 -12 C 9 -22 11 -36 0 -47 C -11 -36 -9 -22 0 -12 Z"/>
+        <use href="#petala" transform="rotate(45)"/>
+        <use href="#petala" transform="rotate(90)"/>
+        <use href="#petala" transform="rotate(135)"/>
+        <use href="#petala" transform="rotate(180)"/>
+        <use href="#petala" transform="rotate(225)"/>
+        <use href="#petala" transform="rotate(270)"/>
+        <use href="#petala" transform="rotate(315)"/>
+      </g>
+      <circle r="7" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-whats" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-seta" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ ABERTURA ============ -->
+<div class="abertura" data-abertura aria-hidden="true">
+  <svg class="abertura__flor"><use href="#flor"/></svg>
+  <p class="abertura__nome">Ana Flor <span>Tour</span></p>
+</div>
+
+<!-- ============ TOPO ============ -->
+<header class="topo" data-topo>
+  <a class="topo__marca" href="https://www.instagram.com/anaflortour.oficial/" target="_blank" rel="noopener" aria-label="Ana Flor Tour on Instagram (@anaflortour.oficial)" title="@anaflortour.oficial on Instagram">
+    <img src="../assets/logo.webp" alt="" width="44" height="44">
+    <span>Ana Flor<em>Tour</em></span>
+  </a>
+  <nav class="topo__nav" aria-label="Main">
+    <a href="#elementos">Elements</a>
+    <a href="#passeios">Tours</a>
+    <a href="#mergulho">Diving</a>
+    <a href="#reservar">Book</a>
+    <a href="#onde">Find us</a>
+  </nav>
+  <div class="topo__idiomas mono" role="group" aria-label="Idioma · Language"><a href="../" hreflang="pt-BR" lang="pt-BR" title="Português">PT</a><a href="../es/" hreflang="es" lang="es" title="Español">ES</a><a href="./" hreflang="en" lang="en" title="English" aria-current="page">EN</a></div>
+  <a class="botao botao--flor topo__cta" href="#" data-whats="Hi! I found you on your website and I'd like to know about the tours.">
+    <svg><use href="#i-whats"/></svg><span>WhatsApp</span>
+  </a>
+  <button class="topo__menu" type="button" aria-label="Open menu" aria-expanded="false" data-menu-botao>
+    <span></span><span></span>
+  </button>
+</header>
+
+<div class="gaveta" data-gaveta hidden>
+  <nav aria-label="Menu">
+    <a href="#elementos">Elements</a>
+    <a href="#passeios">Tours</a>
+    <a href="#mergulho">Diving</a>
+    <a href="#reservar">Book</a>
+    <a href="#onde">Find us</a>
+  </nav>
+  <a class="botao botao--sol" href="#" data-whats="Hi! I found you on your website and I'd like to know about the tours.">
+    <svg><use href="#i-whats"/></svg><span>Message us on WhatsApp</span>
+  </a>
+  <a class="botao botao--vidro" href="https://www.instagram.com/anaflortour.oficial/" target="_blank" rel="noopener">
+    <svg><use href="#i-insta"/></svg><span>@anaflortour.oficial</span>
+  </a>
+  <div class="gaveta__idiomas mono"><a href="../" hreflang="pt-BR" lang="pt-BR">Português</a><a href="../es/" hreflang="es" lang="es">Español</a><a href="./" hreflang="en" lang="en" aria-current="page">English</a></div>
+</div>
+
+<main id="inicio">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" data-hero>
+    <div class="hero__midia" data-hero-midia>
+      <img class="hero__poster" src="../videos/hero-desktop.jpg" alt="" fetchpriority="high">
+      <video class="video-fundo" data-video-fundo data-desktop="../videos/hero-desktop.mp4" data-mobile="../videos/hero-mobile.mp4"
+             muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
+    </div>
+    <div class="hero__veu"></div>
+    <div class="grao"></div>
+
+    <div class="hero__conteudo">
+      <p class="hero__coord mono" data-hero-item>22°57′S · 42°01′W &nbsp;/&nbsp; Arraial do Cabo, RJ</p>
+      <div class="hero__marca">
+        <h1 class="hero__titulo" data-hero-titulo>
+          <span class="linha"><span>Land,</span></span>
+          <span class="linha"><span>sea <i>&amp;</i></span></span>
+          <span class="linha"><span>air<b class="ponto">.</b></span></span>
+        </h1>
+        <div class="selo" data-hero-item aria-hidden="true">
+          <svg class="selo__texto" viewBox="0 0 200 200">
+            <defs><path id="circulo" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+            <text><textPath href="#circulo" data-selo-texto>ANA FLOR TOUR ✿ ARRAIAL DO CABO ✿&#160;</textPath></text>
+          </svg>
+          <svg class="selo__flor"><use href="#flor"/></svg>
+        </div>
+      </div>
+      <div class="hero__rodape">
+        <p class="hero__sub" data-hero-item>
+          Boat, diving, buggy, ATV and paramotor in the <em>Brazilian Caribbean</em>.
+          You pick the element, we take care of the rest.
+        </p>
+        <div class="hero__acoes" data-hero-item>
+          <a class="botao botao--sol" href="#reservar"><span>Plan my tour</span><svg><use href="#i-seta"/></svg></a>
+          <a class="botao botao--vidro" href="#passeios"><span>See all 7 tours</span></a>
+        </div>
+      </div>
+    </div>
+
+
+    <a class="hero__rolar mono" href="#elementos" aria-label="Scroll down"><span>scroll</span><i></i></a>
+  </section>
+
+  <!-- ============ FAIXA DE LUGARES ============ -->
+  <div class="letreiro" aria-hidden="true">
+    <div class="letreiro__trilho">
+      <span>Praia do Forno</span><svg><use href="#flor"/></svg>
+      <span>Prainhas do Pontal do Atalaia</span><svg><use href="#flor"/></svg>
+      <span>Ilha do Farol</span><svg><use href="#flor"/></svg>
+      <span>Gruta Azul</span><svg><use href="#flor"/></svg>
+      <span>Praia Grande</span><svg><use href="#flor"/></svg>
+      <span>Dunes</span><svg><use href="#flor"/></svg>
+      <span>Praia dos Anjos</span><svg><use href="#flor"/></svg>
+      <span>Praia do Forno</span><svg><use href="#flor"/></svg>
+      <span>Prainhas do Pontal do Atalaia</span><svg><use href="#flor"/></svg>
+      <span>Ilha do Farol</span><svg><use href="#flor"/></svg>
+      <span>Gruta Azul</span><svg><use href="#flor"/></svg>
+      <span>Praia Grande</span><svg><use href="#flor"/></svg>
+      <span>Dunes</span><svg><use href="#flor"/></svg>
+      <span>Praia dos Anjos</span><svg><use href="#flor"/></svg>
+    </div>
+  </div>
+
+  <!-- ============ ELEMENTOS ============ -->
+  <section class="elementos" id="elementos">
+    <header class="cabeca">
+      <p class="rotulo mono" data-aparecer>01 — Pick your element</p>
+      <h2 class="titulo-secao" data-titulo-secao>Three ways to <i>feel</i> Arraial.</h2>
+    </header>
+
+    <ol class="elementos__lista">
+      <li class="elemento" data-elemento data-preview="../videos/card-bugre.mp4" style="--tom: var(--flor)">
+        <a href="#passeios" data-ir-card="bugre">
+          <span class="elemento__num mono">T</span>
+          <span class="elemento__nome" data-preencher>Land</span>
+          <span class="elemento__info">
+            <span>Buggy · ATV</span>
+            <small>Lagoons, lookouts, 4x4 trails and the shallow waters of Arubinha.</small>
+          </span>
+          <svg class="elemento__seta"><use href="#i-seta"/></svg>
+        </a>
+      </li>
+      <li class="elemento" data-elemento data-preview="../videos/card-barco.mp4" style="--tom: var(--agua)">
+        <a href="#passeios" data-ir-card="barco">
+          <span class="elemento__num mono">M</span>
+          <span class="elemento__nome" data-preencher>Sea</span>
+          <span class="elemento__info">
+            <span>Boat · Snorkel · Scuba</span>
+            <small>Crystal-clear water, sea turtles and the diving capital of Brazil.</small>
+          </span>
+          <svg class="elemento__seta"><use href="#i-seta"/></svg>
+        </a>
+      </li>
+      <li class="elemento" data-elemento data-preview="../videos/card-paramotor.mp4" style="--tom: var(--ceu)">
+        <a href="#passeios" data-ir-card="paramotor">
+          <span class="elemento__num mono">A</span>
+          <span class="elemento__nome" data-preencher>Air</span>
+          <span class="elemento__info">
+            <span>Paramotor</span>
+            <small>All of Arraial from above: lagoons, dunes and both seas.</small>
+          </span>
+          <svg class="elemento__seta"><use href="#i-seta"/></svg>
+        </a>
+      </li>
+    </ol>
+    <div class="previa" data-previa aria-hidden="true"><video muted loop playsinline preload="none"></video></div>
+  </section>
+
+  <!-- ============ PASSEIOS (vitrine horizontal) ============ -->
+  <section class="passeios" id="passeios" data-vitrine>
+    <div class="passeios__palco" data-vitrine-palco>
+      <header class="passeios__cabeca">
+        <div>
+          <p class="rotulo mono" data-aparecer>02 — Tours</p>
+          <h2 class="titulo-secao" data-titulo-secao>Seven tours, <i>one</i> contact.</h2>
+        </div>
+        <p class="passeios__dica" data-aparecer><span class="so-mouse">Hover over a card to see everything about the tour.</span><span class="so-toque">Tap <b>Info</b> to see everything about the tour.</span> Tap <b>Book this</b> to add it to your booking.</p>
+      </header>
+
+      <div class="passeios__janela" data-vitrine-janela>
+        <div class="passeios__trilho" data-vitrine-trilho>
+
+          <article class="card" data-card="barco" style="--tom: var(--agua)">
+            <div class="card__midia">
+              <img src="../videos/card-barco.jpg" alt="" loading="lazy">
+              <video class="video-fundo" data-video-fundo data-desktop="../videos/card-barco.mp4" data-mobile="../videos/card-barco.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            </div>
+            <div class="card__corpo">
+              <div class="card__topo"><button class="card__info-botao" type="button" data-info aria-expanded="false" aria-controls="info-barco"><i aria-hidden="true">i</i><span>Info</span></button><span class="etiqueta">Sea</span></div>
+              <h3 class="card__titulo">Boat tour</h3>
+              <ul class="card__lista">
+                <li>Ilha do Farol, Gruta Azul and Pedra do Gorila</li>
+                <li>Boat with a water slide and free mineral water</li>
+                <li>Departs 11 am · 4 to 5 hours</li>
+              </ul>
+              <div class="card__pe">
+                <p class="card__preco"><small>+ R$ 15 boarding fee</small>R$ 149,99<span>/person</span></p>
+                <button class="botao botao--card" type="button" data-quero="barco"><span>Book this</span><i aria-hidden="true">+</i></button>
+              </div>
+            </div>
+            <div class="card__info" id="info-barco" data-info-painel><div class="info__rolagem" data-info-rolagem>
+              <dl class="info__dados">
+                <div><dt>Departure</dt><dd>11 am</dd></div>
+                <div><dt>Duration</dt><dd>4 to 5 h</dd></div>
+                <div><dt>Check-in</dt><dd>40 to 60 min before</dd></div>
+              </dl>
+              <div class="info__bloco">
+                <h4>Route</h4>
+                <p class="info__roteiro"><span>Prainhas do Pontal do Atalaia</span> <i>·</i> <span>Ilha do Farol</span> <i>·</i> <span>Enseada do Forno</span> <i>·</i> <span>Pedra do Gorila</span> <i>·</i> <span>Fenda de Nossa Senhora</span> <i>·</i> <span>Meteor Impact</span> <i>·</i> <span>Gruta Azul</span></p>
+              </div>
+              <div class="info__bloco">
+                <h4>Included</h4>
+                <ul><li>Boat with a water slide</li><li>Free mineral water</li></ul>
+              </div>
+              <div class="info__bloco">
+                <h4>Good to know</h4>
+                <ul><li><b>Port boarding fee:</b> R$ 15 per person, paid separately</li><li>Bar on board with snacks, sodas, beer and caipirinhas (paid separately)</li><li>The route may change with the day's weather</li></ul>
+              </div>
+              <p class="info__pagamento">Cash or Pix · card: ask for the price</p>
+            </div></div><!-- /info-barco -->
+          </article>
+
+          <article class="card" data-card="cilindro" style="--tom: var(--agua)">
+            <div class="card__midia">
+              <img src="../videos/card-cilindro.jpg" alt="" loading="lazy">
+              <video class="video-fundo" data-video-fundo data-desktop="../videos/card-cilindro.mp4" data-mobile="../videos/card-cilindro.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            </div>
+            <div class="card__corpo">
+              <div class="card__topo"><button class="card__info-botao" type="button" data-info aria-expanded="false" aria-controls="info-cilindro"><i aria-hidden="true">i</i><span>Info</span></button><span class="etiqueta">Sea</span></div>
+              <h3 class="card__titulo">Scuba diving</h3>
+              <ul class="card__lista">
+                <li>No need to know how to swim</li>
+                <li>Gear and instructor included</li>
+                <li>Departs 9 am · 30 min underwater</li>
+              </ul>
+              <div class="card__pe">
+                <p class="card__preco"><small>+ R$ 15 boarding fee</small>R$ 300<span>/person</span></p>
+                <button class="botao botao--card" type="button" data-quero="cilindro"><span>Book this</span><i aria-hidden="true">+</i></button>
+              </div>
+            </div>
+            <div class="card__info" id="info-cilindro" data-info-painel><div class="info__rolagem" data-info-rolagem>
+              <dl class="info__dados">
+                <div><dt>Check-in</dt><dd>8 am at our office</dd></div>
+                <div><dt>Boarding</dt><dd>9 am</dd></div>
+                <div><dt>Duration</dt><dd>4 h in total</dd></div>
+                <div><dt>Underwater</dt><dd>30 min</dd></div>
+              </dl>
+              <div class="info__bloco">
+                <h4>Where</h4>
+                <p>Ilha dos Porcos, or wherever visibility is best that day.</p>
+              </div>
+              <div class="info__bloco">
+                <h4>Included</h4>
+                <ul><li>All the gear</li><li>Tour guided by the instructor</li><li>Two-deck boat</li></ul>
+              </div>
+              <div class="info__bloco">
+                <h4>Good to know</h4>
+                <ul><li><b>No need to know how to swim</b></li><li><b>Port boarding fee:</b> R$ 15 per person, paid separately</li><li>Professional underwater photos, paid separately: R$ 90 to R$ 100, sent within 78 h</li></ul>
+              </div>
+              <p class="info__pagamento">Cash or Pix · card: ask for the price</p>
+            </div></div><!-- /info-cilindro -->
+          </article>
+
+          <article class="card" data-card="snorkel" style="--tom: var(--agua)">
+            <div class="card__midia">
+              <img src="../videos/card-snorkel.jpg" alt="" loading="lazy">
+              <video class="video-fundo" data-video-fundo data-desktop="../videos/card-snorkel.mp4" data-mobile="../videos/card-snorkel.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            </div>
+            <div class="card__corpo">
+              <div class="card__topo"><button class="card__info-botao" type="button" data-info aria-expanded="false" aria-controls="info-snorkel"><i aria-hidden="true">i</i><span>Info</span></button><span class="etiqueta">Sea</span></div>
+              <h3 class="card__titulo">Snorkel with turtles</h3>
+              <ul class="card__lista">
+                <li>No need to know how to swim</li>
+                <li>Lesson and practice on the beach, with an instructor</li>
+                <li>1 h 30 · Prainha or Graçainha</li>
+              </ul>
+              <div class="card__pe">
+                <p class="card__preco"><small>complimentary photos</small>R$ 200<span>/person</span></p>
+                <button class="botao botao--card" type="button" data-quero="snorkel"><span>Book this</span><i aria-hidden="true">+</i></button>
+              </div>
+            </div>
+            <div class="card__info" id="info-snorkel" data-info-painel><div class="info__rolagem" data-info-rolagem>
+              <dl class="info__dados">
+                <div><dt>Duration</dt><dd>1 h 30</dd></div>
+                <div><dt>Where</dt><dd>Prainha or Graçainha</dd></div>
+              </dl>
+              <div class="info__bloco">
+                <h4>How it works</h4>
+                <p>An intro lesson and practice at the water's edge, then out to the coral bank for photos and sightseeing. The spot depends on the tide.</p>
+              </div>
+              <div class="info__bloco">
+                <h4>Included</h4>
+                <ul><li>An instructor with you in the water</li><li>Complimentary photos</li></ul>
+              </div>
+              <div class="info__bloco">
+                <h4>Good to know</h4>
+                <ul><li><b>No need to know how to swim</b></li><li>It goes ahead even in the rain</li><li>Poor visibility? You can reschedule or get a refund</li></ul>
+              </div>
+              <p class="info__pagamento">Cash or Pix · card: ask for the price</p>
+            </div></div><!-- /info-snorkel -->
+          </article>
+
+          <article class="card" data-card="bugre" style="--tom: var(--flor)">
+            <div class="card__midia">
+              <img src="../videos/card-bugre.jpg" alt="" loading="lazy">
+              <video class="video-fundo" data-video-fundo data-desktop="../videos/card-bugre.mp4" data-mobile="../videos/card-bugre.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            </div>
+            <div class="card__corpo">
+              <div class="card__topo"><button class="card__info-botao" type="button" data-info aria-expanded="false" aria-controls="info-bugre"><i aria-hidden="true">i</i><span>Info</span></button><span class="etiqueta">Land</span></div>
+              <h3 class="card__titulo">Classic buggy tour</h3>
+              <ul class="card__lista">
+                <li>Prainha, Pontal and Lagoa Vermelha</li>
+                <li>Up to 4 people, with our driver</li>
+                <li>2 hours · 4 departures a day</li>
+              </ul>
+              <div class="card__pe">
+                <p class="card__preco"><small>2 to 4 people</small>R$ 300<span>/buggy</span></p>
+                <button class="botao botao--card" type="button" data-quero="bugre"><span>Book this</span><i aria-hidden="true">+</i></button>
+              </div>
+            </div>
+            <div class="card__info" id="info-bugre" data-info-painel><div class="info__rolagem" data-info-rolagem>
+              <dl class="info__dados">
+                <div><dt>Departures</dt><dd>8:00 · 10:30 · 13:30 · 16:30</dd></div>
+                <div><dt>Duration</dt><dd>2 h</dd></div>
+              </dl>
+              <div class="info__bloco">
+                <h4>Route</h4>
+                <p class="info__roteiro"><span>Mirante da Prainha</span> <i>·</i> <span>Curvinha do Pontal</span> <i>·</i> <span>Praia do Pontal</span> <i>·</i> <span>Lagoa Vermelha and Praia do Foguete</span> <i>·</i> <span>Praia Grande</span></p>
+              </div>
+              <div class="info__bloco">
+                <h4>Price per buggy</h4>
+                <ul class="info__valores"><li><span>2 people</span><b>R$ 300</b></li><li><span>3 people</span><b>R$ 350</b></li><li><span>4 people</span><b>R$ 400</b></li></ul>
+              </div>
+              <div class="info__bloco">
+                <h4>Included</h4>
+                <ul><li>Our driver does the driving</li><li>Your choice of music</li><li>Free help with photos</li><li>Pick-up at your guesthouse (lower parts of Arraial)</li></ul>
+              </div>
+              <div class="info__bloco">
+                <h4>Good to know</h4>
+                <ul><li>Up to 4 people per buggy, kids included</li><li>Buggy color depends on the day's availability</li></ul>
+              </div>
+              <p class="info__pagamento">Cash or Pix · card: ask for the price</p>
+            </div></div><!-- /info-bugre -->
+          </article>
+
+          <article class="card" data-card="arubinha" style="--tom: var(--flor)">
+            <div class="card__midia">
+              <img src="../videos/card-arubinha.jpg" alt="" loading="lazy">
+              <video class="video-fundo" data-video-fundo data-desktop="../videos/card-arubinha.mp4" data-mobile="../videos/card-arubinha.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            </div>
+            <div class="card__corpo">
+              <div class="card__topo"><button class="card__info-botao" type="button" data-info aria-expanded="false" aria-controls="info-arubinha"><i aria-hidden="true">i</i><span>Info</span></button><span class="etiqueta">Land</span></div>
+              <h3 class="card__titulo">Arubinha buggy tour</h3>
+              <ul class="card__lista">
+                <li>Pórtico, Ponta da Alcaira and Monte Alto</li>
+                <li>Up to 4 people, with our driver</li>
+                <li>4 hours · departs 7 am and 2 pm</li>
+              </ul>
+              <div class="card__pe">
+                <p class="card__preco"><small>2 to 4 people</small>R$ 650<span>/buggy</span></p>
+                <button class="botao botao--card" type="button" data-quero="arubinha"><span>Book this</span><i aria-hidden="true">+</i></button>
+              </div>
+            </div>
+            <div class="card__info" id="info-arubinha" data-info-painel><div class="info__rolagem" data-info-rolagem>
+              <dl class="info__dados">
+                <div><dt>Departures</dt><dd>7:00 · 14:00</dd></div>
+                <div><dt>Duration</dt><dd>4 h, round trip included</dd></div>
+              </dl>
+              <div class="info__bloco">
+                <h4>Route</h4>
+                <p class="info__roteiro"><span>Mirante da Prainha</span> <i>·</i> <span>Pórtico de Arraial</span> <i>·</i> <span>Ponta da Alcaira</span> <i>·</i> <span>Quiosque da Andréia, Caranguejo or similar (Monte Alto)</span></p>
+              </div>
+              <div class="info__bloco">
+                <h4>Price per buggy</h4>
+                <ul class="info__valores"><li><span>2 people</span><b>R$ 650</b></li><li><span>3 people</span><b>R$ 700</b></li><li><span>4 people</span><b>R$ 800</b></li></ul>
+              </div>
+              <div class="info__bloco">
+                <h4>Included</h4>
+                <ul><li>Our driver does the driving</li><li>Your choice of music</li><li>Free help with photos</li><li>Pick-up at your guesthouse (lower parts of Arraial)</li></ul>
+              </div>
+              <div class="info__bloco">
+                <h4>Good to know</h4>
+                <ul><li><b>Ponta da Alcaira entry:</b> R$ 15, paid separately</li><li>Up to 4 people per buggy, kids included</li><li>Buggy color depends on the day's availability</li></ul>
+              </div>
+              <p class="info__pagamento">Cash or Pix · card: ask for the price</p>
+            </div></div><!-- /info-arubinha -->
+          </article>
+
+          <article class="card" data-card="quadri" style="--tom: var(--flor)">
+            <div class="card__midia">
+              <img src="../videos/card-quadri.jpg" alt="" loading="lazy">
+              <video class="video-fundo" data-video-fundo data-desktop="../videos/card-quadri.mp4" data-mobile="../videos/card-quadri.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            </div>
+            <div class="card__corpo">
+              <div class="card__topo"><button class="card__info-botao" type="button" data-info aria-expanded="false" aria-controls="info-quadri"><i aria-hidden="true">i</i><span>Info</span></button><span class="etiqueta">Land</span></div>
+              <h3 class="card__titulo">ATV trail ride</h3>
+              <ul class="card__lista">
+                <li>Lagoa Rosada, the Álcalis ruins and 4x4 trails</li>
+                <li>Licensed guide, restroom and shower</li>
+                <li>2 hours · car driver's license required</li>
+              </ul>
+              <div class="card__pe">
+                <p class="card__preco"><small>up to 2 people</small>R$ 350<span>/ATV</span></p>
+                <button class="botao botao--card" type="button" data-quero="quadri"><span>Book this</span><i aria-hidden="true">+</i></button>
+              </div>
+            </div>
+            <div class="card__info" id="info-quadri" data-info-painel><div class="info__rolagem" data-info-rolagem>
+              <dl class="info__dados">
+                <div><dt>Departures</dt><dd>8:00 · 10:30 · 13:30 · 16:30</dd></div>
+                <div><dt>Duration</dt><dd>2 h</dd></div>
+                <div><dt>Check-in</dt><dd>40 min before, at our base</dd></div>
+              </dl>
+              <div class="info__bloco">
+                <h4>Route</h4>
+                <p class="info__roteiro"><span>Rebeche</span> <i>·</i> <span>Álcalis ruins</span> <i>·</i> <span>Trilha da Pedreira</span> <i>·</i> <span>Lagoa Rosada</span> <i>·</i> <span>Ponte Caída</span> <i>·</i> <span>Enseada do Gabriel</span> <i>·</i> <span>Trilha Nova</span> <i>·</i> <span>Pórtico lookout</span> <i>·</i> <span>4x4 off-road trails</span> <i>·</i> <span>Praia Grande</span></p>
+              </div>
+              <div class="info__bloco">
+                <h4>Included</h4>
+                <ul><li>Licensed guide</li><li>Restroom and shower</li><li>Free help with photos (on your phone)</li></ul>
+              </div>
+              <div class="info__bloco">
+                <h4>Good to know</h4>
+                <ul><li><b>Price per ATV</b>, up to 2 people (driver and passenger)</li><li><b>Required:</b> a car driver's license and closed-toe shoes (both riders)</li><li>Kids from 10 years old</li><li>Automatic or semi-automatic, depending on availability</li><li>Photos with the guide's camera: paid separately, directly to him</li></ul>
+              </div>
+              <p class="info__pagamento">Cash or Pix · card: ask for the price</p>
+            </div></div><!-- /info-quadri -->
+          </article>
+
+          <article class="card" data-card="paramotor" style="--tom: var(--ceu)">
+            <div class="card__midia">
+              <img src="../videos/card-paramotor.jpg" alt="" loading="lazy">
+              <video class="video-fundo" data-video-fundo data-desktop="../videos/card-paramotor.mp4" data-mobile="../videos/card-paramotor.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            </div>
+            <div class="card__corpo">
+              <div class="card__topo"><button class="card__info-botao" type="button" data-info aria-expanded="false" aria-controls="info-paramotor"><i aria-hidden="true">i</i><span>Info</span></button><span class="etiqueta">Air</span></div>
+              <h3 class="card__titulo">Paramotor flight</h3>
+              <ul class="card__lista">
+                <li>Tandem flight with an instructor</li>
+                <li>Over Praia Grande or Pontal</li>
+                <li>Photos and video paid separately</li>
+              </ul>
+              <div class="card__pe">
+                <p class="card__preco"><small>15-min flight</small>R$ 500<span>/person</span></p>
+                <button class="botao botao--card" type="button" data-quero="paramotor"><span>Book this</span><i aria-hidden="true">+</i></button>
+              </div>
+            </div>
+            <div class="card__info" id="info-paramotor" data-info-painel><div class="info__rolagem" data-info-rolagem>
+              <dl class="info__dados">
+                <div><dt>Flight</dt><dd>about 15 min</dd></div>
+                <div><dt>Price</dt><dd>per person</dd></div>
+              </dl>
+              <div class="info__bloco">
+                <h4>Where</h4>
+                <p>Over Praia Grande or Praia do Pontal, depending on the day's weather.</p>
+              </div>
+              <div class="info__bloco">
+                <h4>Included</h4>
+                <ul><li>Tandem flight with an instructor</li></ul>
+              </div>
+              <div class="info__bloco">
+                <h4>Good to know</h4>
+                <ul><li>Photos and videos paid separately (ask for the price)</li><li>The flight route depends on the weather</li></ul>
+              </div>
+              <p class="info__pagamento">Cash or Pix · card: ask for the price</p>
+            </div></div><!-- /info-paramotor -->
+          </article>
+
+          <article class="card card--fim">
+            <svg class="card__flor"><use href="#flor"/></svg>
+            <p class="card__fim-titulo">Want to combine <i>more than one</i>?</p>
+            <p>Mix land, sea and air on the same day. We'll put the plan together.</p>
+            <a class="botao botao--sol" href="#reservar"><span>Build a combo</span><svg><use href="#i-seta"/></svg></a>
+          </article>
+
+        </div>
+      </div>
+      <div class="passeios__progresso" aria-hidden="true"><i data-vitrine-progresso></i></div>
+    </div>
+  </section>
+
+  <!-- ============ IMERSÃO (vídeo que abre para tela cheia) ============ -->
+  <section class="imersao" id="mergulho">
+    <div class="imersao__janela" data-expandir>
+      <img src="../videos/fundo-desktop.jpg" alt="" loading="lazy">
+      <video class="video-fundo" data-video-fundo data-desktop="../videos/fundo-desktop.mp4" data-mobile="../videos/fundo-mobile.mp4"
+             muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
+      <div class="imersao__veu"></div>
+    </div>
+    <div class="imersao__texto">
+      <p class="rotulo mono" data-aparecer>03 — Underwater</p>
+      <h2 class="imersao__titulo" data-titulo-secao>Cold, <i>crystal-clear</i><br>and full of life.</h2>
+      <p class="imersao__sub" data-aparecer>
+        Upwelling brings cold, clean water up from the deep ocean. The result: pool-like visibility, sea turtles
+        and schools of fish just a few meters below the surface.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ PROFUNDÍMETRO ============ -->
+  <section class="fundo" data-fundo>
+    <canvas class="fundo__bolhas" data-bolhas aria-hidden="true"></canvas>
+    <div class="fundo__fixo">
+      <div class="medidor" aria-hidden="true">
+        <span class="medidor__valor"><b data-profundidade>0</b><small>m</small></span>
+        <div class="medidor__regua"><i data-regua></i></div>
+        <span class="medidor__rotulo mono">depth</span>
+      </div>
+      <ol class="paradas">
+        <li class="parada" data-parada="0">
+          <span class="mono">0 m · surface</span>
+          <h3>Boat departure</h3>
+          <p>Check-in at our office at 8 am and boarding at 9 am, on a two-deck boat.</p>
+        </li>
+        <li class="parada" data-parada="3">
+          <span class="mono">up to 3 m · snorkel</span>
+          <h3>Turtles up close</h3>
+          <p>A lesson and practice at the water's edge, then the coral bank at Prainha or Graçainha. No need to know how to swim, and the photos are on us.</p>
+        </li>
+        <li class="parada" data-parada="8">
+          <span class="mono">up to 8 m · discover scuba</span>
+          <h3>Your first scuba dive</h3>
+          <p>You don't even need to know how to swim. It's 30 minutes underwater, with the instructor guiding you at Ilha dos Porcos or wherever visibility is best that day.</p>
+        </li>
+        <li class="parada" data-parada="18">
+          <span class="mono">18 m+ · certified divers</span>
+          <h3>Walls and wrecks</h3>
+          <p>For certified divers: the sites that made Arraial the diving capital.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ TERRA ============ -->
+  <section class="terra" id="terra">
+    <div class="terra__midia" data-mascara>
+      <img src="../videos/terra-desktop.jpg" alt="" loading="lazy">
+      <video class="video-fundo" data-video-fundo data-desktop="../videos/terra-desktop.mp4" data-mobile="../videos/terra-mobile.mp4"
+             muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
+    </div>
+    <div class="terra__texto">
+      <p class="rotulo mono" data-aparecer>04 — Late afternoon</p>
+      <h2 class="titulo-secao" data-titulo-secao>Sunset looks <i>pinker</i> from a buggy.</h2>
+      <p data-aparecer>
+        Departs at 4:30 pm, your music of choice and the sky on fire at the end of the day.
+        Prainha, Pontal, Lagoa Vermelha and Praia do Foguete in two hours, with us at the wheel.
+      </p>
+      <a class="botao botao--flor" href="#reservar" data-pre="bugre" data-aparecer><span>Book the buggy</span><svg><use href="#i-seta"/></svg></a>
+    </div>
+  </section>
+
+  <!-- ============ RESERVA ============ -->
+  <section class="reserva" id="reservar">
+    <header class="cabeca">
+      <p class="rotulo mono" data-aparecer>05 — Book in 1 minute</p>
+      <h2 class="titulo-secao" data-titulo-secao>Plan. Send. <i>Go!</i></h2>
+      <p class="cabeca__sub" data-aparecer>Pick the tours, the date and how many people. The message goes to our WhatsApp ready to send.</p>
+    </header>
+
+    <div class="reserva__grade">
+      <form class="form" data-form novalidate>
+        <fieldset class="form__bloco">
+          <legend><span class="form__n">1</span> What do you want to do?</legend>
+          <div class="fichas" data-fichas>
+            <!-- preenchido pelo JS a partir de PASSEIOS -->
+          </div>
+        </fieldset>
+
+        <fieldset class="form__bloco">
+          <legend><span class="form__n">2</span> When and how many?</legend>
+          <div class="form__linha">
+            <label class="campo">
+              <span>Date</span>
+              <input type="date" name="data" data-campo="data">
+            </label>
+            <div class="campo">
+              <span id="rot-pessoas">People</span>
+              <div class="contador" role="group" aria-labelledby="rot-pessoas">
+                <button type="button" data-pessoas="-1" aria-label="One person less">−</button>
+                <output data-campo="pessoas">2</output>
+                <button type="button" data-pessoas="1" aria-label="One more person">+</button>
+              </div>
+            </div>
+          </div>
+          <label class="campo">
+            <span>Your name</span>
+            <input type="text" name="nome" autocomplete="given-name" placeholder="What should we call you?" data-campo="nome">
+          </label>
+          <label class="campo">
+            <span>Anything else? <small>(optional)</small></span>
+            <textarea name="obs" rows="2" placeholder="Preferred time, kids in the group, hotel…" data-campo="obs"></textarea>
+          </label>
+        </fieldset>
+
+        <div class="form__envio">
+          <p class="form__total"><small>Estimate</small><b data-total>—</b></p>
+          <button class="botao botao--sol botao--grande" type="submit" data-enviar>
+            <svg><use href="#i-whats"/></svg><span>Send via WhatsApp</span>
+          </button>
+        </div>
+        <p class="form__aviso" data-aviso role="status"></p>
+        <p class="form__nota" data-taxas-nota>Payment in cash or Pix (card: ask for the price). Confirmation and time are arranged on WhatsApp.</p>
+      </form>
+
+      <aside class="celular" aria-label="Message preview">
+        <div class="celular__tela">
+          <div class="celular__barra">
+            <img src="../assets/logo.webp" alt="" width="34" height="34">
+            <div><b>Ana Flor Tour</b><small>online</small></div>
+          </div>
+          <div class="celular__conversa">
+            <div class="balao balao--deles">Hi! Plan your tour and the message shows up here 🌸</div>
+            <div class="balao balao--meu" data-previa-msg></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ SOBRE (tema claro) ============ -->
+  <section class="sobre" id="sobre">
+    <div class="sobre__grade">
+      <div class="sobre__texto">
+        <p class="rotulo mono" data-aparecer>06 — About us</p>
+        <h2 class="titulo-secao" data-titulo-secao>A flower <i>in the middle</i> of the sand.</h2>
+        <p data-aparecer>
+          Ana Flor Tour was born in Arraial do Cabo to bring the best of the town together in one place:
+          the clearest sea in Rio, dunes that look like a desert and a sky that begs to be seen from above.
+          We take care of every detail so you can just enjoy it.
+        </p>
+        <dl class="numeros">
+          <div data-aparecer><dt><b data-contador="7">7</b></dt><dd>tours, one contact</dd></div>
+          <div data-aparecer><dt><b data-contador="3">3</b></dt><dd>elements: land, sea and air</dd></div>
+          <div data-aparecer><dt><b data-contador="4">4</b></dt><dd>buggy departures a day</dd></div>
+        </dl>
+      </div>
+      <div class="sobre__planeta" aria-hidden="true">
+        <div class="planeta" data-parallax>
+          <video class="video-fundo" data-video-fundo data-desktop="../videos/loja.mp4" data-mobile="../videos/loja.mp4" muted loop playsinline preload="none" tabindex="-1"></video>
+          <img src="../videos/loja.jpg" alt="" loading="lazy">
+        </div>
+        <svg class="planeta__flor"><use href="#flor"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ONDE ESTAMOS ============ -->
+  <section class="onde" id="onde">
+    <div class="onde__grade">
+      <div class="onde__texto">
+        <p class="rotulo mono" data-aparecer>07 — Find us</p>
+        <h2 class="titulo-secao" data-titulo-secao>Drop by our <i>base</i>.</h2>
+        <address data-aparecer>
+          <b>Rua Rebeche, 20</b><br>
+          Praia Grande, Arraial do Cabo · RJ<br>
+          CEP 28930-000
+        </address>
+        <p class="onde__nota" data-aparecer>Customer service, tour check-in and ATV departures. For buggy tours, we pick you up at your guesthouse if you're staying in the lower parts of Arraial.</p>
+        <div class="onde__acoes" data-aparecer>
+          <a class="botao botao--escuro" href="https://www.google.com/maps/search/?api=1&query=Rua+Rebeche+20+Praia+Grande+Arraial+do+Cabo+RJ" target="_blank" rel="noopener"><span>Open in Maps</span><svg><use href="#i-seta"/></svg></a>
+          <a class="botao botao--contorno" href="#" data-whats="Hi! I'm on my way to your base on Rua Rebeche."><svg><use href="#i-whats"/></svg><span>Tell them I'm coming</span></a>
+          <a class="botao botao--contorno" href="https://www.instagram.com/anaflortour.oficial/" target="_blank" rel="noopener"><svg><use href="#i-insta"/></svg><span>Instagram</span></a>
+        </div>
+      </div>
+      <div class="onde__mapa" data-mascara>
+        <iframe title="Map: Rua Rebeche, 20, Praia Grande, Arraial do Cabo" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Rua+Rebeche,+20+-+Praia+Grande,+Arraial+do+Cabo+-+RJ,+28930-000&z=16&output=embed"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PERGUNTAS ============ -->
+  <section class="faq">
+    <div class="faq__grade">
+      <header>
+        <p class="rotulo mono" data-aparecer>08 — FAQ</p>
+        <h2 class="titulo-secao" data-titulo-secao>Before you <i>go</i>.</h2>
+        <a class="faq__link" href="#" data-whats="Hi! I have a question about the tours.">Another question? Ask us on WhatsApp →</a>
+      </header>
+      <div class="faq__lista">
+        <details name="faq" open>
+          <summary>Do I need diving experience for the scuba dive?</summary>
+          <p>You don't even need to know how to swim. The gear is included and the instructor guides the whole dive: 30 minutes underwater, on a 4-hour trip in total.</p>
+        </details>
+        <details name="faq">
+          <summary>Is the water really cold?</summary>
+          <p>Because of upwelling, the water in Arraial is usually colder than at other beaches in Rio. On the bright side, that's why it's so clear.</p>
+        </details>
+        <details name="faq">
+          <summary>Who drives the ATV and the buggy?</summary>
+          <p>On the buggy, our driver drives and you just enjoy the ride. On the ATV, you drive with a licensed guide: you need a car driver's license and closed-toe shoes (driver and passenger). Kids from 10 years old.</p>
+        </details>
+        <details name="faq">
+          <summary>What if the weather turns?</summary>
+          <p>Safety first. The boat and paramotor routes depend on the day's weather, and the dive goes to the spot with the best visibility. Snorkeling goes ahead even in the rain; if visibility is poor, you can reschedule or get a refund.</p>
+        </details>
+        <details name="faq">
+          <summary>How does payment work?</summary>
+          <p>Cash or Pix. Cards are accepted too: ask for the price. Some fees are paid separately: port boarding (R$ 15 per person, on the boat tour and the dive) and Ponta da Alcaira entry (R$ 15, on the Arubinha buggy tour).</p>
+        </details>
+        <details name="faq">
+          <summary>Do you pick up at the guesthouse?</summary>
+          <p>For buggy tours, yes: we pick you up if you're staying in the lower parts of Arraial. For the boat tour and the dive, check-in is at our office, 40 to 60 minutes before departure.</p>
+        </details>
+        <details name="faq">
+          <summary>Can I do more than one tour on the same day?</summary>
+          <p>Sure! A boat in the morning and a buggy at sunset is a classic. Pick both in the booking and we'll fit the times together.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ RODAPÉ ============ -->
+<footer class="rodape">
+  <div class="rodape__chamada">
+    <p class="mono">Shall we?</p>
+    <a class="rodape__grande" href="#" data-whats="Hi! I found you on your website and I'd like to plan a tour.">
+      <span>Message</span>
+      <span>Ana Flor<svg><use href="#flor"/></svg></span>
+    </a>
+  </div>
+  <div class="rodape__base">
+    <img src="../assets/logo.webp" alt="Ana Flor Tour" width="72" height="72" loading="lazy">
+    <div>
+      <b>Ana Flor Tour</b>
+      <p>Rua Rebeche, 20 · Praia Grande<br>Arraial do Cabo · RJ</p>
+    </div>
+    <div>
+      <b>Tours</b>
+      <p>Boat · Scuba · Snorkel<br>Buggy · Arubinha · ATV · Paramotor</p>
+    </div>
+    <div>
+      <b>Contact</b>
+      <p><a href="#" data-whats="Hi! I found you on your website.">WhatsApp <span data-tel-visivel></span></a></p>
+      <p><a href="https://www.instagram.com/anaflortour.oficial/" target="_blank" rel="noopener">Instagram @anaflortour.oficial</a></p>
+    </div>
+    <p class="rodape__copy mono">© <span data-ano></span> Ana Flor Tour</p>
+  </div>
+</footer>
+
+<a class="flutuante" href="#" data-whats="Hi! I found you on your website and I'd like to know about the tours." aria-label="Chat on WhatsApp">
+  <svg><use href="#i-whats"/></svg>
+</a>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
+<script src="../js/main.js?v=20261221d" defer></script>
+</body>
+</html>

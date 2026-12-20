@@ -173,12 +173,20 @@ html:not(.anima) .abertura { display: none; }
 .topo__nav a { padding: .55rem .85rem; border-radius: 999px; font-size: .92rem; color: var(--suave); transition: color .3s, background .3s; }
 .topo__nav a:hover { color: var(--areia); background: rgb(246 239 226 / .08); }
 .topo__cta { padding: .78rem 1.15rem; }
-.topo__idioma {
-  padding: .6rem .8rem; border-radius: 999px; margin-right: -.8rem;
-  color: var(--areia); box-shadow: inset 0 0 0 1px rgb(246 239 226 / .22); transition: background .3s, color .3s;
+/* seletor PT · ES · EN */
+.topo__idiomas {
+  display: flex; padding: .22rem; border-radius: 999px; margin-right: -.8rem;
+  box-shadow: inset 0 0 0 1px rgb(246 239 226 / .22);
 }
-.topo__idioma:hover { background: var(--areia); color: var(--tinta); }
-.gaveta__idioma { color: var(--suave); text-align: center; padding: .4rem; }
+.topo__idiomas a {
+  padding: .45rem .55rem; border-radius: 999px; line-height: 1;
+  color: var(--suave); transition: background .3s, color .3s;
+}
+.topo__idiomas a:hover { color: var(--areia); }
+.topo__idiomas a[aria-current] { background: var(--areia); color: var(--tinta); }
+.gaveta__idiomas { display: flex; justify-content: center; gap: 1.4rem; padding: .4rem; }
+.gaveta__idiomas a { color: var(--suave); }
+.gaveta__idiomas a[aria-current] { color: var(--sol); }
 .topo__menu { display: none; }
 
 .gaveta {
@@ -778,7 +786,7 @@ html.anima .hero__titulo .linha > span { transform: translateY(105%); }
 
 @media (max-width: 1100px) {
   .topo__nav { display: none; }
-  .topo__idioma { margin-left: auto; margin-right: -.9rem; }
+  .topo__idiomas { margin-left: auto; margin-right: -.9rem; }
   .topo__menu {
     display: grid; place-content: center; gap: 6px;
     width: 48px; height: 48px; border-radius: 50%; border: 0; cursor: pointer;

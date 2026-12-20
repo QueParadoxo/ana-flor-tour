@@ -5,8 +5,9 @@ Rode de novo sempre que mudar algum texto no index.html em português.
 Se um texto da lista abaixo não for encontrado, o script para e mostra qual foi:
 aí é só atualizar o par (português, espanhol) correspondente.
 Os textos do JavaScript (reserva, mensagem do WhatsApp) ficam em js/main.js, no objeto T.
+Painéis "Informações": ferramentas/info-passeios.py. Seletor de idioma e caminhos: ferramentas/traducao.py.
 """
-import io, os, sys, importlib.util
+import os, importlib.util
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -26,10 +27,6 @@ PARES = [
     ('<a href="#passeios">Passeios</a>', '<a href="#passeios">Paseos</a>'),
     ('<a href="#mergulho">Mergulho</a>', '<a href="#mergulho">Buceo</a>'),
     ('<a href="#onde">Onde estamos</a>', '<a href="#onde">Dónde estamos</a>'),
-    ('<a class="topo__idioma mono" href="es/" hreflang="es" lang="es" aria-label="Ver el sitio en español">ES</a>',
-     '<a class="topo__idioma mono" href="../" hreflang="pt-BR" lang="pt-BR" aria-label="Ver o site em português">PT</a>'),
-    ('<a class="gaveta__idioma mono" href="es/" hreflang="es" lang="es">Ver en español →</a>',
-     '<a class="gaveta__idioma mono" href="../" hreflang="pt-BR" lang="pt-BR">Ver em português →</a>'),
     ('aria-label="Abrir menu"', 'aria-label="Abrir menú"'),
     ('<span>Chamar no WhatsApp</span>', '<span>Escribir por WhatsApp</span>'),
 
@@ -217,34 +214,10 @@ PARES = [
     ('aria-label="Conversar no WhatsApp"', 'aria-label="Hablar por WhatsApp"'),
 ]
 
-# caminhos relativos: a página espanhola fica uma pasta abaixo (es/)
-CAMINHOS = [
-    ('src="videos/', 'src="../videos/'), ('src="assets/', 'src="../assets/'), ('href="assets/', 'href="../assets/'),
-    ('href="css/', 'href="../css/'), ('src="js/', 'src="../js/'), ('content="videos/', 'content="../videos/'),
-    ('data-desktop="videos/', 'data-desktop="../videos/'), ('data-mobile="videos/', 'data-mobile="../videos/'),
-    ('data-preview="videos/', 'data-preview="../videos/'),
-]
-
-
 def main():
-    s = io.open(os.path.join(RAIZ, "index.html"), encoding="utf-8").read()
-    # painéis de informações dos cards: montados em espanhol a partir de ferramentas/info-passeios.py
-    spec = importlib.util.spec_from_file_location("info_passeios", os.path.join(RAIZ, "ferramentas", "info-passeios.py"))
-    info = importlib.util.module_from_spec(spec); spec.loader.exec_module(info)
-    s = info.aplicar(s, "es")
-    faltando = [pt for pt, _ in PARES if pt not in s]
-    if faltando:
-        print("Textos não encontrados no index.html (atualize os pares):")
-        for pt in faltando:
-            print("  -", pt[:100])
-        sys.exit(1)
-    for pt, es in PARES:
-        s = s.replace(pt, es)
-    for a, b in CAMINHOS:
-        s = s.replace(a, b)
-    os.makedirs(os.path.join(RAIZ, "es"), exist_ok=True)
-    io.open(os.path.join(RAIZ, "es", "index.html"), "w", encoding="utf-8", newline="\n").write(s)
-    print(f"es/index.html gerado ({len(PARES)} textos traduzidos).")
+    spec = importlib.util.spec_from_file_location("traducao", os.path.join(RAIZ, "ferramentas", "traducao.py"))
+    traducao = importlib.util.module_from_spec(spec); spec.loader.exec_module(traducao)
+    traducao.gerar("es", PARES)
 
 
 if __name__ == "__main__":
