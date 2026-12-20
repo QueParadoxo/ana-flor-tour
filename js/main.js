@@ -30,7 +30,7 @@ const T = EN ? {
   ola: "Hi, Ana Flor Tour! ☀️", sou: (n) => `I'm ${n}.`,
   reservarVarios: "I'd like to book these tours:", reservarUm: "I'd like to book:", reservarAlgum: "I'd like to book a tour.",
   data: "Date", pessoas: "People", obs: "Notes", aCombinarData: "to be arranged",
-  estimativa: "Website estimate", valorCombinar: "Price to be arranged", aParte: "Paid separately",
+  estimativa: "Estimated total", valorCombinar: "Price to be arranged", aParte: "Paid separately",
   aCombinar: "To be arranged",
   dataPassada: "That date has already passed. Pick today or a later day.",
   escolha: "Pick at least one tour above ✿",
@@ -42,12 +42,12 @@ const T = EN ? {
   pessoa: "persona", consulta: "precio a consultar", aPartir: "desde ",
   ola: "¡Hola, Ana Flor Tour! ☀️", sou: (n) => `Soy ${n}.`,
   reservarVarios: "Quiero reservar estos paseos:", reservarUm: "Quiero reservar:", reservarAlgum: "Quiero reservar un paseo.",
-  data: "Fecha", pessoas: "Personas", obs: "Obs.", aCombinarData: "a acordar",
-  estimativa: "Estimación del sitio", valorCombinar: "Precio a acordar", aParte: "Aparte",
+  data: "Fecha", pessoas: "Personas", obs: "Notas", aCombinarData: "a acordar",
+  estimativa: "Total estimado", valorCombinar: "Precio a acordar", aParte: "Aparte",
   aCombinar: "A acordar",
   dataPassada: "Esa fecha ya pasó. Elige hoy o un día más adelante.",
   escolha: "Elige al menos un paseo arriba ✿",
-  entrou: (n) => `${n} se sumó a tu reserva`, saiu: (n) => `${n} salió de la reserva`,
+  entrou: (n) => `Se agregó ${n} a tu reserva`, saiu: (n) => `Se eliminó ${n} de tu reserva`,
   naReserva: "En la reserva", queroEsse: "Lo quiero", verReserva: "Ver reserva",
   info: "Información", fecharInfo: "Cerrar",
 } : {
@@ -77,7 +77,7 @@ const TRADUCAO = {
   },
   en: {
     nomes: {
-      barco: ["Boat tour"], cilindro: ["Scuba diving"], snorkel: ["Snorkel with turtles"],
+      barco: ["Boat tour"], cilindro: ["Scuba diving"], snorkel: ["Snorkeling with turtles"],
       bugre: ["Classic buggy tour", "buggy"], arubinha: ["Arubinha buggy tour", "buggy"],
       quadri: ["ATV trail ride", "ATV"], paramotor: ["Paramotor flight"],
     },
@@ -223,7 +223,12 @@ function reserva() {
   let pessoas = 2;
 
   const moedaBR = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: 0, maximumFractionDigits: 2 });
-  const moeda = { format: (v) => moedaBR.format(Math.round(v * 100) / 100).replace(/,(\d)$/, ",$10") };
+  // em inglês: R$ com separadores ingleses (R$ 1,400 · R$ 149.99); em pt/es: formato brasileiro (R$ 1.400 · R$ 149,99)
+  const numeroEN = new Intl.NumberFormat("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+  const moeda = { format: (v) => {
+    const valor = Math.round(v * 100) / 100;
+    return EN ? `R$ ${numeroEN.format(valor).replace(/\.(\d)$/, ".$10")}` : moedaBR.format(valor).replace(/,(\d)$/, ",$10");
+  } };
   const check = '<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
 
   fichas.innerHTML = PASSEIOS.map((p) => `
@@ -250,7 +255,14 @@ function reserva() {
     return soma;
   };
   const taxasDe = (lista) => [...new Set(lista.filter((p) => p.taxa).map((p) => p.taxa))];
-  const dataBR = (iso) => iso ? iso.split("-").reverse().join("/") : "";
+  // dd/mm/aaaa em pt e es; em inglês, por extenso (4 May 2027) para não confundir dia e mês
+  const formatarData = (iso) => {
+    if (!iso) return "";
+    const [ano, mes, dia] = iso.split("-");
+    if (!EN) return [dia, mes, ano].join("/");
+    const data = new Date(Date.UTC(Number(ano), Number(mes) - 1, Number(dia)));
+    return new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(data);
+  };
   const dataPassada = () => Boolean(campoData.value) && campoData.value < campoData.min;
 
   function mensagem() {
@@ -266,7 +278,7 @@ function reserva() {
       linhas.push(T.reservarAlgum);
     }
     linhas.push("");
-    linhas.push(`⏰ *${T.data}:* ${dataBR(campoData.value) || T.aCombinarData}`);
+    linhas.push(`⏰ *${T.data}:* ${formatarData(campoData.value) || T.aCombinarData}`);
     linhas.push(`✌️ *${T.pessoas}:* ${pessoas}`);
     if (obs) linhas.push(`✍️ *${T.obs}:* ${obs}`);
     const comPreco = lista.filter((p) => p.preco != null);

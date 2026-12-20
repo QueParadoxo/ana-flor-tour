@@ -10,10 +10,10 @@ import io, os, re
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-PAGAMENTO = ("Dinheiro ou Pix · cartão: consulte o valor", "Efectivo o Pix · tarjeta: consulta el valor",
-             "Cash or Pix · card: ask for the price")
+PAGAMENTO = ("Dinheiro ou Pix · cartão: consulte o valor", "Efectivo o Pix · Para pagar con tarjeta, consulta el precio",
+             "Cash or Pix · Ask about card pricing")
 INCLUSO = ("Incluso", "Incluido", "Included")
-BOM_SABER = ("Bom saber", "Bueno saber", "Good to know")
+BOM_SABER = ("Bom saber", "Ten en cuenta", "Good to know")
 ROTEIRO = ("Roteiro", "Recorrido", "Route")
 DURACAO = ("Duração", "Duración", "Duration")
 SAIDAS = ("Saídas", "Salidas", "Departures")
@@ -26,9 +26,9 @@ VALORES_BUGRE = ("Valor por bugre", "Precio por buggy", "Price per buggy")
 BUGRE_VALORES = lambda a, b, c: [(("2 pessoas", "2 personas", "2 people"), a), (("3 pessoas", "3 personas", "3 people"), b),
                                  (("4 pessoas", "4 personas", "4 people"), c)]
 BUGRE_INCLUSO = [
-    ("Nosso motorista dirige", "Nuestro conductor maneja", "Our driver does the driving"),
+    ("Nosso motorista dirige", "Nuestro conductor maneja", "Driver included"),
     ("Som do jeito que você quiser", "Música a tu gusto", "Your choice of music"),
-    ("Assistência de fotos grátis", "Ayuda con las fotos, gratis", "Free help with photos"),
+    ("Assistência de fotos grátis", "Te ayudamos con las fotos, sin costo", "We'll help you take photos at no extra charge"),
     ("Buscamos na pousada (partes baixas de Arraial)", "Te buscamos en la posada (parte baja de Arraial)",
      "Pick-up at your guesthouse (lower parts of Arraial)"),
 ]
@@ -40,7 +40,7 @@ BUGRE_SABER = [
 # dados: (rótulo, valor) · secoes: (título, tipo, conteúdo) com tipo roteiro | lista | texto | valores
 PASSEIOS = {
     "barco": {
-        "dados": [(("Saída", "Salida", "Departure"), ("11h", "11 h", "11 am")), (DURACAO, ("4 a 5 h", "4 a 5 h", "4 to 5 h")),
+        "dados": [(("Saída", "Salida", "Departure"), ("11h", "A las 11:00", "11 am")), (DURACAO, ("4 a 5 h", "4 a 5 h", "4 to 5 h")),
                   ("Check-in", ("40 a 60 min antes", "40 a 60 min antes", "40 to 60 min before"))],
         "secoes": [
             (ROTEIRO, "roteiro", ["Prainhas do Pontal do Atalaia", "Ilha do Farol", "Enseada do Forno", "Pedra do Gorila",
@@ -50,7 +50,7 @@ PASSEIOS = {
             (BOM_SABER, "lista", [
                 EMBARQUE,
                 ("Bar a bordo com petiscos, refrigerante, cerveja e caipirinha (à parte)",
-                 "Bar a bordo con picoteo, refrescos, cerveza y caipiriña (aparte)",
+                 "Bar a bordo con snacks, refrescos, cerveza y caipiriña (aparte)",
                  "Bar on board with snacks, sodas, beer and caipirinhas (paid separately)"),
                 ("O roteiro pode mudar conforme o clima do dia", "El recorrido puede cambiar según el clima del día",
                  "The route may change with the day's weather"),
@@ -58,42 +58,43 @@ PASSEIOS = {
         ],
     },
     "cilindro": {
-        "dados": [("Check-in", ("8h na agência", "8 h en la agencia", "8 am at our office")),
-                  (("Embarque", "Embarque", "Boarding"), ("9h", "9 h", "9 am")),
+        "dados": [("Check-in", ("8h na agência", "A las 8:00 en la agencia", "8 am at our office")),
+                  (("Embarque", "Embarque", "Boarding"), ("9h", "A las 9:00", "9 am")),
                   (DURACAO, ("4 h no total", "4 h en total", "4 h in total")), (("Debaixo d'água", "Bajo el agua", "Underwater"), "30 min")],
         "secoes": [
             (LOCAL, "texto", ("Ilha dos Porcos, ou o ponto com melhor visibilidade no dia.", "Ilha dos Porcos, o el punto con mejor visibilidad del día.",
                               "Ilha dos Porcos, or wherever visibility is best that day.")),
             (INCLUSO, "lista", [("Todo o equipamento", "Todo el equipo", "All the gear"),
-                                ("Tour guiado pelo instrutor", "Recorrido guiado por el instructor", "Tour guided by the instructor"),
-                                ("Embarcação de 2 andares", "Embarcación de 2 pisos", "Two-deck boat")]),
+                                ("Tour guiado pelo instrutor", "Recorrido guiado por el instructor", "Instructor-led dive"),
+                                ("Embarcação de 2 andares", "Embarcación de dos cubiertas", "Two-deck boat")]),
             (BOM_SABER, "lista", [
                 NAO_NADAR, EMBARQUE,
                 ("Fotos subaquáticas profissionais, à parte: R$ 90 a R$ 100, enviadas em até 78h",
-                 "Fotos submarinas profesionales, aparte: R$ 90 a R$ 100, enviadas en hasta 78 h",
-                 "Professional underwater photos, paid separately: R$ 90 to R$ 100, sent within 78 h"),
+                 "Fotos submarinas profesionales, aparte: R$ 90 a R$ 100. Se envían en un plazo máximo de 78 horas",
+                 "Professional underwater photos cost extra: R$ 90 to R$ 100. Sent within 78 hours"),
             ]),
         ],
     },
     "snorkel": {
-        "dados": [(DURACAO, ("1h30", "1 h 30", "1 h 30")), (LOCAL, ("Prainha ou Graçainha", "Prainha o Graçainha", "Prainha or Graçainha"))],
+        "dados": [(DURACAO, ("1h30", "1 h 30 min", "1 hr 30 min")), (LOCAL, ("Prainha ou Graçainha", "Prainha o Graçainha", "Prainha or Graçainha"))],
         "secoes": [
             (("Como funciona", "Cómo funciona", "How it works"), "texto", (
                 "Aula introdutória e adaptação na beira da praia, com instruções e treino. Depois, a bancada de corais para fotos e contemplação. O local depende da maré.",
-                "Clase introductoria y adaptación en la orilla, con instrucciones y práctica. Después, el banco de corales para fotos y contemplación. El lugar depende de la marea.",
-                "An intro lesson and practice at the water's edge, then out to the coral bank for photos and sightseeing. The spot depends on the tide.")),
+                "Clase introductoria y práctica en la orilla, con instrucciones. Después, iremos al arrecife de coral para observar la vida marina y tomar fotos. El lugar depende de la marea.",
+                "Start with a short lesson and practice in shallow water. Then head to the coral reef to take photos and observe marine life. The spot depends on the tide.")),
             (INCLUSO, "lista", [("Instrutor com você na água", "Instructor contigo en el agua", "An instructor with you in the water"),
                                 ("Fotos de cortesia", "Fotos de cortesía", "Complimentary photos")]),
             (BOM_SABER, "lista", [
                 NAO_NADAR,
-                ("Acontece mesmo com chuva", "Se hace incluso con lluvia", "It goes ahead even in the rain"),
-                ("Água sem visibilidade? Você reagenda ou pede o reembolso", "¿Agua sin visibilidad? Reprogramas o pides el reembolso",
-                 "Poor visibility? You can reschedule or get a refund"),
+                ("Acontece mesmo com chuva", "Se realiza incluso si llueve", "It goes ahead even if it rains"),
+                ("Água sem visibilidade? Você reagenda ou pede o reembolso",
+                 "Si no hay visibilidad en el agua, puedes cambiar la fecha o solicitar un reembolso",
+                 "If there's no visibility underwater, you can reschedule or request a refund"),
             ]),
         ],
     },
     "bugre": {
-        "dados": [(SAIDAS, ("8h · 10h30 · 13h30 · 16h30", "8 h · 10:30 · 13:30 · 16:30", "8:00 · 10:30 · 13:30 · 16:30")), (DURACAO, "2 h")],
+        "dados": [(SAIDAS, ("8h · 10h30 · 13h30 · 16h30", "8:00 · 10:30 · 13:30 · 16:30", "8:00 am · 10:30 am · 1:30 pm · 4:30 pm")), (DURACAO, "2 h")],
         "secoes": [
             (ROTEIRO, "roteiro", ["Mirante da Prainha", "Curvinha do Pontal", "Praia do Pontal",
                                   ("Lagoa Vermelha e Praia do Foguete", "Lagoa Vermelha y Praia do Foguete", "Lagoa Vermelha and Praia do Foguete"),
@@ -104,7 +105,7 @@ PASSEIOS = {
         ],
     },
     "arubinha": {
-        "dados": [(SAIDAS, ("7h · 14h", "7 h · 14 h", "7:00 · 14:00")),
+        "dados": [(SAIDAS, ("7h · 14h", "7:00 · 14:00", "7:00 am · 2:00 pm")),
                   (DURACAO, ("4 h, com ida e volta", "4 h, ida y vuelta incluidas", "4 h, round trip included"))],
         "secoes": [
             (ROTEIRO, "roteiro", ["Mirante da Prainha", "Pórtico de Arraial", "Ponta da Alcaira",
@@ -117,27 +118,28 @@ PASSEIOS = {
         ],
     },
     "quadri": {
-        "dados": [(SAIDAS, ("8h · 10h30 · 13h30 · 16h30", "8 h · 10:30 · 13:30 · 16:30", "8:00 · 10:30 · 13:30 · 16:30")), (DURACAO, "2 h"),
+        "dados": [(SAIDAS, ("8h · 10h30 · 13h30 · 16h30", "8:00 · 10:30 · 13:30 · 16:30", "8:00 am · 10:30 am · 1:30 pm · 4:30 pm")), (DURACAO, "2 h"),
                   ("Check-in", ("40 min antes, na base", "40 min antes, en la base", "40 min before, at our base"))],
         "secoes": [
-            (ROTEIRO, "roteiro", ["Rebeche", ("Ruína da Álcalis", "Ruina da Álcalis", "Álcalis ruins"), "Trilha da Pedreira", "Lagoa Rosada",
+            (ROTEIRO, "roteiro", ["Rebeche", ("Ruína da Álcalis", "Ruína da Álcalis", "Álcalis ruins"), "Trilha da Pedreira", "Lagoa Rosada",
                                   "Ponte Caída", "Enseada do Gabriel", "Trilha Nova",
                                   ("Panorâmico do Pórtico", "Panorámico del Pórtico", "Pórtico lookout"),
                                   ("Trilhas off-road 4x4", "Senderos off-road 4x4", "4x4 off-road trails"), "Praia Grande"]),
             (INCLUSO, "lista", [("Guia credenciado", "Guía acreditado", "Licensed guide"), ("Banheiro e chuveirão", "Baño y ducha", "Restroom and shower"),
-                                ("Assistência de fotos grátis (no seu celular)", "Ayuda con las fotos, gratis (en tu celular)",
-                                 "Free help with photos (on your phone)")]),
+                                ("Assistência de fotos grátis (no seu celular)", "Te ayudamos con las fotos en tu celular, sin costo",
+                                 "We'll help you take photos on your phone at no extra charge")]),
             (BOM_SABER, "lista", [
                 ("<b>Valor por quadri</b>, até 2 pessoas (piloto e garupa)", "<b>Precio por cuatri</b>, hasta 2 personas (conductor y acompañante)",
                  "<b>Price per ATV</b>, up to 2 people (driver and passenger)"),
                 ("<b>Obrigatório:</b> CNH de carro e sapato fechado (piloto e garupa)",
-                 "<b>Obligatorio:</b> licencia de conducir de auto y calzado cerrado (los dos)",
-                 "<b>Required:</b> a car driver's license and closed-toe shoes (both riders)"),
-                ("Crianças a partir de 10 anos", "Niños desde 10 años", "Kids from 10 years old"),
+                 "<b>Para conducir el cuatriciclo</b> necesitas una licencia de conducir válida para automóviles. Tanto el conductor como el acompañante deben llevar calzado cerrado",
+                 "<b>To drive the ATV,</b> you need a valid driver's license for a car. Both the driver and the passenger must wear closed-toe shoes"),
+                ("Crianças a partir de 10 anos", "Niños a partir de 10 años", "Children aged 10 and over"),
                 ("Automático ou semiautomático, conforme disponibilidade", "Automático o semiautomático, según disponibilidad",
                  "Automatic or semi-automatic, depending on availability"),
-                ("Fotos com o aparelho do guia: à parte, direto com ele", "Fotos con la cámara del guía: aparte, directo con él",
-                 "Photos with the guide's camera: paid separately, directly to him"),
+                ("Fotos com o aparelho do guia: à parte, direto com ele",
+                 "Las fotos con la cámara del guía se pagan aparte, directamente al guía",
+                 "Photos taken with the guide's camera cost extra. Pay the guide directly"),
             ]),
         ],
     },
@@ -149,8 +151,8 @@ PASSEIOS = {
                                                    "Sobre la Praia Grande o la Praia do Pontal, según el clima del día.",
                                                    "Over Praia Grande or Praia do Pontal, depending on the day's weather.")),
             (INCLUSO, "lista", [("Voo duplo com instrutor", "Vuelo biplaza con instructor", "Tandem flight with an instructor")]),
-            (BOM_SABER, "lista", [("Fotos e vídeos à parte (consulte o valor)", "Fotos y videos aparte (consulta el valor)",
-                                   "Photos and videos paid separately (ask for the price)"),
+            (BOM_SABER, "lista", [("Fotos e vídeos à parte (consulte o valor)", "Fotos y videos aparte (consulta el precio)",
+                                   "Photos and videos cost extra (ask us for the price)"),
                                   ("O roteiro do voo depende das condições do tempo", "La ruta del vuelo depende de las condiciones del tiempo",
                                    "The flight route depends on the weather")]),
         ],

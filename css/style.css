@@ -387,7 +387,7 @@ html:not(.anima) .elemento__nome { --fill: 100%; }
 .card__lista { list-style: none; margin: 0 0 1.1rem; padding: 0; display: grid; gap: .3rem; font-size: .9rem; color: var(--suave); }
 .card__lista li { display: flex; gap: .55rem; }
 .card__lista li::before { content: "✿"; color: var(--tom); font-size: .8em; line-height: 1.9; }
-.card__pe { display: flex; align-items: flex-end; justify-content: space-between; gap: .8rem; padding-top: 1rem; border-top: 1px solid var(--linha); position: relative; z-index: 2; }
+.card__pe { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: .75rem .8rem; padding-top: 1rem; border-top: 1px solid var(--linha); position: relative; z-index: 2; }
 .card__preco { margin: 0; font-family: var(--f-titulo); font-weight: 800; font-size: clamp(1.7rem, 6.5vw, 2rem); line-height: .9; white-space: nowrap; }
 .card__preco small { display: block; font-family: var(--f-texto); font-weight: 400; font-size: .72rem; color: var(--suave); margin-bottom: .3rem; letter-spacing: .02em; }
 .card__preco--consulta { font-size: clamp(1.35rem, 5vw, 1.55rem); }

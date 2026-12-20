@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@600;800;900&family=Big+Shoulders+Display:wght@700;800;900&family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=Fraunces:ital,opsz,wght@1,9..144,300..700&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css?v=20261221d">
+  <link rel="stylesheet" href="../css/style.css?v=20261221e">
 
   <script>
     // Estado inicial das animações. Se o GSAP não rodar em 3,5 s, mostra tudo assim mesmo.
@@ -83,7 +83,7 @@
 </header>
 
 <div class="gaveta" data-gaveta hidden>
-  <nav aria-label="Menu">
+  <nav aria-label="Menú">
     <a href="#elementos">Elementos</a>
     <a href="#passeios">Paseos</a>
     <a href="#mergulho">Buceo</a>
@@ -177,7 +177,7 @@
           <span class="elemento__nome" data-preencher>Tierra</span>
           <span class="elemento__info">
             <span>Buggy · Cuatriciclo</span>
-            <small>Lagunas, miradores, senderos 4x4 y las aguas bajas del Arubinha.</small>
+            <small>Lagunas, miradores, senderos 4x4 y las aguas poco profundas de Arubinha.</small>
           </span>
           <svg class="elemento__seta"><use href="#i-seta"/></svg>
         </a>
@@ -216,7 +216,7 @@
           <p class="rotulo mono" data-aparecer>02 — Paseos</p>
           <h2 class="titulo-secao" data-titulo-secao>Siete paseos, <i>un solo</i> contacto.</h2>
         </div>
-        <p class="passeios__dica" data-aparecer><span class="so-mouse">Pasa el mouse sobre una tarjeta para ver todo del paseo.</span><span class="so-toque">Toca <b>Información</b> para ver todo del paseo.</span> Con <b>Lo quiero</b>, se suma a tu reserva.</p>
+        <p class="passeios__dica" data-aparecer><span class="so-mouse">Pasa el mouse sobre una tarjeta para ver los detalles del paseo.</span><span class="so-toque">Toca <b>Información</b> para ver los detalles del paseo.</span> Selecciona <b>Lo quiero</b> para añadir el paseo a tu reserva.</p>
       </header>
 
       <div class="passeios__janela" data-vitrine-janela>
@@ -233,7 +233,7 @@
               <ul class="card__lista">
                 <li>Ilha do Farol, Gruta Azul y Pedra do Gorila</li>
                 <li>Barco con tobogán y agua mineral libre</li>
-                <li>Salida 11 h · 4 a 5 horas</li>
+                <li>Salida a las 11:00 · Duración de 4 a 5 horas</li>
               </ul>
               <div class="card__pe">
                 <p class="card__preco"><small>+ R$ 15 de embarque</small>R$ 149,99<span>/persona</span></p>
@@ -242,7 +242,7 @@
             </div>
             <div class="card__info" id="info-barco" data-info-painel><div class="info__rolagem" data-info-rolagem>
               <dl class="info__dados">
-                <div><dt>Salida</dt><dd>11 h</dd></div>
+                <div><dt>Salida</dt><dd>A las 11:00</dd></div>
                 <div><dt>Duración</dt><dd>4 a 5 h</dd></div>
                 <div><dt>Check-in</dt><dd>40 a 60 min antes</dd></div>
               </dl>
@@ -255,10 +255,10 @@
                 <ul><li>Barco con tobogán</li><li>Agua mineral libre</li></ul>
               </div>
               <div class="info__bloco">
-                <h4>Bueno saber</h4>
-                <ul><li><b>Tasa de embarque en el puerto:</b> R$ 15 por persona, aparte</li><li>Bar a bordo con picoteo, refrescos, cerveza y caipiriña (aparte)</li><li>El recorrido puede cambiar según el clima del día</li></ul>
+                <h4>Ten en cuenta</h4>
+                <ul><li><b>Tasa de embarque en el puerto:</b> R$ 15 por persona, aparte</li><li>Bar a bordo con snacks, refrescos, cerveza y caipiriña (aparte)</li><li>El recorrido puede cambiar según el clima del día</li></ul>
               </div>
-              <p class="info__pagamento">Efectivo o Pix · tarjeta: consulta el valor</p>
+              <p class="info__pagamento">Efectivo o Pix · Para pagar con tarjeta, consulta el precio</p>
             </div></div><!-- /info-barco -->
           </article>
 
@@ -273,7 +273,7 @@
               <ul class="card__lista">
                 <li>No hace falta saber nadar</li>
                 <li>Equipo e instructor incluidos</li>
-                <li>Salida 9 h · 30 min bajo el agua</li>
+                <li>Salida a las 9:00 · 30 min bajo el agua</li>
               </ul>
               <div class="card__pe">
                 <p class="card__preco"><small>+ R$ 15 de embarque</small>R$ 300<span>/persona</span></p>
@@ -282,8 +282,8 @@
             </div>
             <div class="card__info" id="info-cilindro" data-info-painel><div class="info__rolagem" data-info-rolagem>
               <dl class="info__dados">
-                <div><dt>Check-in</dt><dd>8 h en la agencia</dd></div>
-                <div><dt>Embarque</dt><dd>9 h</dd></div>
+                <div><dt>Check-in</dt><dd>A las 8:00 en la agencia</dd></div>
+                <div><dt>Embarque</dt><dd>A las 9:00</dd></div>
                 <div><dt>Duración</dt><dd>4 h en total</dd></div>
                 <div><dt>Bajo el agua</dt><dd>30 min</dd></div>
               </dl>
@@ -293,13 +293,13 @@
               </div>
               <div class="info__bloco">
                 <h4>Incluido</h4>
-                <ul><li>Todo el equipo</li><li>Recorrido guiado por el instructor</li><li>Embarcación de 2 pisos</li></ul>
+                <ul><li>Todo el equipo</li><li>Recorrido guiado por el instructor</li><li>Embarcación de dos cubiertas</li></ul>
               </div>
               <div class="info__bloco">
-                <h4>Bueno saber</h4>
-                <ul><li><b>No hace falta saber nadar</b></li><li><b>Tasa de embarque en el puerto:</b> R$ 15 por persona, aparte</li><li>Fotos submarinas profesionales, aparte: R$ 90 a R$ 100, enviadas en hasta 78 h</li></ul>
+                <h4>Ten en cuenta</h4>
+                <ul><li><b>No hace falta saber nadar</b></li><li><b>Tasa de embarque en el puerto:</b> R$ 15 por persona, aparte</li><li>Fotos submarinas profesionales, aparte: R$ 90 a R$ 100. Se envían en un plazo máximo de 78 horas</li></ul>
               </div>
-              <p class="info__pagamento">Efectivo o Pix · tarjeta: consulta el valor</p>
+              <p class="info__pagamento">Efectivo o Pix · Para pagar con tarjeta, consulta el precio</p>
             </div></div><!-- /info-cilindro -->
           </article>
 
@@ -314,7 +314,7 @@
               <ul class="card__lista">
                 <li>No hace falta saber nadar</li>
                 <li>Clase y adaptación en la playa, con instructor</li>
-                <li>1 h 30 · Prainha o Graçainha</li>
+                <li>1 h 30 min · Prainha o Graçainha</li>
               </ul>
               <div class="card__pe">
                 <p class="card__preco"><small>fotos de cortesía</small>R$ 200<span>/persona</span></p>
@@ -323,22 +323,22 @@
             </div>
             <div class="card__info" id="info-snorkel" data-info-painel><div class="info__rolagem" data-info-rolagem>
               <dl class="info__dados">
-                <div><dt>Duración</dt><dd>1 h 30</dd></div>
+                <div><dt>Duración</dt><dd>1 h 30 min</dd></div>
                 <div><dt>Lugar</dt><dd>Prainha o Graçainha</dd></div>
               </dl>
               <div class="info__bloco">
                 <h4>Cómo funciona</h4>
-                <p>Clase introductoria y adaptación en la orilla, con instrucciones y práctica. Después, el banco de corales para fotos y contemplación. El lugar depende de la marea.</p>
+                <p>Clase introductoria y práctica en la orilla, con instrucciones. Después, iremos al arrecife de coral para observar la vida marina y tomar fotos. El lugar depende de la marea.</p>
               </div>
               <div class="info__bloco">
                 <h4>Incluido</h4>
                 <ul><li>Instructor contigo en el agua</li><li>Fotos de cortesía</li></ul>
               </div>
               <div class="info__bloco">
-                <h4>Bueno saber</h4>
-                <ul><li><b>No hace falta saber nadar</b></li><li>Se hace incluso con lluvia</li><li>¿Agua sin visibilidad? Reprogramas o pides el reembolso</li></ul>
+                <h4>Ten en cuenta</h4>
+                <ul><li><b>No hace falta saber nadar</b></li><li>Se realiza incluso si llueve</li><li>Si no hay visibilidad en el agua, puedes cambiar la fecha o solicitar un reembolso</li></ul>
               </div>
-              <p class="info__pagamento">Efectivo o Pix · tarjeta: consulta el valor</p>
+              <p class="info__pagamento">Efectivo o Pix · Para pagar con tarjeta, consulta el precio</p>
             </div></div><!-- /info-snorkel -->
           </article>
 
@@ -356,13 +356,13 @@
                 <li>2 horas · 4 salidas por día</li>
               </ul>
               <div class="card__pe">
-                <p class="card__preco"><small>2 a 4 personas</small>R$ 300<span>/buggy</span></p>
+                <p class="card__preco"><small>2 a 4 personas · desde</small>R$ 300<span>/buggy</span></p>
                 <button class="botao botao--card" type="button" data-quero="bugre"><span>Lo quiero</span><i aria-hidden="true">+</i></button>
               </div>
             </div>
             <div class="card__info" id="info-bugre" data-info-painel><div class="info__rolagem" data-info-rolagem>
               <dl class="info__dados">
-                <div><dt>Salidas</dt><dd>8 h · 10:30 · 13:30 · 16:30</dd></div>
+                <div><dt>Salidas</dt><dd>8:00 · 10:30 · 13:30 · 16:30</dd></div>
                 <div><dt>Duración</dt><dd>2 h</dd></div>
               </dl>
               <div class="info__bloco">
@@ -375,13 +375,13 @@
               </div>
               <div class="info__bloco">
                 <h4>Incluido</h4>
-                <ul><li>Nuestro conductor maneja</li><li>Música a tu gusto</li><li>Ayuda con las fotos, gratis</li><li>Te buscamos en la posada (parte baja de Arraial)</li></ul>
+                <ul><li>Nuestro conductor maneja</li><li>Música a tu gusto</li><li>Te ayudamos con las fotos, sin costo</li><li>Te buscamos en la posada (parte baja de Arraial)</li></ul>
               </div>
               <div class="info__bloco">
-                <h4>Bueno saber</h4>
+                <h4>Ten en cuenta</h4>
                 <ul><li>Hasta 4 personas por buggy, niños incluidos</li><li>Color del buggy según la disponibilidad del día</li></ul>
               </div>
-              <p class="info__pagamento">Efectivo o Pix · tarjeta: consulta el valor</p>
+              <p class="info__pagamento">Efectivo o Pix · Para pagar con tarjeta, consulta el precio</p>
             </div></div><!-- /info-bugre -->
           </article>
 
@@ -396,16 +396,16 @@
               <ul class="card__lista">
                 <li>Pórtico, Ponta da Alcaira y Monte Alto</li>
                 <li>Hasta 4 personas, con nuestro conductor</li>
-                <li>4 horas · salidas 7 h y 14 h</li>
+                <li>4 horas · salidas a las 7:00 y a las 14:00</li>
               </ul>
               <div class="card__pe">
-                <p class="card__preco"><small>2 a 4 personas</small>R$ 650<span>/buggy</span></p>
+                <p class="card__preco"><small>2 a 4 personas · desde</small>R$ 650<span>/buggy</span></p>
                 <button class="botao botao--card" type="button" data-quero="arubinha"><span>Lo quiero</span><i aria-hidden="true">+</i></button>
               </div>
             </div>
             <div class="card__info" id="info-arubinha" data-info-painel><div class="info__rolagem" data-info-rolagem>
               <dl class="info__dados">
-                <div><dt>Salidas</dt><dd>7 h · 14 h</dd></div>
+                <div><dt>Salidas</dt><dd>7:00 · 14:00</dd></div>
                 <div><dt>Duración</dt><dd>4 h, ida y vuelta incluidas</dd></div>
               </dl>
               <div class="info__bloco">
@@ -418,13 +418,13 @@
               </div>
               <div class="info__bloco">
                 <h4>Incluido</h4>
-                <ul><li>Nuestro conductor maneja</li><li>Música a tu gusto</li><li>Ayuda con las fotos, gratis</li><li>Te buscamos en la posada (parte baja de Arraial)</li></ul>
+                <ul><li>Nuestro conductor maneja</li><li>Música a tu gusto</li><li>Te ayudamos con las fotos, sin costo</li><li>Te buscamos en la posada (parte baja de Arraial)</li></ul>
               </div>
               <div class="info__bloco">
-                <h4>Bueno saber</h4>
+                <h4>Ten en cuenta</h4>
                 <ul><li><b>Entrada a la Ponta da Alcaira:</b> R$ 15, aparte</li><li>Hasta 4 personas por buggy, niños incluidos</li><li>Color del buggy según la disponibilidad del día</li></ul>
               </div>
-              <p class="info__pagamento">Efectivo o Pix · tarjeta: consulta el valor</p>
+              <p class="info__pagamento">Efectivo o Pix · Para pagar con tarjeta, consulta el precio</p>
             </div></div><!-- /info-arubinha -->
           </article>
 
@@ -437,9 +437,9 @@
               <div class="card__topo"><button class="card__info-botao" type="button" data-info aria-expanded="false" aria-controls="info-quadri"><i aria-hidden="true">i</i><span>Información</span></button><span class="etiqueta">Tierra</span></div>
               <h3 class="card__titulo">Cuatriciclo por senderos</h3>
               <ul class="card__lista">
-                <li>Lagoa Rosada, Ruina da Álcalis y senderos 4x4</li>
+                <li>Lagoa Rosada, Ruína da Álcalis y senderos 4x4</li>
                 <li>Guía acreditado, baño y ducha</li>
-                <li>2 horas · requiere licencia de conducir</li>
+                <li>2 horas · El conductor necesita licencia para automóviles</li>
               </ul>
               <div class="card__pe">
                 <p class="card__preco"><small>hasta 2 personas</small>R$ 350<span>/cuatri</span></p>
@@ -448,23 +448,23 @@
             </div>
             <div class="card__info" id="info-quadri" data-info-painel><div class="info__rolagem" data-info-rolagem>
               <dl class="info__dados">
-                <div><dt>Salidas</dt><dd>8 h · 10:30 · 13:30 · 16:30</dd></div>
+                <div><dt>Salidas</dt><dd>8:00 · 10:30 · 13:30 · 16:30</dd></div>
                 <div><dt>Duración</dt><dd>2 h</dd></div>
                 <div><dt>Check-in</dt><dd>40 min antes, en la base</dd></div>
               </dl>
               <div class="info__bloco">
                 <h4>Recorrido</h4>
-                <p class="info__roteiro"><span>Rebeche</span> <i>·</i> <span>Ruina da Álcalis</span> <i>·</i> <span>Trilha da Pedreira</span> <i>·</i> <span>Lagoa Rosada</span> <i>·</i> <span>Ponte Caída</span> <i>·</i> <span>Enseada do Gabriel</span> <i>·</i> <span>Trilha Nova</span> <i>·</i> <span>Panorámico del Pórtico</span> <i>·</i> <span>Senderos off-road 4x4</span> <i>·</i> <span>Praia Grande</span></p>
+                <p class="info__roteiro"><span>Rebeche</span> <i>·</i> <span>Ruína da Álcalis</span> <i>·</i> <span>Trilha da Pedreira</span> <i>·</i> <span>Lagoa Rosada</span> <i>·</i> <span>Ponte Caída</span> <i>·</i> <span>Enseada do Gabriel</span> <i>·</i> <span>Trilha Nova</span> <i>·</i> <span>Panorámico del Pórtico</span> <i>·</i> <span>Senderos off-road 4x4</span> <i>·</i> <span>Praia Grande</span></p>
               </div>
               <div class="info__bloco">
                 <h4>Incluido</h4>
-                <ul><li>Guía acreditado</li><li>Baño y ducha</li><li>Ayuda con las fotos, gratis (en tu celular)</li></ul>
+                <ul><li>Guía acreditado</li><li>Baño y ducha</li><li>Te ayudamos con las fotos en tu celular, sin costo</li></ul>
               </div>
               <div class="info__bloco">
-                <h4>Bueno saber</h4>
-                <ul><li><b>Precio por cuatri</b>, hasta 2 personas (conductor y acompañante)</li><li><b>Obligatorio:</b> licencia de conducir de auto y calzado cerrado (los dos)</li><li>Niños desde 10 años</li><li>Automático o semiautomático, según disponibilidad</li><li>Fotos con la cámara del guía: aparte, directo con él</li></ul>
+                <h4>Ten en cuenta</h4>
+                <ul><li><b>Precio por cuatri</b>, hasta 2 personas (conductor y acompañante)</li><li><b>Para conducir el cuatriciclo</b> necesitas una licencia de conducir válida para automóviles. Tanto el conductor como el acompañante deben llevar calzado cerrado</li><li>Niños a partir de 10 años</li><li>Automático o semiautomático, según disponibilidad</li><li>Las fotos con la cámara del guía se pagan aparte, directamente al guía</li></ul>
               </div>
-              <p class="info__pagamento">Efectivo o Pix · tarjeta: consulta el valor</p>
+              <p class="info__pagamento">Efectivo o Pix · Para pagar con tarjeta, consulta el precio</p>
             </div></div><!-- /info-quadri -->
           </article>
 
@@ -479,7 +479,7 @@
               <ul class="card__lista">
                 <li>Vuelo biplaza con instructor</li>
                 <li>Sobre la Praia Grande o el Pontal</li>
-                <li>Fotos y video aparte</li>
+                <li>Fotos y videos aparte</li>
               </ul>
               <div class="card__pe">
                 <p class="card__preco"><small>15 min de vuelo</small>R$ 500<span>/persona</span></p>
@@ -500,10 +500,10 @@
                 <ul><li>Vuelo biplaza con instructor</li></ul>
               </div>
               <div class="info__bloco">
-                <h4>Bueno saber</h4>
-                <ul><li>Fotos y videos aparte (consulta el valor)</li><li>La ruta del vuelo depende de las condiciones del tiempo</li></ul>
+                <h4>Ten en cuenta</h4>
+                <ul><li>Fotos y videos aparte (consulta el precio)</li><li>La ruta del vuelo depende de las condiciones del tiempo</li></ul>
               </div>
-              <p class="info__pagamento">Efectivo o Pix · tarjeta: consulta el valor</p>
+              <p class="info__pagamento">Efectivo o Pix · Para pagar con tarjeta, consulta el precio</p>
             </div></div><!-- /info-paramotor -->
           </article>
 
@@ -551,12 +551,12 @@
         <li class="parada" data-parada="0">
           <span class="mono">0 m · superficie</span>
           <h3>Salida en barco</h3>
-          <p>Check-in en la agencia a las 8 h y embarque a las 9 h, en una embarcación de dos pisos.</p>
+          <p>Check-in en la agencia a las 8:00 y embarque a las 9:00, en una embarcación de dos cubiertas.</p>
         </li>
         <li class="parada" data-parada="3">
           <span class="mono">hasta 3 m · snorkel</span>
           <h3>Tortugas de cerca</h3>
-          <p>Clase y adaptación en la orilla, y después el banco de corales de la Prainha o la Graçainha. No hace falta saber nadar, y las fotos son de cortesía.</p>
+          <p>Primero practicarás en la orilla. Después, irás al arrecife de coral de Prainha o Graçainha. No hace falta saber nadar, y las fotos son de cortesía.</p>
         </li>
         <li class="parada" data-parada="8">
           <span class="mono">hasta 8 m · bautismo</span>
@@ -564,8 +564,8 @@
           <p>Ni siquiera hace falta saber nadar. Son 30 minutos bajo el agua, con el instructor guiando el recorrido en la Ilha dos Porcos o donde haya mejor visibilidad ese día.</p>
         </li>
         <li class="parada" data-parada="18">
-          <span class="mono">18 m+ · certificados</span>
-          <h3>Paredes y naufragios</h3>
+          <span class="mono">18 m+ · buceadores certificados</span>
+          <h3>Paredes y barcos hundidos</h3>
           <p>Para quienes ya tienen certificación: los puntos que hicieron de Arraial la capital del buceo.</p>
         </li>
       </ol>
@@ -595,7 +595,7 @@
     <header class="cabeca">
       <p class="rotulo mono" data-aparecer>05 — Reserva en 1 minuto</p>
       <h2 class="titulo-secao" data-titulo-secao>Arma. Envía. <i>¡Vamos!</i></h2>
-      <p class="cabeca__sub" data-aparecer>Elige los paseos, la fecha y cuántas personas. El mensaje llega listo a nuestro WhatsApp.</p>
+      <p class="cabeca__sub" data-aparecer>Elige los paseos, indica la fecha y dinos cuántas personas van. Revisa el mensaje antes de enviarlo por WhatsApp.</p>
     </header>
 
     <div class="reserva__grade">
@@ -625,7 +625,7 @@
           </div>
           <label class="campo">
             <span>Tu nombre</span>
-            <input type="text" name="nome" autocomplete="given-name" placeholder="¿Cómo te llamamos?" data-campo="nome">
+            <input type="text" name="nome" autocomplete="given-name" placeholder="¿Cómo te llamas?" data-campo="nome">
           </label>
           <label class="campo">
             <span>¿Algo más? <small>(opcional)</small></span>
@@ -634,13 +634,13 @@
         </fieldset>
 
         <div class="form__envio">
-          <p class="form__total"><small>Estimación</small><b data-total>—</b></p>
+          <p class="form__total"><small>Total estimado</small><b data-total>—</b></p>
           <button class="botao botao--sol botao--grande" type="submit" data-enviar>
             <svg><use href="#i-whats"/></svg><span>Enviar por WhatsApp</span>
           </button>
         </div>
         <p class="form__aviso" data-aviso role="status"></p>
-        <p class="form__nota" data-taxas-nota>Pago en efectivo o Pix (tarjeta: consulta el valor). La confirmación y el horario se acuerdan por WhatsApp.</p>
+        <p class="form__nota" data-taxas-nota>Pago en efectivo o Pix. Para pagar con tarjeta, consulta el precio. La confirmación y el horario se acuerdan por WhatsApp.</p>
       </form>
 
       <aside class="celular" aria-label="Vista previa del mensaje">
@@ -720,24 +720,24 @@
       </header>
       <div class="faq__lista">
         <details name="faq" open>
-          <summary>¿Necesito saber bucear para el buceo con tanque?</summary>
+          <summary>¿Necesito experiencia previa para bucear con tanque?</summary>
           <p>Ni siquiera hace falta saber nadar. El equipo está incluido y el instructor guía todo el recorrido: son 30 minutos bajo el agua, en un paseo de 4 horas en total.</p>
         </details>
         <details name="faq">
           <summary>¿El agua es fría de verdad?</summary>
-          <p>Por la surgencia, el agua de Arraial suele ser más fría que en otras playas de Río. A cambio, por eso es tan transparente.</p>
+          <p>Por la surgencia, el agua de Arraial suele ser más fría que en otras playas de Río. Este fenómeno también contribuye a que el agua sea tan transparente.</p>
         </details>
         <details name="faq">
           <summary>¿Quién maneja el cuatriciclo y el buggy?</summary>
-          <p>En el buggy, maneja nuestro conductor y tú solo disfrutas. En el cuatriciclo, manejas tú acompañado de un guía acreditado: necesitas licencia de conducir de auto y calzado cerrado (conductor y acompañante). Niños desde 10 años.</p>
+          <p>En el buggy, nuestro conductor se encarga de manejar. En el cuatriciclo, conduces tú y te acompaña un guía acreditado. Para conducir el cuatriciclo necesitas una licencia de conducir válida para automóviles. Tanto el conductor como el acompañante deben llevar calzado cerrado. Niños a partir de 10 años.</p>
         </details>
         <details name="faq">
           <summary>¿Y si cambia el clima?</summary>
-          <p>La seguridad es lo primero. El recorrido del barco y el del paramotor dependen del clima del día, y el buceo se hace en el punto con mejor visibilidad. El snorkel se hace incluso con lluvia; si el agua no tiene visibilidad, puedes reprogramar o pedir el reembolso.</p>
+          <p>La seguridad es lo primero. El recorrido del barco y el del paramotor dependen del clima del día, y el buceo se hace en el punto con mejor visibilidad. La actividad de snorkel se realiza incluso si llueve. Si no hay visibilidad en el agua, puedes cambiar la fecha o solicitar un reembolso.</p>
         </details>
         <details name="faq">
           <summary>¿Cómo se paga?</summary>
-          <p>Efectivo o Pix. También aceptamos tarjeta: consulta el valor. Algunas tasas se pagan aparte: embarque en el puerto (R$ 15 por persona, en el barco y el buceo) y entrada a la Ponta da Alcaira (R$ 15, en el Buggy Arubinha).</p>
+          <p>Efectivo o Pix. Para pagar con tarjeta, consulta el precio. Algunas tasas se pagan aparte: embarque en el puerto (R$ 15 por persona, en el barco y el buceo) y entrada a la Ponta da Alcaira (R$ 15, en el Buggy Arubinha).</p>
         </details>
         <details name="faq">
           <summary>¿Me buscan en la posada?</summary>
@@ -789,6 +789,6 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
-<script src="../js/main.js?v=20261221d" defer></script>
+<script src="../js/main.js?v=20261221e" defer></script>
 </body>
 </html>
