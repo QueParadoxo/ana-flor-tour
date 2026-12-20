@@ -94,12 +94,39 @@ Todos os valores: dinheiro ou Pix. Cartão: consultar valor.
 
 ---
 
+## Mergulho de Snorkel
+*(recebido em 21/12/2026)*
+- Não precisa saber nadar; mergulho acompanhado de instrutor (profissional).
+- Aula introdutória e adaptação na beira da praia, com instruções e treino; depois, a bancada de corais para fotos e contemplação.
+- Local: Prainha ou Graçainha, conforme a maré.
+- Fotos de cortesia.
+- Acontece mesmo com chuva.
+- Se não der para mergulhar por causa da visibilidade da água: reagendar ou pedir reembolso.
+
+**Duração:** 1h30
+
+**Valor:** R$ 200 por pessoa
+
+---
+
+## Voo de Paramotor
+*(recebido em 21/12/2026)*
+- Voo com instrutor.
+- Roteiro conforme as condições climáticas (Praia Grande ou Praia do Pontal).
+- Fotos e vídeos à parte (a consultar).
+
+**Duração:** aproximadamente 15 minutos de voo
+
+**Valor:** R$ 500 por pessoa
+
+---
+
 ## Contato (confirmado em 20/12/2026)
 - WhatsApp: (22) 99993-1892
 - Instagram: https://www.instagram.com/anaflortour.oficial/
 - Confirmado também: prazo de 78h das fotos do cilindro, check-in na agência da Rua Rebeche.
 
 ## Ainda faltando
-- Mergulho de snorkel: valores e detalhes (no site: "sob consulta")
-- Paramotor: valores e detalhes (no site: "sob consulta"); vídeo sem legendas do CapCut, se tiver
 - Horário de atendimento
+- Vídeo do paramotor sem legendas do CapCut (opcional)
+- Vídeo do quadriciclo em alta (opcional)

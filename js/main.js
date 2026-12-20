@@ -7,18 +7,18 @@ const CONFIG = {
   whatsapp: "5522999931892",
 };
 
-// Valores reais em INFORMACOES-PASSEIOS.md. preco: null = sob consulta (snorkel e paramotor, por enquanto).
+// Valores reais em INFORMACOES-PASSEIOS.md. preco: null = sob consulta (aparece como "valor a combinar").
 // unidade "pessoa": multiplica pelo grupo. "veiculo": divide o grupo pela capacidade;
 // com "tabela", o preço do veículo depende de quantas pessoas vão nele (mínimo 2).
 const EMBARQUE = "embarque no porto R$ 15/pessoa";
 const PASSEIOS = [
   { id: "barco",     nome: "Passeio de barco",       elemento: "Mar",   tom: "var(--agua)", preco: 149.99, unidade: "pessoa", taxa: EMBARQUE },
   { id: "cilindro",  nome: "Mergulho com cilindro",  elemento: "Mar",   tom: "var(--agua)", preco: 300, unidade: "pessoa", taxa: EMBARQUE },
-  { id: "snorkel",   nome: "Snorkel com tartarugas", elemento: "Mar",   tom: "var(--agua)", preco: null, unidade: "pessoa" },
+  { id: "snorkel",   nome: "Snorkel com tartarugas", elemento: "Mar",   tom: "var(--agua)", preco: 200, unidade: "pessoa" },
   { id: "bugre",     nome: "Bugre tradicional",      elemento: "Terra", tom: "var(--flor)", preco: 300, unidade: "veiculo", capacidade: 4, tabela: { 2: 300, 3: 350, 4: 400 }, rotulo: "bugre" },
   { id: "arubinha",  nome: "Bugre Arubinha",         elemento: "Terra", tom: "var(--flor)", preco: 650, unidade: "veiculo", capacidade: 4, tabela: { 2: 650, 3: 700, 4: 800 }, rotulo: "bugre", taxa: "entrada na Ponta da Alcaira R$ 15" },
   { id: "quadri",    nome: "Quadriciclo na trilha",  elemento: "Terra", tom: "var(--flor)", preco: 350, unidade: "veiculo", capacidade: 2, rotulo: "quadri" },
-  { id: "paramotor", nome: "Voo de paramotor",       elemento: "Ar",    tom: "var(--ceu)",  preco: null, unidade: "pessoa" },
+  { id: "paramotor", nome: "Voo de paramotor",       elemento: "Ar",    tom: "var(--ceu)",  preco: 500, unidade: "pessoa" },
 ];
 
 /* ---------- Idioma: a página em /es/ tem <html lang="es"> ---------- */
