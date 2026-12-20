@@ -375,6 +375,7 @@ html:not(.anima) .elemento__nome { --fill: 100%; }
 .card__pe { display: flex; align-items: flex-end; justify-content: space-between; gap: .8rem; padding-top: 1rem; border-top: 1px solid var(--linha); }
 .card__preco { margin: 0; font-family: var(--f-titulo); font-weight: 800; font-size: clamp(1.7rem, 6.5vw, 2rem); line-height: .9; white-space: nowrap; }
 .card__preco small { display: block; font-family: var(--f-texto); font-weight: 400; font-size: .72rem; color: var(--suave); margin-bottom: .3rem; letter-spacing: .02em; }
+.card__preco--consulta { font-size: clamp(1.35rem, 5vw, 1.55rem); }
 .card__preco span { font-family: var(--f-texto); font-weight: 400; font-size: .8rem; color: var(--suave); margin-left: .15rem; }
 .botao--card { --bg: var(--areia); --fg: var(--tinta); --hover: var(--tom); --fg-hover: var(--tinta); padding: .75rem .95rem; font-size: .85rem; }
 .botao--card i { font-style: normal; font-size: 1.15rem; line-height: 0; transition: transform .5s var(--ease); }

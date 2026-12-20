@@ -94,9 +94,12 @@ Todos os valores: dinheiro ou Pix. Cartão: consultar valor.
 
 ---
 
+## Contato (confirmado em 20/12/2026)
+- WhatsApp: (22) 99993-1892
+- Instagram: https://www.instagram.com/anaflortour.oficial/
+- Confirmado também: prazo de 78h das fotos do cilindro, check-in na agência da Rua Rebeche.
+
 ## Ainda faltando
-- Mergulho de snorkel (tudo)
-- Paramotor (tudo; vídeo novo IMG_4649 tem legendas do CapCut)
-- Confirmar WhatsApp (22) 99993-1892
-- Instagram e horário de atendimento
-- Fotos do cilindro: "78h" está certo ou era 72h?
+- Mergulho de snorkel: valores e detalhes (no site: "sob consulta")
+- Paramotor: valores e detalhes (no site: "sob consulta"); vídeo sem legendas do CapCut, se tiver
+- Horário de atendimento

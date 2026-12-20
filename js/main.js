@@ -2,23 +2,23 @@
    Ana Flor Tour · interações
    ========================================================= */
 
-// ⚠️ Confirme o número (lido na lataria do bugre). Formato: 55 + DDD + número, só dígitos.
+// WhatsApp confirmado. Formato: 55 + DDD + número, só dígitos.
 const CONFIG = {
   whatsapp: "5522999931892",
 };
 
-// Valores reais em INFORMACOES-PASSEIOS.md. ⚠️ Snorkel e paramotor ainda são exemplos.
+// Valores reais em INFORMACOES-PASSEIOS.md. preco: null = sob consulta (snorkel e paramotor, por enquanto).
 // unidade "pessoa": multiplica pelo grupo. "veiculo": divide o grupo pela capacidade;
 // com "tabela", o preço do veículo depende de quantas pessoas vão nele (mínimo 2).
 const EMBARQUE = "embarque no porto R$ 15/pessoa";
 const PASSEIOS = [
   { id: "barco",     nome: "Passeio de barco",       elemento: "Mar",   tom: "var(--agua)", preco: 149.99, unidade: "pessoa", taxa: EMBARQUE },
   { id: "cilindro",  nome: "Mergulho com cilindro",  elemento: "Mar",   tom: "var(--agua)", preco: 300, unidade: "pessoa", taxa: EMBARQUE },
-  { id: "snorkel",   nome: "Snorkel com tartarugas", elemento: "Mar",   tom: "var(--agua)", preco: 150, unidade: "pessoa" },
+  { id: "snorkel",   nome: "Snorkel com tartarugas", elemento: "Mar",   tom: "var(--agua)", preco: null, unidade: "pessoa" },
   { id: "bugre",     nome: "Bugre tradicional",      elemento: "Terra", tom: "var(--flor)", preco: 300, unidade: "veiculo", capacidade: 4, tabela: { 2: 300, 3: 350, 4: 400 }, rotulo: "bugre" },
   { id: "arubinha",  nome: "Bugre Arubinha",         elemento: "Terra", tom: "var(--flor)", preco: 650, unidade: "veiculo", capacidade: 4, tabela: { 2: 650, 3: 700, 4: 800 }, rotulo: "bugre", taxa: "entrada na Ponta da Alcaira R$ 15" },
   { id: "quadri",    nome: "Quadriciclo na trilha",  elemento: "Terra", tom: "var(--sol)",  preco: 350, unidade: "veiculo", capacidade: 2, rotulo: "quadri" },
-  { id: "paramotor", nome: "Voo de paramotor",       elemento: "Ar",    tom: "var(--flor)", preco: 490, unidade: "pessoa" },
+  { id: "paramotor", nome: "Voo de paramotor",       elemento: "Ar",    tom: "var(--flor)", preco: null, unidade: "pessoa" },
 ];
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -155,13 +155,14 @@ function reserva() {
     <button type="button" class="ficha" data-ficha="${p.id}" aria-pressed="false" style="--tom:${p.tom}">
       <span class="ficha__marca">${check}</span>
       <b>${p.nome}</b>
-      <small>${p.elemento} · ${p.tabela ? "a partir de " : ""}${moeda.format(p.preco)}/${p.rotulo || "pessoa"}</small>
+      <small>${p.elemento} · ${p.preco == null ? "valor sob consulta" : `${p.tabela ? "a partir de " : ""}${moeda.format(p.preco)}/${p.rotulo || "pessoa"}`}</small>
     </button>`).join("");
 
   // data mínima = hoje (fuso de Arraial)
   campoData.min = new Date().toLocaleDateString("sv-SE", { timeZone: "America/Sao_Paulo" });
 
   const valorDe = (p) => {
+    if (p.preco == null) return 0;
     if (p.unidade === "pessoa") return p.preco * pessoas;
     const veiculos = Math.ceil(pessoas / p.capacidade);
     if (!p.tabela) return p.preco * veiculos;
@@ -193,7 +194,11 @@ function reserva() {
     linhas.push(`⏰ *Data:* ${dataBR(campoData.value) || "a combinar"}`);
     linhas.push(`✌️ *Pessoas:* ${pessoas}`);
     if (obs) linhas.push(`✍️ *Obs.:* ${obs}`);
-    if (lista.length) linhas.push("", `✨ Estimativa do site: ${moeda.format(lista.reduce((s, p) => s + valorDe(p), 0))}`);
+    const comPreco = lista.filter((p) => p.preco != null);
+    const consulta = lista.filter((p) => p.preco == null);
+    if (lista.length) linhas.push("");
+    if (comPreco.length) linhas.push(`✨ Estimativa do site: ${moeda.format(comPreco.reduce((s, p) => s + valorDe(p), 0))}`);
+    if (consulta.length) linhas.push(`❓ Valor a combinar: ${consulta.map((p) => p.nome).join(", ")}`);
     const taxas = taxasDe(lista);
     if (taxas.length) linhas.push(`⚓ À parte: ${taxas.join(" · ")}`);
     return semEmoji(linhas.join("\n"));
@@ -201,7 +206,8 @@ function reserva() {
 
   function atualizar() {
     const lista = PASSEIOS.filter((p) => escolhidos.has(p.id));
-    total.textContent = lista.length ? moeda.format(lista.reduce((s, p) => s + valorDe(p), 0)) : "—";
+    const comPreco = lista.filter((p) => p.preco != null);
+    total.textContent = !lista.length ? "—" : comPreco.length ? moeda.format(comPreco.reduce((s, p) => s + valorDe(p), 0)) : "A combinar";
     previaMsg.textContent = mensagem();
     previaMsg.classList.remove("digitando"); void previaMsg.offsetWidth; previaMsg.classList.add("digitando");
     $$("[data-ficha]").forEach((b) => b.setAttribute("aria-pressed", String(escolhidos.has(b.dataset.ficha))));
