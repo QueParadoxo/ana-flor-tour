@@ -6,7 +6,7 @@ Se um texto da lista abaixo não for encontrado, o script para e mostra qual foi
 aí é só atualizar o par (português, espanhol) correspondente.
 Os textos do JavaScript (reserva, mensagem do WhatsApp) ficam em js/main.js, no objeto T.
 """
-import io, os, sys
+import io, os, sys, importlib.util
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -64,7 +64,9 @@ PARES = [
     # ---------- passeios ----------
     ('02 — Passeios', '02 — Paseos'),
     ('Sete passeios, <i>um só</i> contato.', 'Siete paseos, <i>un solo</i> contacto.'),
-    ('Toque em <b>Quero esse</b> e ele já entra na sua reserva.', 'Toca <b>Lo quiero</b> y se suma a tu reserva.'),
+    ('<span class="so-mouse">Passe o mouse num card para ver tudo sobre o passeio.</span><span class="so-toque">Toque em <b>Informações</b> para ver tudo sobre o passeio.</span> Em <b>Quero esse</b>, ele entra na sua reserva.',
+     '<span class="so-mouse">Pasa el mouse sobre una tarjeta para ver todo del paseo.</span><span class="so-toque">Toca <b>Información</b> para ver todo del paseo.</span> Con <b>Lo quiero</b>, se suma a tu reserva.'),
+    ('<span>Informações</span>', '<span>Información</span>'),
     ('<span class="etiqueta">Terra</span>', '<span class="etiqueta">Tierra</span>'),
     ('<span class="etiqueta">Ar</span>', '<span class="etiqueta">Aire</span>'),
     ('<span>Quero esse</span>', '<span>Lo quiero</span>'),
@@ -226,6 +228,10 @@ CAMINHOS = [
 
 def main():
     s = io.open(os.path.join(RAIZ, "index.html"), encoding="utf-8").read()
+    # painéis de informações dos cards: montados em espanhol a partir de ferramentas/info-passeios.py
+    spec = importlib.util.spec_from_file_location("info_passeios", os.path.join(RAIZ, "ferramentas", "info-passeios.py"))
+    info = importlib.util.module_from_spec(spec); spec.loader.exec_module(info)
+    s = info.aplicar(s, "es")
     faltando = [pt for pt, _ in PARES if pt not in s]
     if faltando:
         print("Textos não encontrados no index.html (atualize os pares):")

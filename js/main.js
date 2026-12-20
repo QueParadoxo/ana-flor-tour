@@ -35,6 +35,7 @@ const T = ES ? {
   escolha: "Elige al menos un paseo arriba ✿",
   entrou: (n) => `${n} se sumó a tu reserva`, saiu: (n) => `${n} salió de la reserva`,
   naReserva: "En la reserva", queroEsse: "Lo quiero", verReserva: "Ver reserva",
+  info: "Información", fecharInfo: "Cerrar",
 } : {
   menuAbrir: "Abrir menu", menuFechar: "Fechar menu",
   pessoa: "pessoa", consulta: "valor sob consulta", aPartir: "a partir de ",
@@ -47,6 +48,7 @@ const T = ES ? {
   escolha: "Escolha pelo menos um passeio ali em cima ✿",
   entrou: (n) => `${n} entrou na sua reserva`, saiu: (n) => `${n} saiu da reserva`,
   naReserva: "Na reserva", queroEsse: "Quero esse", verReserva: "Ver reserva",
+  info: "Informações", fecharInfo: "Fechar",
 };
 if (ES) {
   const es = {
@@ -586,6 +588,45 @@ function ancoras() {
   });
 }
 
+/* ---------- Informações dos cards ----------
+   Desktop: o painel abre com o mouse (CSS). Celular: botão "Informações".
+   O texto diminui um pouco quando não cabe no card, para não precisar rolar. */
+function infoCards() {
+  const cards = $$(".card").filter((c) => $("[data-info-painel]", c));
+  const marcar = (card, aberto) => {
+    card.classList.toggle("info-aberta", aberto);
+    const b = $("[data-info]", card);
+    b.setAttribute("aria-expanded", aberto);
+    $("span", b).textContent = aberto ? T.fecharInfo : T.info;
+  };
+  cards.forEach((card) => $("[data-info]", card).addEventListener("click", () => {
+    const abrir = !card.classList.contains("info-aberta");
+    cards.forEach((c) => c !== card && c.classList.contains("info-aberta") && marcar(c, false));
+    marcar(card, abrir);
+  }));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") cards.forEach((c) => c.classList.contains("info-aberta") && marcar(c, false));
+  });
+
+  const caber = () => cards.forEach((card) => {
+    const painel = $("[data-info-rolagem]", card), pe = $(".card__pe", card);
+    card.style.setProperty("--pe-h", `${pe.offsetHeight + parseFloat(getComputedStyle(pe.parentElement).paddingBottom)}px`);
+    let escala = 1;
+    painel.style.setProperty("--escala", escala);
+    while (painel.scrollHeight > painel.clientHeight + 1 && escala > 0.8) {
+      escala = +(escala - 0.03).toFixed(2);
+      painel.style.setProperty("--escala", escala);
+    }
+    // ainda não coube (tela baixa): o painel rola com a roda do mouse, sem o Lenis segurar
+    painel.toggleAttribute("data-lenis-prevent", painel.scrollHeight > painel.clientHeight + 1);
+  });
+  caber();
+  if (document.fonts) document.fonts.ready.then(caber);
+  let espera;
+  addEventListener("resize", () => { clearTimeout(espera); espera = setTimeout(caber, 200); });
+  window.__caberInfo = caber;
+}
+
 /* ---------- Início ---------- */
 ligarWhats();
 topo();
@@ -597,3 +638,4 @@ progressoNativo();
 animar();
 ancoras();
 ajustarSelo();
+infoCards();

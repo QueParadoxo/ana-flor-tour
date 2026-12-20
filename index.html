@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@600;800;900&family=Big+Shoulders+Display:wght@700;800;900&family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=Fraunces:ital,opsz,wght@1,9..144,300..700&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261221b">
+  <link rel="stylesheet" href="css/style.css?v=20261221c">
 
   <script>
     // Estado inicial das animações. Se o GSAP não rodar em 3,5 s, mostra tudo assim mesmo.
@@ -215,7 +215,7 @@
           <p class="rotulo mono" data-aparecer>02 — Passeios</p>
           <h2 class="titulo-secao" data-titulo-secao>Sete passeios, <i>um só</i> contato.</h2>
         </div>
-        <p class="passeios__dica" data-aparecer>Toque em <b>Quero esse</b> e ele já entra na sua reserva.</p>
+        <p class="passeios__dica" data-aparecer><span class="so-mouse">Passe o mouse num card para ver tudo sobre o passeio.</span><span class="so-toque">Toque em <b>Informações</b> para ver tudo sobre o passeio.</span> Em <b>Quero esse</b>, ele entra na sua reserva.</p>
       </header>
 
       <div class="passeios__janela" data-vitrine-janela>
@@ -227,7 +227,7 @@
               <video class="video-fundo" data-video-fundo data-desktop="videos/card-barco.mp4" data-mobile="videos/card-barco.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
             </div>
             <div class="card__corpo">
-              <div class="card__topo"><span class="etiqueta">Mar</span></div>
+              <div class="card__topo"><button class="card__info-botao" type="button" data-info aria-expanded="false" aria-controls="info-barco"><i aria-hidden="true">i</i><span>Informações</span></button><span class="etiqueta">Mar</span></div>
               <h3 class="card__titulo">Passeio de barco</h3>
               <ul class="card__lista">
                 <li>Ilha do Farol, Gruta Azul e Pedra do Gorila</li>
@@ -239,6 +239,26 @@
                 <button class="botao botao--card" type="button" data-quero="barco"><span>Quero esse</span><i aria-hidden="true">+</i></button>
               </div>
             </div>
+            <div class="card__info" id="info-barco" data-info-painel><div class="info__rolagem" data-info-rolagem>
+              <dl class="info__dados">
+                <div><dt>Saída</dt><dd>11h</dd></div>
+                <div><dt>Duração</dt><dd>4 a 5 h</dd></div>
+                <div><dt>Check-in</dt><dd>40 a 60 min antes</dd></div>
+              </dl>
+              <div class="info__bloco">
+                <h4>Roteiro</h4>
+                <p class="info__roteiro"><span>Prainhas do Pontal do Atalaia</span> <i>·</i> <span>Ilha do Farol</span> <i>·</i> <span>Enseada do Forno</span> <i>·</i> <span>Pedra do Gorila</span> <i>·</i> <span>Fenda de Nossa Senhora</span> <i>·</i> <span>Impacto do Meteoro</span> <i>·</i> <span>Gruta Azul</span></p>
+              </div>
+              <div class="info__bloco">
+                <h4>Incluso</h4>
+                <ul><li>Barco com tobogã</li><li>Água mineral liberada</li></ul>
+              </div>
+              <div class="info__bloco">
+                <h4>Bom saber</h4>
+                <ul><li><b>Taxa de embarque no porto:</b> R$ 15 por pessoa, à parte</li><li>Bar a bordo com petiscos, refrigerante, cerveja e caipirinha (à parte)</li><li>O roteiro pode mudar conforme o clima do dia</li></ul>
+              </div>
+              <p class="info__pagamento">Dinheiro ou Pix · cartão: consulte o valor</p>
+            </div></div><!-- /info-barco -->
           </article>
 
           <article class="card" data-card="cilindro" style="--tom: var(--agua)">
@@ -247,7 +267,7 @@
               <video class="video-fundo" data-video-fundo data-desktop="videos/card-cilindro.mp4" data-mobile="videos/card-cilindro.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
             </div>
             <div class="card__corpo">
-              <div class="card__topo"><span class="etiqueta">Mar</span></div>
+              <div class="card__topo"><button class="card__info-botao" type="button" data-info aria-expanded="false" aria-controls="info-cilindro"><i aria-hidden="true">i</i><span>Informações</span></button><span class="etiqueta">Mar</span></div>
               <h3 class="card__titulo">Mergulho com cilindro</h3>
               <ul class="card__lista">
                 <li>Não precisa saber nadar</li>
@@ -259,6 +279,27 @@
                 <button class="botao botao--card" type="button" data-quero="cilindro"><span>Quero esse</span><i aria-hidden="true">+</i></button>
               </div>
             </div>
+            <div class="card__info" id="info-cilindro" data-info-painel><div class="info__rolagem" data-info-rolagem>
+              <dl class="info__dados">
+                <div><dt>Check-in</dt><dd>8h na agência</dd></div>
+                <div><dt>Embarque</dt><dd>9h</dd></div>
+                <div><dt>Duração</dt><dd>4 h no total</dd></div>
+                <div><dt>Debaixo d'água</dt><dd>30 min</dd></div>
+              </dl>
+              <div class="info__bloco">
+                <h4>Local</h4>
+                <p>Ilha dos Porcos, ou o ponto com melhor visibilidade no dia.</p>
+              </div>
+              <div class="info__bloco">
+                <h4>Incluso</h4>
+                <ul><li>Todo o equipamento</li><li>Tour guiado pelo instrutor</li><li>Embarcação de 2 andares</li></ul>
+              </div>
+              <div class="info__bloco">
+                <h4>Bom saber</h4>
+                <ul><li><b>Não precisa saber nadar</b></li><li><b>Taxa de embarque no porto:</b> R$ 15 por pessoa, à parte</li><li>Fotos subaquáticas profissionais, à parte: R$ 90 a R$ 100, enviadas em até 78h</li></ul>
+              </div>
+              <p class="info__pagamento">Dinheiro ou Pix · cartão: consulte o valor</p>
+            </div></div><!-- /info-cilindro -->
           </article>
 
           <article class="card" data-card="snorkel" style="--tom: var(--agua)">
@@ -267,7 +308,7 @@
               <video class="video-fundo" data-video-fundo data-desktop="videos/card-snorkel.mp4" data-mobile="videos/card-snorkel.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
             </div>
             <div class="card__corpo">
-              <div class="card__topo"><span class="etiqueta">Mar</span></div>
+              <div class="card__topo"><button class="card__info-botao" type="button" data-info aria-expanded="false" aria-controls="info-snorkel"><i aria-hidden="true">i</i><span>Informações</span></button><span class="etiqueta">Mar</span></div>
               <h3 class="card__titulo">Snorkel com tartarugas</h3>
               <ul class="card__lista">
                 <li>Não precisa saber nadar</li>
@@ -279,6 +320,25 @@
                 <button class="botao botao--card" type="button" data-quero="snorkel"><span>Quero esse</span><i aria-hidden="true">+</i></button>
               </div>
             </div>
+            <div class="card__info" id="info-snorkel" data-info-painel><div class="info__rolagem" data-info-rolagem>
+              <dl class="info__dados">
+                <div><dt>Duração</dt><dd>1h30</dd></div>
+                <div><dt>Local</dt><dd>Prainha ou Graçainha</dd></div>
+              </dl>
+              <div class="info__bloco">
+                <h4>Como funciona</h4>
+                <p>Aula introdutória e adaptação na beira da praia, com instruções e treino. Depois, a bancada de corais para fotos e contemplação. O local depende da maré.</p>
+              </div>
+              <div class="info__bloco">
+                <h4>Incluso</h4>
+                <ul><li>Instrutor com você na água</li><li>Fotos de cortesia</li></ul>
+              </div>
+              <div class="info__bloco">
+                <h4>Bom saber</h4>
+                <ul><li><b>Não precisa saber nadar</b></li><li>Acontece mesmo com chuva</li><li>Água sem visibilidade? Você reagenda ou pede o reembolso</li></ul>
+              </div>
+              <p class="info__pagamento">Dinheiro ou Pix · cartão: consulte o valor</p>
+            </div></div><!-- /info-snorkel -->
           </article>
 
           <article class="card" data-card="bugre" style="--tom: var(--flor)">
@@ -287,7 +347,7 @@
               <video class="video-fundo" data-video-fundo data-desktop="videos/card-bugre.mp4" data-mobile="videos/card-bugre.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
             </div>
             <div class="card__corpo">
-              <div class="card__topo"><span class="etiqueta">Terra</span></div>
+              <div class="card__topo"><button class="card__info-botao" type="button" data-info aria-expanded="false" aria-controls="info-bugre"><i aria-hidden="true">i</i><span>Informações</span></button><span class="etiqueta">Terra</span></div>
               <h3 class="card__titulo">Bugre tradicional</h3>
               <ul class="card__lista">
                 <li>Prainha, Pontal e Lagoa Vermelha</li>
@@ -299,6 +359,29 @@
                 <button class="botao botao--card" type="button" data-quero="bugre"><span>Quero esse</span><i aria-hidden="true">+</i></button>
               </div>
             </div>
+            <div class="card__info" id="info-bugre" data-info-painel><div class="info__rolagem" data-info-rolagem>
+              <dl class="info__dados">
+                <div><dt>Saídas</dt><dd>8h · 10h30 · 13h30 · 16h30</dd></div>
+                <div><dt>Duração</dt><dd>2 h</dd></div>
+              </dl>
+              <div class="info__bloco">
+                <h4>Roteiro</h4>
+                <p class="info__roteiro"><span>Mirante da Prainha</span> <i>·</i> <span>Curvinha do Pontal</span> <i>·</i> <span>Praia do Pontal</span> <i>·</i> <span>Lagoa Vermelha e Praia do Foguete</span> <i>·</i> <span>Praia Grande</span></p>
+              </div>
+              <div class="info__bloco">
+                <h4>Valor por bugre</h4>
+                <ul class="info__valores"><li><span>2 pessoas</span><b>R$ 300</b></li><li><span>3 pessoas</span><b>R$ 350</b></li><li><span>4 pessoas</span><b>R$ 400</b></li></ul>
+              </div>
+              <div class="info__bloco">
+                <h4>Incluso</h4>
+                <ul><li>Nosso motorista dirige</li><li>Som do jeito que você quiser</li><li>Assistência de fotos grátis</li><li>Buscamos na pousada (partes baixas de Arraial)</li></ul>
+              </div>
+              <div class="info__bloco">
+                <h4>Bom saber</h4>
+                <ul><li>Até 4 pessoas por bugre, contando crianças</li><li>Cor do bugre conforme a disponibilidade do dia</li></ul>
+              </div>
+              <p class="info__pagamento">Dinheiro ou Pix · cartão: consulte o valor</p>
+            </div></div><!-- /info-bugre -->
           </article>
 
           <article class="card" data-card="arubinha" style="--tom: var(--flor)">
@@ -307,7 +390,7 @@
               <video class="video-fundo" data-video-fundo data-desktop="videos/card-arubinha.mp4" data-mobile="videos/card-arubinha.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
             </div>
             <div class="card__corpo">
-              <div class="card__topo"><span class="etiqueta">Terra</span></div>
+              <div class="card__topo"><button class="card__info-botao" type="button" data-info aria-expanded="false" aria-controls="info-arubinha"><i aria-hidden="true">i</i><span>Informações</span></button><span class="etiqueta">Terra</span></div>
               <h3 class="card__titulo">Bugre Arubinha</h3>
               <ul class="card__lista">
                 <li>Pórtico, Ponta da Alcaira e Monte Alto</li>
@@ -319,6 +402,29 @@
                 <button class="botao botao--card" type="button" data-quero="arubinha"><span>Quero esse</span><i aria-hidden="true">+</i></button>
               </div>
             </div>
+            <div class="card__info" id="info-arubinha" data-info-painel><div class="info__rolagem" data-info-rolagem>
+              <dl class="info__dados">
+                <div><dt>Saídas</dt><dd>7h · 14h</dd></div>
+                <div><dt>Duração</dt><dd>4 h, com ida e volta</dd></div>
+              </dl>
+              <div class="info__bloco">
+                <h4>Roteiro</h4>
+                <p class="info__roteiro"><span>Mirante da Prainha</span> <i>·</i> <span>Pórtico de Arraial</span> <i>·</i> <span>Ponta da Alcaira</span> <i>·</i> <span>Quiosque da Andréia, Caranguejo ou similar (Monte Alto)</span></p>
+              </div>
+              <div class="info__bloco">
+                <h4>Valor por bugre</h4>
+                <ul class="info__valores"><li><span>2 pessoas</span><b>R$ 650</b></li><li><span>3 pessoas</span><b>R$ 700</b></li><li><span>4 pessoas</span><b>R$ 800</b></li></ul>
+              </div>
+              <div class="info__bloco">
+                <h4>Incluso</h4>
+                <ul><li>Nosso motorista dirige</li><li>Som do jeito que você quiser</li><li>Assistência de fotos grátis</li><li>Buscamos na pousada (partes baixas de Arraial)</li></ul>
+              </div>
+              <div class="info__bloco">
+                <h4>Bom saber</h4>
+                <ul><li><b>Entrada na Ponta da Alcaira:</b> R$ 15, à parte</li><li>Até 4 pessoas por bugre, contando crianças</li><li>Cor do bugre conforme a disponibilidade do dia</li></ul>
+              </div>
+              <p class="info__pagamento">Dinheiro ou Pix · cartão: consulte o valor</p>
+            </div></div><!-- /info-arubinha -->
           </article>
 
           <article class="card" data-card="quadri" style="--tom: var(--flor)">
@@ -327,7 +433,7 @@
               <video class="video-fundo" data-video-fundo data-desktop="videos/card-quadri.mp4" data-mobile="videos/card-quadri.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
             </div>
             <div class="card__corpo">
-              <div class="card__topo"><span class="etiqueta">Terra</span></div>
+              <div class="card__topo"><button class="card__info-botao" type="button" data-info aria-expanded="false" aria-controls="info-quadri"><i aria-hidden="true">i</i><span>Informações</span></button><span class="etiqueta">Terra</span></div>
               <h3 class="card__titulo">Quadriciclo na trilha</h3>
               <ul class="card__lista">
                 <li>Lagoa Rosada, Ruína da Álcalis e trilhas 4x4</li>
@@ -339,6 +445,26 @@
                 <button class="botao botao--card" type="button" data-quero="quadri"><span>Quero esse</span><i aria-hidden="true">+</i></button>
               </div>
             </div>
+            <div class="card__info" id="info-quadri" data-info-painel><div class="info__rolagem" data-info-rolagem>
+              <dl class="info__dados">
+                <div><dt>Saídas</dt><dd>8h · 10h30 · 13h30 · 16h30</dd></div>
+                <div><dt>Duração</dt><dd>2 h</dd></div>
+                <div><dt>Check-in</dt><dd>40 min antes, na base</dd></div>
+              </dl>
+              <div class="info__bloco">
+                <h4>Roteiro</h4>
+                <p class="info__roteiro"><span>Rebeche</span> <i>·</i> <span>Ruína da Álcalis</span> <i>·</i> <span>Trilha da Pedreira</span> <i>·</i> <span>Lagoa Rosada</span> <i>·</i> <span>Ponte Caída</span> <i>·</i> <span>Enseada do Gabriel</span> <i>·</i> <span>Trilha Nova</span> <i>·</i> <span>Panorâmico do Pórtico</span> <i>·</i> <span>Trilhas off-road 4x4</span> <i>·</i> <span>Praia Grande</span></p>
+              </div>
+              <div class="info__bloco">
+                <h4>Incluso</h4>
+                <ul><li>Guia credenciado</li><li>Banheiro e chuveirão</li><li>Assistência de fotos grátis (no seu celular)</li></ul>
+              </div>
+              <div class="info__bloco">
+                <h4>Bom saber</h4>
+                <ul><li><b>Valor por quadri</b>, até 2 pessoas (piloto e garupa)</li><li><b>Obrigatório:</b> CNH de carro e sapato fechado (piloto e garupa)</li><li>Crianças a partir de 10 anos</li><li>Automático ou semiautomático, conforme disponibilidade</li><li>Fotos com o aparelho do guia: à parte, direto com ele</li></ul>
+              </div>
+              <p class="info__pagamento">Dinheiro ou Pix · cartão: consulte o valor</p>
+            </div></div><!-- /info-quadri -->
           </article>
 
           <article class="card" data-card="paramotor" style="--tom: var(--ceu)">
@@ -347,7 +473,7 @@
               <video class="video-fundo" data-video-fundo data-desktop="videos/card-paramotor.mp4" data-mobile="videos/card-paramotor.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
             </div>
             <div class="card__corpo">
-              <div class="card__topo"><span class="etiqueta">Ar</span></div>
+              <div class="card__topo"><button class="card__info-botao" type="button" data-info aria-expanded="false" aria-controls="info-paramotor"><i aria-hidden="true">i</i><span>Informações</span></button><span class="etiqueta">Ar</span></div>
               <h3 class="card__titulo">Voo de paramotor</h3>
               <ul class="card__lista">
                 <li>Voo duplo com instrutor</li>
@@ -359,6 +485,25 @@
                 <button class="botao botao--card" type="button" data-quero="paramotor"><span>Quero esse</span><i aria-hidden="true">+</i></button>
               </div>
             </div>
+            <div class="card__info" id="info-paramotor" data-info-painel><div class="info__rolagem" data-info-rolagem>
+              <dl class="info__dados">
+                <div><dt>Voo</dt><dd>cerca de 15 min</dd></div>
+                <div><dt>Valor</dt><dd>por pessoa</dd></div>
+              </dl>
+              <div class="info__bloco">
+                <h4>Onde</h4>
+                <p>Sobre a Praia Grande ou a Praia do Pontal, conforme o clima do dia.</p>
+              </div>
+              <div class="info__bloco">
+                <h4>Incluso</h4>
+                <ul><li>Voo duplo com instrutor</li></ul>
+              </div>
+              <div class="info__bloco">
+                <h4>Bom saber</h4>
+                <ul><li>Fotos e vídeos à parte (consulte o valor)</li><li>O roteiro do voo depende das condições do tempo</li></ul>
+              </div>
+              <p class="info__pagamento">Dinheiro ou Pix · cartão: consulte o valor</p>
+            </div></div><!-- /info-paramotor -->
           </article>
 
           <article class="card card--fim">
@@ -643,6 +788,6 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
-<script src="js/main.js?v=20261221b" defer></script>
+<script src="js/main.js?v=20261221c" defer></script>
 </body>
 </html>

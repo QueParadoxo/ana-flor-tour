@@ -365,7 +365,7 @@ html:not(.anima) .elemento__nome { --fill: 100%; }
   background: linear-gradient(180deg, rgb(12 11 46 / .55) 0%, rgb(12 11 46 / 0) 26%, rgb(12 11 46 / .25) 48%, rgb(12 11 46 / .96) 86%);
 }
 .card__corpo { padding: 1.3rem; display: flex; flex-direction: column; height: 100%; }
-.card__topo { display: flex; justify-content: flex-end; align-items: center; }
+.card__topo { display: flex; justify-content: flex-end; align-items: center; gap: .6rem; position: relative; z-index: 2; }
 .etiqueta {
   font-family: var(--f-titulo); font-size: .95rem; letter-spacing: .06em; text-transform: uppercase; line-height: 1;
   padding: .4rem .75rem .38rem; border-radius: 999px;
@@ -379,7 +379,7 @@ html:not(.anima) .elemento__nome { --fill: 100%; }
 .card__lista { list-style: none; margin: 0 0 1.1rem; padding: 0; display: grid; gap: .3rem; font-size: .9rem; color: var(--suave); }
 .card__lista li { display: flex; gap: .55rem; }
 .card__lista li::before { content: "✿"; color: var(--tom); font-size: .8em; line-height: 1.9; }
-.card__pe { display: flex; align-items: flex-end; justify-content: space-between; gap: .8rem; padding-top: 1rem; border-top: 1px solid var(--linha); }
+.card__pe { display: flex; align-items: flex-end; justify-content: space-between; gap: .8rem; padding-top: 1rem; border-top: 1px solid var(--linha); position: relative; z-index: 2; }
 .card__preco { margin: 0; font-family: var(--f-titulo); font-weight: 800; font-size: clamp(1.7rem, 6.5vw, 2rem); line-height: .9; white-space: nowrap; }
 .card__preco small { display: block; font-family: var(--f-texto); font-weight: 400; font-size: .72rem; color: var(--suave); margin-bottom: .3rem; letter-spacing: .02em; }
 .card__preco--consulta { font-size: clamp(1.35rem, 5vw, 1.55rem); }
@@ -388,6 +388,70 @@ html:not(.anima) .elemento__nome { --fill: 100%; }
 .botao--card i { font-style: normal; font-size: 1.15rem; line-height: 0; transition: transform .5s var(--ease); }
 .botao--card[aria-pressed="true"] { --bg: var(--tom); }
 .botao--card[aria-pressed="true"] i { transform: rotate(45deg); }
+
+/* ---------- Painel de informações do card ----------
+   Desktop (mouse): abre ao passar o mouse. Celular: botão "Informações". */
+.card__info-botao {
+  margin-right: auto; display: inline-flex; align-items: center; gap: .45rem;
+  padding: .38rem .8rem .38rem .38rem; border: 0; border-radius: 999px; cursor: pointer;
+  background: rgb(12 11 46 / .55); color: var(--areia); backdrop-filter: blur(8px);
+  box-shadow: inset 0 0 0 1px rgb(246 239 226 / .22);
+  font: 600 .78rem/1 var(--f-texto); letter-spacing: .02em;
+  transition: background .3s, color .3s;
+}
+.card__info-botao i {
+  display: grid; place-items: center; width: 1.35rem; height: 1.35rem; border-radius: 50%;
+  background: var(--tom); color: var(--tinta); font: italic 700 .85rem/1 var(--f-serif);
+}
+.card__info-botao[aria-expanded="true"] { background: var(--areia); color: var(--tinta); }
+.card__info {
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(180deg, rgb(12 11 46 / .93), rgb(12 11 46 / .985) 70%);
+  backdrop-filter: blur(10px);
+  color: var(--areia);
+  opacity: 0; visibility: hidden; transform: translateY(1.2rem);
+  transition: opacity .3s, transform .45s var(--ease), visibility 0s .45s;
+}
+.card.info-aberta .card__info,
+.card:focus-within .card__info { opacity: 1; visibility: visible; transform: none; transition: opacity .3s, transform .45s var(--ease), visibility 0s; }
+.card.info-aberta .card__titulo, .card.info-aberta .card__lista,
+.card:focus-within .card__titulo, .card:focus-within .card__lista { visibility: hidden; }
+@media (hover: hover) and (pointer: fine) {
+  .card:hover .card__info { opacity: 1; visibility: visible; transform: none; transition: opacity .3s .12s, transform .45s .12s var(--ease), visibility 0s .12s; }
+  .card:hover .card__titulo, .card:hover .card__lista { visibility: hidden; }
+  .card__info-botao { display: none; }
+}
+/* área que rola fica entre a etiqueta (topo) e o preço (pé) */
+.info__rolagem {
+  position: absolute; top: 3.6rem; left: 0; right: 0; bottom: var(--pe-h, 5.6rem);
+  padding: 0 1.3rem .6rem;
+  font-size: calc(.84rem * var(--escala, 1)); line-height: 1.42;
+  overflow-x: hidden; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgb(246 239 226 / .3) transparent;
+}
+.info__dados { display: flex; flex-wrap: wrap; gap: .5em 1.3em; margin: 0 0 1em; padding-bottom: 1em; border-bottom: 1px solid var(--linha); }
+.info__dados div { display: grid; gap: .15em; }
+.info__dados dt { font: 400 .78em/1 var(--f-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--tom); }
+.info__dados dd { margin: 0; font: 800 1.28em/1.05 var(--f-titulo); text-transform: uppercase; letter-spacing: .01em; }
+.info__bloco { margin-bottom: .95em; }
+.info__bloco h4 { margin: 0 0 .35em; font: 400 .78em/1 var(--f-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--suave); }
+.info__bloco p { margin: 0; }
+.info__bloco ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .25em; }
+.info__bloco li { position: relative; padding-left: 1.25em; }
+.info__bloco li::before { content: "✿"; position: absolute; left: 0; top: 0; color: var(--tom); font-size: .8em; line-height: 1.9; }
+.info__bloco b { font-weight: 600; color: var(--sol); }
+.info__roteiro span { white-space: nowrap; }
+.info__roteiro i { font-style: normal; color: var(--tom); }
+.info__bloco .info__valores { grid-template-columns: repeat(3, 1fr); gap: .4em; }
+.info__valores li { display: grid; gap: .2em; padding: .5em .55em; border-radius: .6em; background: rgb(246 239 226 / .07); }
+.info__valores li::before { display: none; }
+.info__valores span { font-size: .85em; color: var(--suave); }
+.info__valores b { font: 800 1.3em/1 var(--f-titulo); color: var(--areia); }
+.info__pagamento { margin: 0; font-size: .85em; color: var(--suave); }
+.passeios__dica .so-toque { display: none; }
+@media (hover: none), (pointer: coarse) {
+  .passeios__dica .so-mouse { display: none; }
+  .passeios__dica .so-toque { display: inline; }
+}
 
 .card--fim {
   background: var(--flor);
