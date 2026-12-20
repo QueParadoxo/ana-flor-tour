@@ -34,7 +34,7 @@ JOBS = {
     "card-snorkel":  (C, [seg("IMG_3006", 8.6, 15.6)], 22),
     "card-bugre":    (C, [seg("IMG_6287", 6.0, 7.0), seg("IMG_6287", 1.0, 2.0), seg("IMG_6287", 27.0, 29.0),
                           seg("IMG_6287", 21.0, 23.0)], 22),
-    "card-arubinha": (C, [seg("IMG_6287", 17.0, 19.0), seg("IMG_6287", 29.0, 31.0), seg("IMG_6287", 37.0, 39.5),
+    "card-arubinha": (C, [seg("IMG_6287", 17.3, 19.0), seg("IMG_6287", 29.0, 31.0), seg("IMG_6287", 37.0, 39.5),
                           seg("IMG_6287", 34.0, 36.0)], 22),
     "card-quadri":   (C, [seg("IMG_3719", 14.4, 15.9), seg("IMG_3719", 17.5, 18.8), seg("IMG_3719", 44.1, 48.1)], 22),
     "card-paramotor": (C, [seg("IMG_4649.MOV", 15.0, 16.05), seg("IMG_4649.MOV", 25.0, 27.4),

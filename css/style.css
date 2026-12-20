@@ -26,6 +26,7 @@
   --f-titulo: "Big Shoulders Display", "Oswald", Impact, "Arial Narrow", sans-serif;
   --f-serif: "Fraunces", Georgia, "Times New Roman", serif;
   --f-texto: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-praia: "Shrikhand", "Fraunces", Georgia, serif;
   --f-mono: "Martian Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
 
   --margem: clamp(1.15rem, 4.5vw, 4.5rem);
@@ -361,9 +362,9 @@ html:not(.anima) .elemento__nome { --fill: 100%; }
 .card__corpo { padding: 1.3rem; display: flex; flex-direction: column; height: 100%; }
 .card__topo { display: flex; justify-content: flex-end; align-items: center; }
 .etiqueta {
-  font-family: var(--f-mono); font-size: .66rem; letter-spacing: .12em; text-transform: uppercase;
-  padding: .45rem .7rem; border-radius: 999px;
-  background: var(--tom); color: var(--tinta); font-weight: 500;
+  font-family: var(--f-praia); font-size: .9rem; letter-spacing: .01em; text-transform: lowercase; line-height: 1;
+  padding: .42rem .8rem .5rem; border-radius: 999px;
+  background: var(--tom); color: var(--tinta); font-weight: 400;
 }
 .card__titulo {
   margin: auto 0 .8rem;
